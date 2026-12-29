@@ -223,25 +223,55 @@ const SCRIPT_COMUN = `const toast=(m)=>{const t=document.getElementById('toast')
 // Rotación temporal: cada 8 h el orden de la cuadrícula se desplaza, para que no salgan siempre las mismas primero.
 const ROTAR = `(()=>{const g=document.querySelector('#grid,.grid');if(!g)return;const c=[...g.children],n=c.length;if(n<2)return;const k=(Math.floor(Date.now()/28800000)*9)%n;if(!k)return;c.slice(k).concat(c.slice(0,k)).forEach(e=>g.appendChild(e));g.querySelectorAll('img').forEach((im,i)=>{im.loading=i<3?'eager':'lazy'})})();`;
 
+// ---------- orden surtido ----------
+// Parecido entre dos fotos: etiquetas y palabras del título (pesan más las poco comunes), colección y color.
+const afinidad = (() => {
+  const VACIAS = new Set('para sobre desde entre con una unos unas las los del por que sin como fondo foto vista'.split(' '));
+  const pal = (t) => norm(t).split(/[^a-z0-9ñ]+/).filter((x) => x.length > 3 && !VACIAS.has(x));
+  const rasgos = fotos.map((f) => { const m = new Map(); for (const t of f.tags) { m.set('#' + slugify(t), 1.4); for (const x of pal(t)) m.set(x, Math.max(m.get(x) || 0, 0.8)); } for (const x of pal(f.titulo)) m.set(x, 1); return m; });
+  const df = new Map(); for (const m of rasgos) for (const k of m.keys()) df.set(k, (df.get(k) || 0) + 1);
+  const rgb = fotos.map((f) => [1, 3, 5].map((k) => parseInt(f.color.slice(k, k + 2), 16)));
+  const puntos = (i, j) => {
+    let p = 0; for (const [k, w] of rasgos[i]) { const v = rasgos[j].get(k); if (v) p += w * v * Math.log(fotos.length / df.get(k)); }
+    if (fotos[i].coleccion === fotos[j].coleccion) p += 1.2;
+    return p + 0.9 * (1 - Math.hypot(...rgb[i].map((v, k) => v - rgb[j][k])) / 441);
+  };
+  return puntos;
+})();
+// Las texturas se suben por familias; en orden de subida salían 10 o 20 casi iguales seguidas. Aquí cada colección se
+// reordena para que las parecidas queden lejos (a los lados y en las filas de arriba) y luego las colecciones se reparten
+// por igual en toda la lista. Es siempre el mismo resultado para el mismo catálogo.
+const ALCANCE = 14;
+function surtir(lista) {
+  const n = lista.length; if (n < 3) return [...lista];
+  let semilla = 20261229; const azar = () => ((semilla = (semilla * 1664525 + 1013904223) % 4294967296) / 4294967296);
+  const sim = new Float32Array(n * n);
+  for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) { const v = afinidad(lista[a].i, lista[b].i); sim[a * n + b] = sim[b * n + a] = v * v; }
+  const peso = Array.from({ length: ALCANCE + 1 }, (_, d) => (d ? 1 / Math.sqrt(d) : 0));
+  const o = lista.map((_, k) => k); for (let k = n - 1; k > 0; k--) { const j = Math.floor(azar() * (k + 1)); [o[k], o[j]] = [o[j], o[k]]; }
+  const costo = (k) => { let c = 0; for (let d = 1; d <= ALCANCE; d++) { if (k >= d) c += peso[d] * sim[o[k] * n + o[k - d]]; if (k + d < n) c += peso[d] * sim[o[k] * n + o[k + d]]; } return c; };
+  const pasos = Math.min(400000, n * 1500);
+  for (let t = 0; t < pasos; t++) {
+    const x = Math.floor(azar() * n), y = Math.floor(azar() * n); if (x === y) continue;
+    const antes = costo(x) + costo(y); [o[x], o[y]] = [o[y], o[x]];
+    if (costo(x) + costo(y) > antes) [o[x], o[y]] = [o[y], o[x]];
+  }
+  return o.map((k) => lista[k]);
+}
+for (const c of colecciones) c.surtidas = surtir(c.fotos);
+const surtidas = colecciones.flatMap((c, j) => c.surtidas.map((f, k) => [f, (k + ((j * 0.618034) % 1)) / c.surtidas.length])).sort((a, b) => a[1] - b[1]).map((x) => x[0]);
+
 // ---------- portada ----------
 // La portada solo lleva INICIALES fotos en el HTML; el resto está en /catalogo.json y se pinta por tandas al bajar,
 // buscar o filtrar. Con todas las fotos en el HTML, la página pesaba más de 600 KB y tenía miles de elementos.
-const INICIALES = 40, NUEVAS = 16;
+const INICIALES = 40;
 const MAX_W = Math.max(...fotos.map((f) => f.w)), MAX_H = fotos.find((f) => f.w === MAX_W).h;
-const iniciales = (() => {
-  // Mezcla: las más nuevas intercaladas con fotos repartidas por todo el catálogo (así salen todas las colecciones)
-  const nuevas = fotos.slice(-NUEVAS).reverse(), resto = fotos.slice(0, -NUEVAS), n = INICIALES - nuevas.length;
-  const muestra = Array.from({ length: n }, (_, k) => resto[Math.floor((k + 0.5) * resto.length / n)]);
-  const out = [];
-  while (nuevas.length || muestra.length) { if (nuevas.length) out.push(nuevas.shift()); out.push(...muestra.splice(0, nuevas.length ? 1 : 2)); }
-  return out;
-})();
+const iniciales = surtidas.slice(0, INICIALES);
 let CAT_V = '';
 function catalogo() {
   // [slug, título, descripción, colección, espacio, color, código, etiquetas, ancho, alto]
-  const ini = new Set(iniciales);
   const datos = { c: colecciones.map((c) => [c.slug, c.nombre]),
-    f: [...iniciales, ...fotos.filter((f) => !ini.has(f)).reverse()].map((f) => [f.slug, f.titulo, f.desc, colecciones.indexOf(f.col), f.espacio ? 1 : 0, f.color, f.code, f.tags.join(' '), f.w, f.h]) };
+    f: surtidas.map((f) => [f.slug, f.titulo, f.desc, colecciones.indexOf(f.col), f.espacio ? 1 : 0, f.color, f.code, f.tags.join(' '), f.w, f.h]) };
   const js = JSON.stringify(datos);
   write('catalogo.json', js);
   CAT_V = crypto.createHash('sha1').update(js).digest('hex').slice(0, 8);
@@ -438,16 +468,7 @@ function indiceColores() {
 const N_PARECIDAS = 12, MIN_ENTRADAS = 4;
 const esTextura = (f) => [f.titulo, ...f.tags].some((t) => /^textura|\btextura\b/.test(norm(t)));
 const parecidas = (() => {
-  const VACIAS = new Set('para sobre desde entre con una unos unas las los del por que sin como fondo foto vista'.split(' '));
-  const pal = (t) => norm(t).split(/[^a-z0-9ñ]+/).filter((x) => x.length > 3 && !VACIAS.has(x));
-  const rasgos = fotos.map((f) => { const m = new Map(); for (const t of f.tags) { m.set('#' + slugify(t), 1.4); for (const x of pal(t)) m.set(x, Math.max(m.get(x) || 0, 0.8)); } for (const x of pal(f.titulo)) m.set(x, 1); return m; });
-  const df = new Map(); for (const m of rasgos) for (const k of m.keys()) df.set(k, (df.get(k) || 0) + 1);
-  const rgb = fotos.map((f) => [1, 3, 5].map((k) => parseInt(f.color.slice(k, k + 2), 16)));
-  const puntos = (i, j) => {
-    let p = 0; for (const [k, w] of rasgos[i]) { const v = rasgos[j].get(k); if (v) p += w * v * Math.log(fotos.length / df.get(k)); }
-    if (fotos[i].coleccion === fotos[j].coleccion) p += 1.2;
-    return p + 0.9 * (1 - Math.hypot(...rgb[i].map((v, k) => v - rgb[j][k])) / 441);
-  };
+  const puntos = afinidad;
   const orden = fotos.map((_, i) => fotos.map((__, j) => [j, i === j ? -1 : puntos(i, j)]).filter((x) => x[1] >= 0).sort((a, b) => b[1] - a[1]).map((x) => x[0]));
   const out = orden.map((o) => o.slice(0, N_PARECIDAS)), entradas = fotos.map(() => 0);
   out.forEach((o) => o.forEach((j) => { entradas[j]++; }));
