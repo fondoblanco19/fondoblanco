@@ -8391,6 +8391,212 @@
    "espacio": true,
    "archivo": "TEXTURAS 4K/gotas-de-lluvia-sobre-agua-gris.png",
    "calidad": 88
+  },
+  {
+   "n": 550,
+   "slug": "zarpazos-verde-lima-y-negro",
+   "titulo": "Zarpazos verde lima y negro",
+   "desc": "Trazos de brocha verde lima sobre negro con puntos de semitono, estilo deportivo.",
+   "tags": [
+    "verde",
+    "brocha",
+    "deportivo",
+    "semitono",
+    "puntos",
+    "abstracto",
+    "textura",
+    "4k"
+   ],
+   "coleccion": "fondos",
+   "espacio": false,
+   "archivo": "TEXTURAS 4K/zarpazos-verde-lima-y-negro.png",
+   "calidad": 88
+  },
+  {
+   "n": 551,
+   "slug": "flechas-azules-con-semitono",
+   "titulo": "Flechas azules con semitono",
+   "desc": "Flechas grandes azules, celestes y blancas con puntos de semitono sobre azul marino.",
+   "tags": [
+    "azul",
+    "flechas",
+    "deportivo",
+    "semitono",
+    "puntos",
+    "abstracto",
+    "textura",
+    "4k"
+   ],
+   "coleccion": "fondos",
+   "espacio": false,
+   "archivo": "TEXTURAS 4K/flechas-azules-con-semitono.png",
+   "calidad": 88
+  },
+  {
+   "n": 552,
+   "slug": "rayos-en-zigzag-naranja-y-amarillo",
+   "titulo": "Rayos en zigzag naranja y amarillo",
+   "desc": "Franjas en zigzag naranja, amarillo y blanco con rombos de semitono sobre gris oscuro.",
+   "tags": [
+    "naranja",
+    "zigzag",
+    "deportivo",
+    "semitono",
+    "puntos",
+    "abstracto",
+    "textura",
+    "4k"
+   ],
+   "coleccion": "fondos",
+   "espacio": false,
+   "archivo": "TEXTURAS 4K/rayos-en-zigzag-naranja-y-amarillo.png",
+   "calidad": 88
+  },
+  {
+   "n": 553,
+   "slug": "explosion-amarilla-y-negra",
+   "titulo": "Explosión amarilla y negra",
+   "desc": "Rayos amarillos que salen de una esquina sobre negro, con puntos de semitono, estilo cómic.",
+   "tags": [
+    "amarillo",
+    "cómic",
+    "deportivo",
+    "semitono",
+    "puntos",
+    "abstracto",
+    "textura",
+    "4k"
+   ],
+   "coleccion": "fondos",
+   "espacio": true,
+   "archivo": "TEXTURAS 4K/explosion-amarilla-y-negra.png",
+   "calidad": 88
+  },
+  {
+   "n": 554,
+   "slug": "olas-de-semitono-morado-y-rosa",
+   "titulo": "Olas de semitono morado y rosa",
+   "desc": "Olas rosa y morado con bordes de puntos de semitono sobre fondo oscuro.",
+   "tags": [
+    "morado",
+    "rosa",
+    "olas",
+    "deportivo",
+    "semitono",
+    "puntos",
+    "abstracto",
+    "textura",
+    "4k"
+   ],
+   "coleccion": "fondos",
+   "espacio": false,
+   "archivo": "TEXTURAS 4K/olas-de-semitono-morado-y-rosa.png",
+   "calidad": 88
+  },
+  {
+   "n": 555,
+   "slug": "barridos-de-brocha-verde-y-coral",
+   "titulo": "Barridos de brocha verde y coral",
+   "desc": "Arcos de brocha verde azulado y coral con puntos de semitono sobre crema.",
+   "tags": [
+    "verde",
+    "coral",
+    "brocha",
+    "deportivo",
+    "semitono",
+    "puntos",
+    "abstracto",
+    "textura",
+    "4k"
+   ],
+   "coleccion": "fondos",
+   "espacio": false,
+   "archivo": "TEXTURAS 4K/barridos-de-brocha-verde-y-coral.png",
+   "calidad": 88
+  },
+  {
+   "n": 556,
+   "slug": "velocidad-horizontal-roja-y-blanca",
+   "titulo": "Velocidad horizontal roja y blanca",
+   "desc": "Barridos horizontales rojos con cuadros de semitono sobre blanco, efecto de velocidad.",
+   "tags": [
+    "rojo",
+    "blanco",
+    "velocidad",
+    "deportivo",
+    "semitono",
+    "puntos",
+    "abstracto",
+    "textura",
+    "4k"
+   ],
+   "coleccion": "fondos",
+   "espacio": false,
+   "archivo": "TEXTURAS 4K/velocidad-horizontal-roja-y-blanca.png",
+   "calidad": 88
+  },
+  {
+   "n": 557,
+   "slug": "astillas-turquesa-y-azul",
+   "titulo": "Astillas turquesa y azul",
+   "desc": "Triángulos turquesa, blanco y azul con sombras de puntos de semitono.",
+   "tags": [
+    "turquesa",
+    "azul",
+    "geométrico",
+    "deportivo",
+    "semitono",
+    "puntos",
+    "abstracto",
+    "textura",
+    "4k"
+   ],
+   "coleccion": "fondos",
+   "espacio": false,
+   "archivo": "TEXTURAS 4K/astillas-turquesa-y-azul.png",
+   "calidad": 88
+  },
+  {
+   "n": 558,
+   "slug": "panal-dorado-y-vino",
+   "titulo": "Panal dorado y vino",
+   "desc": "Hexágonos dorados que crecen sobre vino oscuro, con tajos de brocha.",
+   "tags": [
+    "dorado",
+    "vino",
+    "geométrico",
+    "deportivo",
+    "semitono",
+    "puntos",
+    "abstracto",
+    "textura",
+    "4k"
+   ],
+   "coleccion": "fondos",
+   "espacio": true,
+   "archivo": "TEXTURAS 4K/panal-dorado-y-vino.png",
+   "calidad": 88
+  },
+  {
+   "n": 559,
+   "slug": "franjas-verdes-de-cancha",
+   "titulo": "Franjas verdes de cancha",
+   "desc": "Franjas verticales verdes y blancas de brocha con trama de líneas, como una cancha.",
+   "tags": [
+    "verde",
+    "brocha",
+    "fútbol",
+    "deportivo",
+    "semitono",
+    "puntos",
+    "abstracto",
+    "textura",
+    "4k"
+   ],
+   "coleccion": "fondos",
+   "espacio": false,
+   "archivo": "TEXTURAS 4K/franjas-verdes-de-cancha.png",
+   "calidad": 88
   }
  ]
 }

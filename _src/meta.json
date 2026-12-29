@@ -7044,5 +7044,135 @@
    "#8c9296"
   ],
   "color": "#acb3b7"
+ },
+ "zarpazos-verde-lima-y-negro": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1931354,
+  "paleta": [
+   "#223c0c",
+   "#142109",
+   "#a0e71e",
+   "#72a617",
+   "#4a6d11"
+  ],
+  "color": "#406210"
+ },
+ "flechas-azules-con-semitono": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1493795,
+  "paleta": [
+   "#0f66ea",
+   "#155094",
+   "#091d47",
+   "#21b4ed",
+   "#d6dae2"
+  ],
+  "color": "#1f68b4"
+ },
+ "rayos-en-zigzag-naranja-y-amarillo": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1658849,
+  "paleta": [
+   "#ec7704",
+   "#332721",
+   "#924f12",
+   "#603d21",
+   "#a1a5aa"
+  ],
+  "color": "#8c521c"
+ },
+ "explosion-amarilla-y-negra": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1523258,
+  "paleta": [
+   "#1d1b12",
+   "#3b310b",
+   "#f5ce01",
+   "#705e0a",
+   "#aa8e06"
+  ],
+  "color": "#65550b"
+ },
+ "olas-de-semitono-morado-y-rosa": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1011831,
+  "paleta": [
+   "#2a0a43",
+   "#de4fb6",
+   "#5d1e68",
+   "#1d0539",
+   "#9a3295"
+  ],
+  "color": "#5e1d66"
+ },
+ "barridos-de-brocha-verde-y-coral": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1546104,
+  "paleta": [
+   "#f1e7d4",
+   "#d7e1cf",
+   "#30948b",
+   "#85bcae",
+   "#fb987b"
+  ],
+  "color": "#c7cfbd"
+ },
+ "velocidad-horizontal-roja-y-blanca": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1176040,
+  "paleta": [
+   "#f49fa4",
+   "#ee7179",
+   "#fef3f4",
+   "#f9cdd0",
+   "#e41f2b"
+  ],
+  "color": "#f39da2"
+ },
+ "astillas-turquesa-y-azul": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1416385,
+  "paleta": [
+   "#0c4161",
+   "#08223c",
+   "#197b7d",
+   "#02b5a8",
+   "#cfd4d9"
+  ],
+  "color": "#1e5d6e"
+ },
+ "panal-dorado-y-vino": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 759474,
+  "paleta": [
+   "#410c17",
+   "#c08a40",
+   "#6f2827",
+   "#945436",
+   "#e3b781"
+  ],
+  "color": "#895035"
+ },
+ "franjas-verdes-de-cancha": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1338676,
+  "paleta": [
+   "#053e22",
+   "#0b5530",
+   "#1fa25a",
+   "#157b44",
+   "#ccd6d1"
+  ],
+  "color": "#1e6f45"
  }
 }
