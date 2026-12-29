@@ -61,7 +61,8 @@ const etiquetas = (() => {
     .sort((a, b) => b.fotos.length - a.fotos.length || a.nombre.localeCompare(b.nombre, 'es'));
 })();
 const etiquetaPorSlug = Object.fromEntries(etiquetas.map((e) => [e.slug, e]));
-const tagHref = (t) => (etiquetaPorSlug[slugify(t)] || {}).url || `/?q=${encodeURIComponent(t)}`;
+// Las búsquedas sin página propia van con # y no con ?: con ? Google rastreaba cientos de copias de la portada
+const tagHref = (t) => (etiquetaPorSlug[slugify(t)] || {}).url || `/#q=${encodeURIComponent(t)}`;
 // Etiquetas con página que más se repiten dentro de un grupo de fotos (para enlaces internos)
 function etiquetasDe(grupo, { excluir = '', max = 12 } = {}) {
   const n = new Map();
@@ -199,7 +200,7 @@ function footer() {
 <div><h2>Fondo Blanco</h2><p>Banco de imágenes gratis en alta resolución. Descarga y usa: así de simple.</p></div>
 <div><h2>Colecciones</h2><ul>${colecciones.slice(0, 4).map((c) => `<li><a href="/coleccion/${c.slug}/">${esc(c.nombre)}</a></li>`).join('')}</ul></div>
 <div><h2>Más</h2><ul>${colecciones.slice(4).map((c) => `<li><a href="/coleccion/${c.slug}/">${esc(c.nombre)}</a></li>`).join('')}</ul></div>
-<div><h2>Sitio</h2><ul><li><a href="/ampliar/">Ampliar imagen</a></li><li><a href="/quitar-fondo/">Quitar fondo</a></li><li><a href="/banner/">Hacer un banner</a></li>${paquetes.length ? '<li><a href="/paquetes/">Paquetes</a></li>' : ''}<li><a href="/favoritos/">Favoritos</a></li><li><a href="/licencia/">Licencia y uso</a></li><li><a href="/terminos/">Términos de uso</a></li><li><a href="/aviso-ia/">Imágenes de IA</a></li><li><a href="/privacidad/">Privacidad</a></li><li><button class="linkbtn" type="button" data-cookies>Preferencias de cookies</button></li><li><a href="/contacto/">Contacto</a></li></ul></div>
+<div><h2>Sitio</h2><ul><li><a href="/ampliar/">Ampliar imagen</a></li><li><a href="/quitar-fondo/">Quitar fondo</a></li><li><a href="/banner/">Hacer un banner</a></li><li><a href="/fondos-lisos/">Fondos lisos</a></li>${paquetes.length ? '<li><a href="/paquetes/">Paquetes</a></li>' : ''}<li><a href="/favoritos/">Favoritos</a></li><li><a href="/licencia/">Licencia y uso</a></li><li><a href="/terminos/">Términos de uso</a></li><li><a href="/aviso-ia/">Imágenes de IA</a></li><li><a href="/privacidad/">Privacidad</a></li><li><button class="linkbtn" type="button" data-cookies>Preferencias de cookies</button></li><li><a href="/contacto/">Contacto</a></li></ul></div>
 </div>
 <div class="foot-mark" aria-hidden="true">Fondo Blanco</div>
 <div class="foot-legal"><span>© ${new Date().getFullYear()} Fondo Blanco · Imágenes de uso libre</span><span>Tipografía: Archivo Black, Acumin Pro y Source Code Pro vía Adobe Fonts</span></div>
@@ -272,6 +273,7 @@ ${colecciones.map((c, i) => `<a href="/coleccion/${c.slug}/"><figure class="prin
 </section>
 
 ${seccionPaquetes()}
+<section class="wrap" aria-labelledby="h-lisos"><div class="section-head"><h2 id="h-lisos">Fondos lisos</h2><a class="mono" href="/fondos-lisos/">Ver todos →</a></div>${chipsColor()}</section>
 <section class="wrap" aria-labelledby="h-pop">
 <div class="section-head"><h2 id="h-pop">Búsquedas populares</h2><a class="mono" href="/fotos/">Ver las ${etiquetas.length} →</a></div>
 ${chipsEtiquetas(etiquetas.slice(0, 24))}
@@ -325,7 +327,7 @@ const filtrado=()=>col!=='todas'||soloEsp||q.value.trim();
 const falla=()=>{toast('No se pudieron cargar las fotos. Revisa tu conexión.')};
 async function seguir(){const v=turno;try{await datos()}catch(e){falla();return}if(v!==turno)return;if(!lista){lista=cat;puestas=grid.children.length}tanda();ver()}
 async function apply(){const v=++turno;chips.forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===col));esp.setAttribute('aria-pressed',soloEsp);const txt=q.value.trim();
-const p=new URLSearchParams();if(txt)p.set('q',txt);if(col!=='todas')p.set('c',col);if(soloEsp)p.set('espacio','1');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);
+const p=new URLSearchParams();if(txt)p.set('q',txt);if(col!=='todas')p.set('c',col);if(soloEsp)p.set('espacio','1');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+(/[#&](q|c)=/.test(location.hash)?'':location.hash));
 try{await datos()}catch(e){falla();return}if(v!==turno)return;const t=norm(txt).split(/\\s+/).filter(Boolean);
 lista=filtrado()?cat.filter(f=>(col==='todas'||f.c===col)&&(!soloEsp||f[4])&&t.every(w=>f.q.includes(w))):cat;const n=lista.length;
 count.textContent=n+(n===1?' foto':' fotos')+(txt?' para «'+txt+'»':'');empty.hidden=n>0;grid.textContent='';puestas=0;tanda();ver()}
@@ -333,7 +335,7 @@ count.textContent=n+(n===1?' foto':' fotos')+(txt?' para «'+txt+'»':'');empty.
 const io='IntersectionObserver' in window?new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.unobserve(mas);seguir()}},{rootMargin:'900px 0px'}):null;
 function ver(){if(io&&!mas.hidden){io.unobserve(mas);io.observe(mas)}}
 $('vermas').addEventListener('click',seguir);
-const p=new URLSearchParams(location.search);q.value=p.get('q')||'';col=chips.some(b=>b.dataset.filter===p.get('c'))?p.get('c'):'todas';soloEsp=p.get('espacio')==='1';
+const p=new URLSearchParams(location.search||location.hash.slice(1));q.value=p.get('q')||'';col=chips.some(b=>b.dataset.filter===p.get('c'))?p.get('c'):'todas';soloEsp=p.get('espacio')==='1';
 if(filtrado()){apply();$('fotos').scrollIntoView()}else ver();
 let tm;q.addEventListener('focus',()=>datos().catch(()=>{}),{once:true});q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(apply,120)});
 $('buscar').addEventListener('submit',e=>{e.preventDefault();apply();$('fotos').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
@@ -342,12 +344,91 @@ $('reset').addEventListener('click',()=>{q.value='';col='todas';soloEsp=false;ap
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus()}})})();`;
 
   const jsonld = [
-    { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Fondo Blanco', url: URL + '/', inLanguage: 'es',
-      potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: `${URL}/?q={search_term_string}` }, 'query-input': 'required name=search_term_string' } },
+    { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Fondo Blanco', url: URL + '/', inLanguage: 'es' },
     { '@context': 'https://schema.org', '@type': 'Organization', name: 'Fondo Blanco', url: URL + '/', logo: `${URL}/icon-512.png` },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: seoCol._portada.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ];
   write('index.html', layout({ title: 'Fondo Blanco — Fotos de stock gratis en alta resolución', desc: cortar(`Banco de imágenes gratis: ${total} fotos de stock en alta resolución en ${colecciones.length} colecciones, como negocios, naturaleza, viajes y gastronomía. Descarga sin registro.`, 165), canon: '/', body, script, jsonld }));
+}
+
+// ---------- fondos lisos por color (/fondo-<color>/ y /fondos-lisos/) ----------
+// La gente llega buscando «fondo blanco», «fondo gris»… Cada página permite bajar el color liso en cualquier medida
+// y muestra las fotos y texturas del banco que combinan. Datos: _src/colores.json.
+const colores = read('_src/colores.json').map((c) => ({ ...c, url: `/fondo-${c.slug}/` }));
+const MEDIDAS = [['Pantalla Full HD', 1920, 1080], ['Pantalla 4K', 3840, 2160], ['Celular', 1080, 1920], ['Instagram vertical', 1080, 1350], ['Cuadrado', 1080, 1080], ['Hoja carta', 2550, 3300], ['Hoja A4', 2480, 3508]];
+const lab = (h) => {
+  const [r, g, b] = [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)), q = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116);
+  const x = q((0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.9505), y = q(0.2126 * r + 0.7152 * g + 0.0722 * b), z = q((0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.089);
+  return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+};
+// Fotos en las que ese color ocupa de verdad buena parte de la imagen (se cuenta píxel a píxel sobre una miniatura)
+const MUESTRAS = [];
+async function leerMuestras() {
+  for (const f of fotos) {
+    const { data } = await sharp(path.join(ROOT, 'img', `${f.slug}-480.webp`)).resize(28, 16, { fit: 'fill' }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    const px = []; for (let i = 0; i < data.length; i += 3) px.push(lab('#' + [0, 1, 2].map((k) => data[i + k].toString(16).padStart(2, '0')).join('')));
+    MUESTRAS.push(px);
+  }
+}
+const fotosDeColor = (c, n = 12) => {
+  const ts = c.tonos.map(([, h]) => lab(h));
+  // En los neutros se compara el tono completo; en los colores manda el matiz, para que un blanco no pase por lavanda
+  const neutro = ['blanco', 'negro', 'gris'].includes(c.slug), croma = (l) => Math.hypot(l[1], l[2]), min = c.slug === 'beige' ? 8 : 15;
+  const matiz = (l, t) => { const d = Math.abs(Math.atan2(l[2], l[1]) - Math.atan2(t[2], t[1])); return Math.min(d, 2 * Math.PI - d); };
+  const igual = neutro ? (l, t) => Math.hypot((l[0] - t[0]) * 0.8, (l[1] - t[1]) * 2, (l[2] - t[2]) * 2) < 24
+    : (l, t) => croma(l) >= min && matiz(l, t) < 0.3 && Math.abs(l[0] - t[0]) < 26 && (c.slug !== 'beige' || croma(l) < 34);
+  const parte = (px) => px.filter((l) => ts.some((t) => igual(l, t))).length / px.length;
+  const orden = fotos.map((f) => { const v = parte(MUESTRAS[f.i]); return [f, v + (f.coleccion === 'fondos' ? 0.12 : 0), v]; }).sort((a, b) => b[1] - a[1]);
+  return orden.filter((x, i) => i < 4 || x[2] >= 0.35).slice(0, n).map((x) => x[0]);
+};
+const chipsColor = (excepto = '') => `<ul class="lisos">${colores.filter((c) => c.slug !== excepto).map((c) => `<li><a href="${c.url}"><i style="--c:${c.tonos[0][1]}"></i>Fondo ${c.nombre}</a></li>`).join('')}</ul>`;
+async function imagenesLisas() {
+  for (const c of colores) for (const [, w, h] of MEDIDAS.slice(0, 3)) {
+    const out = path.join(ROOT, 'img/fondo', `fondo-${c.slug}-${w}x${h}.png`);
+    if (fs.existsSync(out)) continue;
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    await sharp({ create: { width: w, height: h, channels: 3, background: c.tonos[0][1] } }).png({ palette: true, compressionLevel: 9 }).toFile(out);
+  }
+}
+function paginaColor(c) {
+  const F = `Fondo ${c.nombre}`, [tono, hex] = c.tonos[0], img = (w, h) => `/img/fondo/fondo-${c.slug}-${w}x${h}.png`, rel = fotosDeColor(c);
+  const tag = etiquetaPorSlug[c.slug], sobre = c.slug === 'blanco' && etiquetaPorSlug['fondo-blanco'];
+  const rgb = [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16)).join(', ');
+  const faqs = [
+    [`¿Cuál es el código del color ${tono.toLowerCase()}?`, `En HEX es ${hex} y en RGB es ${rgb}. También tienes ${lista(c.tonos.slice(1).map(([n, h]) => `${n.toLowerCase()} (${h})`))}.`],
+    [`¿Cómo pongo un fondo ${c.nombre} en el celular?`, `Elige la medida «Celular», descarga la imagen y ábrela en tu galería. Desde ahí usa la opción de establecerla como fondo de pantalla.`],
+    [`¿Puedo usar el fondo ${c.nombre} en un trabajo comercial?`, 'Sí. Es gratis, sin marca de agua y sin dar crédito, en proyectos personales y comerciales.'],
+  ];
+  const body = `<div class="wrap">
+<header class="page-head"><nav class="crumbs mono" aria-label="Ruta" style="margin:0"><a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/fondos-lisos/">Fondos lisos</a><span aria-hidden="true">/</span><span aria-current="page">${F}</span></nav>
+<h1>${F}</h1><p>Descarga un fondo ${c.nombre} liso en HD, 4K o la medida que necesites. Gratis, sin registro y sin marca de agua.</p></header>
+<section class="liso" id="liso" data-slug="${c.slug}" aria-label="Descargar ${F.toLowerCase()}">
+<figure class="liso-vista"><img src="${img(1920, 1080)}" width="1920" height="1080" alt="${F} liso, color ${hex}, 1920×1080" decoding="async" fetchpriority="high"><figcaption class="mono" id="liso-info">${tono} · ${hex}</figcaption></figure>
+<div class="liso-panel">
+<p class="label" id="l-tono">Tono</p><div class="liso-tonos" role="group" aria-labelledby="l-tono">${c.tonos.map(([n, h], i) => `<button type="button" data-hex="${h}" data-n="${n}" aria-pressed="${!i}"><i style="--c:${h}"></i>${n}</button>`).join('')}</div>
+<div class="liso-fila"><div><label class="label" for="liso-m">Medida</label><select id="liso-m">${MEDIDAS.map(([n, w, h]) => `<option value="${w}x${h}">${n} · ${w}×${h}</option>`).join('')}<option value="otra">Otra medida…</option></select></div><div><label class="label" for="liso-f">Formato</label><select id="liso-f"><option value="png">PNG</option><option value="jpeg">JPG</option></select></div></div>
+<div class="liso-otra" id="liso-otra" hidden><label>Ancho <input id="liso-w" type="number" min="1" max="8000" value="1200" inputmode="numeric"></label><label>Alto <input id="liso-h" type="number" min="1" max="8000" value="800" inputmode="numeric"></label></div>
+<a class="btn primary" id="liso-dl" href="${img(1920, 1080)}" download="fondo-${c.slug}-1920x1080.png">${ICON.dl}<span>Descargar fondo ${c.nombre}</span></a>
+<p class="note">Directo: <a href="${img(3840, 2160)}" download>4K</a> · <a href="${img(1080, 1920)}" download>Celular</a></p>
+</div></section>
+<section class="prose seo-text"><h2>Para qué sirve</h2><p>${c.uso}</p></section>
+<section aria-labelledby="h-col"><div class="section-head"><h2 id="h-col">Fotos y texturas en ${c.nombre}</h2>${sobre ? `<a class="mono" href="${sobre.url}">Fotos sobre fondo blanco →</a>` : tag ? `<a class="mono" href="${tag.url}">Ver todas →</a>` : '<a class="mono" href="/coleccion/fondos/">Fondos y texturas →</a>'}</div>
+<ul class="grid">${rel.map((f) => card(f)).join('\n')}</ul></section>
+<section class="prose seo-text"><h2>Preguntas frecuentes</h2>${faqs.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('')}<p>¿Ya tienes una foto y quieres ponerle fondo ${c.nombre}? Usa <a href="/quitar-fondo/">Quitar fondo</a> y elige el color.</p></section>
+<section aria-labelledby="h-otros"><div class="section-head"><h2 id="h-otros">Otros colores</h2></div>${chipsColor(c.slug)}</section>
+</div>`;
+  const jsonld = [
+    { '@context': 'https://schema.org', '@type': 'ImageObject', name: `${F} liso`, description: `${F} liso de 1920×1080, color ${hex}.`, contentUrl: URL + img(1920, 1080), url: URL + c.url, width: 1920, height: 1080, encodingFormat: 'image/png', license: sitio.licencia.url, acquireLicensePage: `${URL}/licencia/`, creator: { '@type': 'Organization', name: 'Fondo Blanco', url: URL + '/' }, isAccessibleForFree: true, inLanguage: 'es' },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: URL + '/' }, { '@type': 'ListItem', position: 2, name: 'Fondos lisos', item: `${URL}/fondos-lisos/` }, { '@type': 'ListItem', position: 3, name: F, item: URL + c.url }] },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ];
+  write(`fondo-${c.slug}/index.html`, layout({ title: `${F} liso en HD y 4K para descargar gratis | Fondo Blanco`, desc: cortar(`Descarga un fondo ${c.nombre} liso en PNG o JPG: Full HD, 4K, celular, carta o la medida que quieras. Gratis y sin marca de agua. Color ${hex}.`, 160), canon: c.url, body, jsonld, nav: 'colecciones' }));
+}
+function indiceColores() {
+  write('fondos-lisos/index.html', layout({ title: 'Fondos lisos de colores para descargar gratis | Fondo Blanco', desc: cortar(`Fondos de un solo color en HD, 4K y para celular: ${colores.map((c) => c.nombre).join(', ')}. Gratis, en PNG o JPG y a la medida que quieras.`, 160), canon: '/fondos-lisos/', nav: 'colecciones',
+    body: `<div class="wrap"><header class="page-head"><nav class="crumbs mono" aria-label="Ruta" style="margin:0"><a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Fondos lisos</span></nav><h1>Fondos lisos</h1><p>Fondos de un solo color para pantalla, celular, presentaciones o fotos de producto. Elige el color, el tono y la medida.</p></header>
+<ul class="lisos-grid">${colores.map((c) => `<li><a href="${c.url}"><span>${c.tonos.map(([, h]) => `<i style="--c:${h}"></i>`).join('')}</span><b>Fondo ${c.nombre}</b></a></li>`).join('')}</ul>
+<section class="prose seo-text"><p>¿Buscas algo con más textura? Mira la colección <a href="/coleccion/fondos/">Fondos y texturas</a>.</p></section></div>` }));
 }
 
 // ---------- fotos parecidas ----------
@@ -438,7 +519,7 @@ function ficha(f) {
 <p class="label">Descargar en otro tamaño</p>
 <ul class="tamanos">${TAMANOS.map(([n, w, h], k) => `<li><button type="button" data-w="${w}" data-h="${h}" data-p="${recortes[f.slug][k].join(',')}"><span>${n}</span><small>${w}×${h}</small></button></li>`).join('')}</ul>
 <p class="compartir"><span class="label">Compartir</span><a href="https://wa.me/?text=${txt}%20${red}" target="_blank" rel="noopener nofollow">WhatsApp</a><a href="https://www.pinterest.com/pin/create/button/?url=${red}&amp;media=${encodeURIComponent(`${URL}/pin/${f.slug}.jpg`)}&amp;description=${txt}" target="_blank" rel="noopener nofollow">Pinterest</a><a href="https://www.facebook.com/sharer/sharer.php?u=${red}" target="_blank" rel="noopener nofollow">Facebook</a></p>
-<p class="banner-cta"><a class="btn ghost" href="/banner/?foto=${f.slug}">Hacer un banner con esta ${cosa} →</a></p>
+<p class="banner-cta"><a class="btn ghost" href="/banner/#foto=${f.slug}">Hacer un banner con esta ${cosa} →</a></p>
 <p class="note ia-note">Imagen generada con IA. Se ofrece sin garantías y su uso es tu responsabilidad. <a href="/aviso-ia/">Lee el aviso</a>.</p>
 <table class="specs"><tbody>
 <tr><th scope="row">Dimensiones</th><td>${f.w} × ${f.h} px${f.w >= 3840 ? ' · 4K' : ''}</td></tr>
@@ -718,9 +799,12 @@ function redirecciones() {
   }
   // Las antiguas /textura/ no tienen una foto equivalente identificable, así que van a la colección
   // más parecida (frutas → gastronomía; el resto → fondos y texturas), no a la portada.
-  const FRUTA = /fruta|naranja|mango|pina|platano|manzana|fresa|limon|kiwi|uva|sandia|aguacate|cereza|mandarina|akebi|arandano|coco|toronja|jabuticaba|lulo|rambutan|pitahaya|dragon|achachairu|melon|surtido|composicion|tres-platanos/;
+  const DESTINOS = [[/fruta|naranjas|mango|pina|platano|manzana|fresa|limon|kiwi|uva|sandia|aguacate|cereza|mandarina|akebi|arandano|coco|toronja|jabuticaba|lulo|rambutan|pitahaya|achachairu|melon|surtido|composicion/, '/coleccion/gastronomia/'],
+    [/marmol|marble/, 'marmol'], [/madera|wood|pino|nogal|corteza|bark/, 'madera'], [/lluvia|rain/, 'lluvia'], [/roca|rock|stone|piedra|schist|sandstone|lava|geolog/, 'piedra'], [/papel|paper/, 'papel'],
+    [/galax|cosmic|espacio|nebul/, 'espacio'], [/gold|dorad|oro/, 'dorado'], [/metal|steel|acero|silver/, 'metal'], [/tela|fabric|lino|seda/, 'tela'], [/arena|sand/, 'arena'], [/hoja|leaf/, 'hojas'], [/textur/, 'textura']];
+  const destinoDe = (v) => { for (const [re, d] of DESTINOS) if (re.test(v)) { if (d.startsWith('/')) return d; if (etiquetaPorSlug[d]) return etiquetaPorSlug[d].url; } return '/coleccion/fondos/'; };
   for (const s of legado) {
-    const destino = FRUTA.test(s) ? '/coleccion/gastronomia/' : '/coleccion/fondos/';
+    const destino = destinoDe(s);
     write(`textura/${s}/index.html`, `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Fondo Blanco</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="${URL}${destino}"><meta http-equiv="refresh" content="0; url=${destino}"></head><body><p>Esta página se movió. <a href="${destino}">Ver la colección</a>.</p></body></html>`);
   }
 }
@@ -768,7 +852,8 @@ sel.addEventListener('change',dibujar);
 document.querySelectorAll('input,select,textarea').forEach(e=>e.addEventListener('input',dibujar));
 $('#archivo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(f.size>25*1024*1024){aviso('La imagen pesa más de 25 MB.');return}cargar(URL.createObjectURL(f))});
 $('#bajar').addEventListener('click',()=>{if(!img){aviso('Primero carga una imagen.');return}const [n,W,H]=FORMATOS[sel.value];cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='fondo-blanco-banner-'+W+'x'+H+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},'image/png')});
-const q=new URLSearchParams(location.search);
+document.querySelectorAll('form[data-local]').forEach(f=>f.addEventListener('submit',e=>e.preventDefault()));
+const q=new URLSearchParams(location.search||location.hash.slice(1));
 if(q.get('foto')&&/^[a-z0-9-]+$/.test(q.get('foto')))cargar('/descargas/fondo-blanco-'+q.get('foto')+'.jpg');
 dibujar();
 if(document.fonts&&document.fonts.load)document.fonts.load('900 40px "Archivo Black"').then(dibujar,()=>{});
@@ -778,7 +863,7 @@ function bannerPage() {
 <header class="page-head"><nav class="crumbs mono" aria-label="Ruta" style="margin:0"><a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Hacer un banner</span></nav>
 <h1>Haz un banner con tus fotos</h1><p>Elige el formato, escribe el título y descarga el PNG listo para publicar. Todo se hace en tu navegador: tu imagen no se sube a ningún servidor.</p></header>
 <div class="banner-grid">
-<form class="banner-panel" onsubmit="return false">
+<form class="banner-panel" data-local>
 <p class="label">1 · Imagen</p>
 <p class="banner-help">Usa una foto de Fondo Blanco (desde su ficha, con «Hacer un banner») o la tuya.</p>
 <label class="btn ghost banner-file"><span>Cargar mi imagen</span><input id="archivo" type="file" accept="image/jpeg,image/png,image/webp" hidden></label>
@@ -828,12 +913,12 @@ function etiqueta(e) {
   const cols = [...new Set(e.fotos.map((f) => f.col))];
   const conEsp = e.fotos.filter((f) => f.espacio).length;
   const rel = etiquetasDe(e.fotos, { excluir: e.slug, max: 14 });
-  const intro = `${n} fotos gratis de ${e.nombre} en alta resolución para tu web, tus redes sociales o tus presentaciones. Se descargan en JPG sin registro y sin marcas de agua, de uso libre, personal y comercial.`;
+  const intro = `${n} fotos, imágenes y fondos de ${e.nombre} en alta resolución, gratis para tu web, tus redes sociales o tus presentaciones. Se descargan en JPG sin registro y sin marcas de agua, de uso libre, personal y comercial.`;
   const enCols = `Están en ${cols.length === 1 ? 'la colección' : 'las colecciones'} ${lista(cols.map((c) => `<a href="/coleccion/${c.slug}/">${esc(c.nombre.toLowerCase())}</a>`))}.`;
   const esp = conEsp ? ` ${conEsp === n ? 'Todas tienen' : `${conEsp} de ellas tienen`} espacio libre para añadir texto.` : '';
   const body = `<div class="wrap">
 <header class="page-head"><nav class="crumbs mono" aria-label="Ruta" style="margin:0"><a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/fotos/">Búsquedas</a></nav>
-<h1>${esc(cap(e.nombre))}: fotos gratis</h1><p>${esc(intro)}</p></header>
+<h1>${esc(cap(e.nombre))}: imágenes y fondos gratis</h1><p>${esc(intro)}</p></header>
 <p class="count mono">${n} fotos</p>
 <ul class="grid">${e.fotos.map((f, i) => card(f, { eager: i < 3 })).join('\n')}</ul>
 ${rel.length ? `<section aria-labelledby="h-rel"><div class="section-head"><h2 id="h-rel">Búsquedas relacionadas</h2><a class="mono" href="/fotos/">Todas las búsquedas →</a></div>${chipsEtiquetas(rel)}</section>` : ''}
@@ -848,8 +933,8 @@ ${rel.length ? `<section aria-labelledby="h-rel"><div class="section-head"><h2 i
       mainEntity: { '@type': 'ItemList', numberOfItems: n, itemListElement: e.fotos.map((f, i) => ({ '@type': 'ListItem', position: i + 1, url: URL + f.url, name: f.titulo })) } },
   ];
   write(`fotos/${e.slug}/index.html`, layout({
-    title: fit(`${cap(e.nombre)}: fotos gratis en alta resolución | Fondo Blanco`, fit(`${cap(e.nombre)}: fotos gratis | Fondo Blanco`, `${cap(e.nombre)} — Fondo Blanco`)),
-    desc: cortar(`${n} fotos de ${e.nombre} gratis en alta resolución. Descarga en JPG sin registro ni marcas de agua, de uso libre, también comercial.`, 160),
+    title: fit(`${cap(e.nombre)}: imágenes, fotos y fondos gratis en HD | Fondo Blanco`, fit(`${cap(e.nombre)}: fotos gratis | Fondo Blanco`, `${cap(e.nombre)} — Fondo Blanco`)),
+    desc: cortar(`${n} imágenes y fondos de ${e.nombre} gratis en alta resolución. Descarga en JPG sin registro ni marcas de agua, de uso libre, también comercial.`, 160),
     canon: e.url, og: `${URL}/img/og/${e.fotos[0].slug}.jpg`, ogAlt: e.fotos[0].desc, body, jsonld, nav: 'colecciones' }));
 }
 
@@ -956,14 +1041,15 @@ function seo() {
     ...(paquetes.length ? [{ loc: '/paquetes/', pr: '0.8' }] : []),
     ...paquetes.map((p) => ({ loc: `/paquetes/${p.slug}/`, pr: '0.8' })),
     ...colecciones.map((c) => ({ loc: `/coleccion/${c.slug}/`, pr: '0.8' })),
-    { loc: '/fotos/', pr: '0.7' },
+    { loc: '/fotos/', pr: '0.7' }, { loc: '/fondos-lisos/', pr: '0.7' },
+    ...colores.map((c) => ({ loc: c.url, pr: '0.8', src: `/img/fondo/fondo-${c.slug}-1920x1080.png` })),
     ...etiquetas.map((e) => ({ loc: e.url, pr: '0.7' })),
     ...fotos.map((f) => ({ loc: f.url, pr: '0.7', img: f })),
     { loc: '/ampliar/', pr: '0.6' }, { loc: '/quitar-fondo/', pr: '0.6' }, { loc: '/licencia/', pr: '0.4' }, { loc: '/contacto/', pr: '0.3' }, { loc: '/terminos/', pr: '0.2' }, { loc: '/aviso-ia/', pr: '0.2' }, { loc: '/privacidad/', pr: '0.2' },
   ];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${urls.map((u) => `<url><loc>${URL}${u.loc}</loc><lastmod>${fechaDe(u.loc)}</lastmod><priority>${u.pr}</priority>${u.img ? `<image:image><image:loc>${URL}/img/${u.img.slug}-1600.webp</image:loc></image:image>` : ''}</url>`).join('\n')}
+${urls.map((u) => `<url><loc>${URL}${u.loc}</loc><lastmod>${fechaDe(u.loc)}</lastmod><priority>${u.pr}</priority>${u.img || u.src ? `<image:image><image:loc>${URL}${u.src || `/img/${u.img.slug}-1600.webp`}</image:loc></image:image>` : ''}</url>`).join('\n')}
 </urlset>
 `);
   write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${URL}/sitemap.xml\n`);
@@ -1001,6 +1087,8 @@ async function graficos() {
 
 await graficos();
 await calcularRecortes();
+await imagenesLisas();
+await leerMuestras();
 write('sitio.js', SITIO_JS);
 asistente();
 catalogo();
@@ -1009,6 +1097,8 @@ fotos.forEach(ficha);
 colecciones.forEach(coleccion);
 etiquetas.forEach(etiqueta);
 indiceEtiquetas();
+colores.forEach(paginaColor);
+indiceColores();
 bannerPage();
 if (paquetes.length) indicePaquetes();
 paquetes.forEach(paquete);

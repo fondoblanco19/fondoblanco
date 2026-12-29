@@ -44,6 +44,22 @@
     }).catch(() => { vacio.hidden = false; vacio.textContent = 'No se pudieron cargar tus favoritos. Recarga la página.'; });
   }
 
+  // ---------- fondos lisos ----------
+  const liso = $('#liso');
+  if (liso) {
+    const med = $('#liso-m'), fmt = $('#liso-f'), otra = $('#liso-otra'), iw = $('#liso-w'), ih = $('#liso-h'), info = $('#liso-info'), vista = $('.liso-vista', liso), tonos = $$('.liso-tonos button', liso);
+    let hex = tonos[0].dataset.hex;
+    tonos.forEach((b) => b.addEventListener('click', () => { hex = b.dataset.hex; tonos.forEach((x) => x.setAttribute('aria-pressed', x === b)); info.textContent = `${b.dataset.n} · ${hex}`; vista.style.setProperty('--c', hex); vista.classList.add('pintada'); }));
+    med.addEventListener('change', () => { otra.hidden = med.value !== 'otra'; });
+    $('#liso-dl').addEventListener('click', (e) => {
+      e.preventDefault();
+      const [w, h] = med.value === 'otra' ? [+iw.value, +ih.value] : med.value.split('x').map(Number);
+      if (!(w >= 1 && w <= 8000 && h >= 1 && h <= 8000)) return toast('Escribe medidas entre 1 y 8000 px');
+      const c = document.createElement('canvas'); c.width = w; c.height = h; const t = c.getContext('2d'); t.fillStyle = hex; t.fillRect(0, 0, w, h);
+      c.toBlob((b) => { if (!b) return toast('Tu navegador no pudo crear esa medida. Prueba una más pequeña.'); const a = document.createElement('a'); a.href = window.URL.createObjectURL(b); a.download = `fondo-${liso.dataset.slug}-${w}x${h}.${fmt.value === 'png' ? 'png' : 'jpg'}`; document.body.append(a); a.click(); a.remove(); setTimeout(() => window.URL.revokeObjectURL(a.href), 60000); }, `image/${fmt.value}`, 0.95);
+    });
+  }
+
   // ---------- ficha de foto ----------
   const ficha = $('#ficha');
   if (!ficha) return;

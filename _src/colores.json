@@ -1,0 +1,272 @@
+[
+ {
+  "slug": "blanco",
+  "nombre": "blanco",
+  "tonos": [
+   [
+    "Blanco puro",
+    "#ffffff"
+   ],
+   [
+    "Blanco hueso",
+    "#f7f3ea"
+   ],
+   [
+    "Marfil",
+    "#fffff0"
+   ],
+   [
+    "Blanco humo",
+    "#f5f5f5"
+   ],
+   [
+    "Perla",
+    "#eceae4"
+   ]
+  ],
+  "uso": "El blanco puro es el fondo de siempre para fotos de producto, catálogos y tiendas en línea. Para leer textos largos, un hueso o un marfil cansan menos la vista."
+ },
+ {
+  "slug": "negro",
+  "nombre": "negro",
+  "tonos": [
+   [
+    "Negro puro",
+    "#000000"
+   ],
+   [
+    "Negro suave",
+    "#121212"
+   ],
+   [
+    "Carbón",
+    "#1f1f1f"
+   ],
+   [
+    "Negro azulado",
+    "#0b1020"
+   ],
+   [
+    "Negro cálido",
+    "#171310"
+   ]
+  ],
+  "uso": "En pantallas OLED el negro puro apaga los píxeles, por eso se usa tanto en fondos de celular. En páginas y presentaciones suele verse mejor un negro suave, que contrasta menos con el texto."
+ },
+ {
+  "slug": "gris",
+  "nombre": "gris",
+  "tonos": [
+   [
+    "Gris claro",
+    "#d9d9d9"
+   ],
+   [
+    "Gris medio",
+    "#808080"
+   ],
+   [
+    "Gris oscuro",
+    "#3d3d3d"
+   ],
+   [
+    "Gris perla",
+    "#e5e4e2"
+   ],
+   [
+    "Gris azulado",
+    "#8a97a6"
+   ]
+  ],
+  "uso": "El gris es neutro: no cambia cómo se ven los demás colores. Sirve para retratos, fichas de producto y para calibrar o comparar colores (el gris medio es #808080)."
+ },
+ {
+  "slug": "azul",
+  "nombre": "azul",
+  "tonos": [
+   [
+    "Azul",
+    "#1e5bd8"
+   ],
+   [
+    "Azul claro",
+    "#a9d3f5"
+   ],
+   [
+    "Azul marino",
+    "#0b1f4b"
+   ],
+   [
+    "Azul rey",
+    "#1a3fbf"
+   ],
+   [
+    "Turquesa",
+    "#1fb5b5"
+   ]
+  ],
+  "uso": "El azul se asocia con confianza y calma. Funciona en presentaciones de empresa, documentos y fotos para carné, donde a veces piden un azul claro liso."
+ },
+ {
+  "slug": "verde",
+  "nombre": "verde",
+  "tonos": [
+   [
+    "Verde croma",
+    "#00b140"
+   ],
+   [
+    "Verde claro",
+    "#bfe3b4"
+   ],
+   [
+    "Verde bosque",
+    "#1f4d2e"
+   ],
+   [
+    "Verde oliva",
+    "#6b7a34"
+   ],
+   [
+    "Menta",
+    "#b8efd6"
+   ]
+  ],
+  "uso": "El verde croma (#00b140) es el que se usa para reemplazar el fondo en videos y directos. Los tonos bosque y oliva van bien con temas de naturaleza y productos orgánicos."
+ },
+ {
+  "slug": "rojo",
+  "nombre": "rojo",
+  "tonos": [
+   [
+    "Rojo",
+    "#d6182b"
+   ],
+   [
+    "Rojo vivo",
+    "#ff1f1f"
+   ],
+   [
+    "Vino",
+    "#6e1024"
+   ],
+   [
+    "Coral",
+    "#ff6f61"
+   ],
+   [
+    "Ladrillo",
+    "#a63d2b"
+   ]
+  ],
+  "uso": "El rojo llama la atención, así que rinde en ofertas, miniaturas y piezas de temporada. Con texto blanco encima se lee mejor un rojo oscuro que uno vivo."
+ },
+ {
+  "slug": "rosa",
+  "nombre": "rosa",
+  "tonos": [
+   [
+    "Rosa pastel",
+    "#ffd1dc"
+   ],
+   [
+    "Rosa",
+    "#f48fb1"
+   ],
+   [
+    "Fucsia",
+    "#e0218a"
+   ],
+   [
+    "Rosa viejo",
+    "#c98b8b"
+   ],
+   [
+    "Durazno",
+    "#ffcbb3"
+   ]
+  ],
+  "uso": "El rosa pastel es un clásico en belleza, repostería e invitaciones. El fucsia sirve cuando la pieza tiene que resaltar entre otras publicaciones."
+ },
+ {
+  "slug": "amarillo",
+  "nombre": "amarillo",
+  "tonos": [
+   [
+    "Amarillo",
+    "#ffd60a"
+   ],
+   [
+    "Amarillo pastel",
+    "#fff3b0"
+   ],
+   [
+    "Mostaza",
+    "#d6a11f"
+   ],
+   [
+    "Oro",
+    "#c9992e"
+   ],
+   [
+    "Limón",
+    "#f4f754"
+   ]
+  ],
+  "uso": "El amarillo con texto negro es de las combinaciones que más contrastan, ideal para avisos y miniaturas. Los tonos pastel quedan mejor en papelería y contenido infantil."
+ },
+ {
+  "slug": "beige",
+  "nombre": "beige",
+  "tonos": [
+   [
+    "Beige",
+    "#e8dcc8"
+   ],
+   [
+    "Arena",
+    "#d9c3a0"
+   ],
+   [
+    "Crema",
+    "#fbf3e0"
+   ],
+   [
+    "Café con leche",
+    "#c4a484"
+   ],
+   [
+    "Lino",
+    "#efe7da"
+   ]
+  ],
+  "uso": "El beige da un aire natural y cálido. Se usa mucho en marcas artesanales, decoración, bodas y fotos de producto con luz suave."
+ },
+ {
+  "slug": "morado",
+  "nombre": "morado",
+  "tonos": [
+   [
+    "Morado",
+    "#6a1fb0"
+   ],
+   [
+    "Lila",
+    "#cdb4f0"
+   ],
+   [
+    "Violeta oscuro",
+    "#2e1065"
+   ],
+   [
+    "Lavanda",
+    "#e6defa"
+   ],
+   [
+    "Ciruela",
+    "#5b2145"
+   ]
+  ],
+  "uso": "El morado se asocia con creatividad y fantasía. La lavanda sirve para bienestar y papelería; los violetas oscuros, para música, juegos y tecnología."
+ }
+]
