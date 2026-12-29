@@ -20,6 +20,8 @@ const HOY = new Date().toISOString().slice(0, 10);
 const URL = sitio.url;
 const paquetes = fs.existsSync(path.join(ROOT, '_src/paquetes.json')) ? read('_src/paquetes.json') : [];
 const enVenta = paquetes.filter((p) => /^https:\/\//.test(p.pago));   // solo los que tienen enlace de pago
+const SITIO_JS = fs.readFileSync(path.join(ROOT, '_build/sitio-cliente.js'), 'utf8');
+const SITIO_V = crypto.createHash('sha1').update(SITIO_JS).digest('hex').slice(0, 8);
 let ASIS_V = '';   // huella de /asistente.js (la fija asistente()); sirve para que el navegador no use una copia vieja
 
 // ---------- datos ----------
@@ -74,15 +76,16 @@ function write(rel, html) {
   fs.writeFileSync(file, html);
 }
 const ICON = {
+  fav: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-8-4.9-8-11A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8 2.9c0 6.1-8 11-8 11z"/></svg>',
   reg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 1.5v21M1.5 12h21"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg>',
   dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>',
   search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
   copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>',
 };
 
-function picture(f, { widths = [480, 960, 1600], sizes, eager = false, high = false, cls = '' } = {}) {
+function picture(f, { widths = [480, 960, 1600], sizes, eager = false, high = false, cls = '', principal = 0 } = {}) {
   const set = (ext) => widths.map((w) => `/img/${f.slug}-${w}.${ext} ${w}w`).join(', ');
-  const mid = widths.includes(960) ? 960 : widths[widths.length - 1];
+  const mid = principal || (widths.includes(960) ? 960 : widths[widths.length - 1]);
   return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img src="/img/${f.slug}-${mid}.webp" width="${f.w}" height="${f.h}" alt="${esc(f.desc)}"${cls ? ` class="${cls}"` : ''} loading="${eager ? 'eager' : 'lazy'}" decoding="async"${high ? ' fetchpriority="high"' : ''}></picture>`;
 }
 
@@ -134,7 +137,8 @@ function layout({ title, desc, canon, og, ogAlt, body, jsonld = [], script = '',
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-${noindex ? '<meta name="robots" content="noindex,follow">' : `<link rel="canonical" href="${URL}${canon}">`}
+${noindex ? '<meta name="robots" content="noindex,follow">' : `<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="${URL}${canon}">`}
 <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -170,6 +174,7 @@ ${paquetes.length ? `<a href="/paquetes/"${nav === 'paquetes' ? ' aria-current="
 <a href="/quitar-fondo/" class="hide-s"${nav === 'quitar' ? ' aria-current="page"' : ''}>Quitar<span class="hide-s"> fondo</span></a>
 <a href="/licencia/" class="hide-s"${nav === 'licencia' ? ' aria-current="page"' : ''}>Licencia</a>
 <a href="/contacto/" class="hide-s"${nav === 'contacto' ? ' aria-current="page"' : ''}>Contacto</a>
+<a href="/favoritos/" id="nav-fav" class="nav-fav"${nav === 'favoritos' ? ' aria-current="page"' : ''} hidden>${ICON.fav}<b>0</b></a>
 </nav>
 </div></header>
 <main id="contenido">
@@ -180,6 +185,7 @@ ${footer()}
 ${CC_HTML}
 ${script ? `<script>${script}</script>` : ''}
 <script>${CC_SCRIPT}</script>
+<script src="/sitio.js?v=${SITIO_V}" defer></script>
 ${ASIS_V ? `<script src="/asistente.js?v=${ASIS_V}" defer></script>` : ''}
 ${ext}
 </body>
@@ -193,7 +199,7 @@ function footer() {
 <div><h2>Fondo Blanco</h2><p>Banco de imágenes gratis en alta resolución. Descarga y usa: así de simple.</p></div>
 <div><h2>Colecciones</h2><ul>${colecciones.slice(0, 4).map((c) => `<li><a href="/coleccion/${c.slug}/">${esc(c.nombre)}</a></li>`).join('')}</ul></div>
 <div><h2>Más</h2><ul>${colecciones.slice(4).map((c) => `<li><a href="/coleccion/${c.slug}/">${esc(c.nombre)}</a></li>`).join('')}</ul></div>
-<div><h2>Sitio</h2><ul><li><a href="/ampliar/">Ampliar imagen</a></li><li><a href="/quitar-fondo/">Quitar fondo</a></li><li><a href="/banner/">Hacer un banner</a></li>${paquetes.length ? '<li><a href="/paquetes/">Paquetes</a></li>' : ''}<li><a href="/licencia/">Licencia y uso</a></li><li><a href="/terminos/">Términos de uso</a></li><li><a href="/aviso-ia/">Imágenes de IA</a></li><li><a href="/privacidad/">Privacidad</a></li><li><button class="linkbtn" type="button" data-cookies>Preferencias de cookies</button></li><li><a href="/contacto/">Contacto</a></li></ul></div>
+<div><h2>Sitio</h2><ul><li><a href="/ampliar/">Ampliar imagen</a></li><li><a href="/quitar-fondo/">Quitar fondo</a></li><li><a href="/banner/">Hacer un banner</a></li>${paquetes.length ? '<li><a href="/paquetes/">Paquetes</a></li>' : ''}<li><a href="/favoritos/">Favoritos</a></li><li><a href="/licencia/">Licencia y uso</a></li><li><a href="/terminos/">Términos de uso</a></li><li><a href="/aviso-ia/">Imágenes de IA</a></li><li><a href="/privacidad/">Privacidad</a></li><li><button class="linkbtn" type="button" data-cookies>Preferencias de cookies</button></li><li><a href="/contacto/">Contacto</a></li></ul></div>
 </div>
 <div class="foot-mark" aria-hidden="true">Fondo Blanco</div>
 <div class="foot-legal"><span>© ${new Date().getFullYear()} Fondo Blanco · Imágenes de uso libre</span><span>Tipografía: Archivo Black, Acumin Pro y Source Code Pro vía Adobe Fonts</span></div>
@@ -344,28 +350,95 @@ document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!=
   write('index.html', layout({ title: 'Fondo Blanco — Fotos de stock gratis en alta resolución', desc: cortar(`Banco de imágenes gratis: ${total} fotos de stock en alta resolución en ${colecciones.length} colecciones, como negocios, naturaleza, viajes y gastronomía. Descarga sin registro.`, 165), canon: '/', body, script, jsonld }));
 }
 
+// ---------- fotos parecidas ----------
+// Antes cada ficha mostraba las 6 primeras de su colección: siempre las mismas, y casi todas las fotos quedaban sin enlaces.
+// Ahora se comparan etiquetas y palabras del título (pesan más las poco comunes), la colección y el color.
+const N_PARECIDAS = 12, MIN_ENTRADAS = 4;
+const esTextura = (f) => [f.titulo, ...f.tags].some((t) => /^textura|\btextura\b/.test(norm(t)));
+const parecidas = (() => {
+  const VACIAS = new Set('para sobre desde entre con una unos unas las los del por que sin como fondo foto vista'.split(' '));
+  const pal = (t) => norm(t).split(/[^a-z0-9ñ]+/).filter((x) => x.length > 3 && !VACIAS.has(x));
+  const rasgos = fotos.map((f) => { const m = new Map(); for (const t of f.tags) { m.set('#' + slugify(t), 1.4); for (const x of pal(t)) m.set(x, Math.max(m.get(x) || 0, 0.8)); } for (const x of pal(f.titulo)) m.set(x, 1); return m; });
+  const df = new Map(); for (const m of rasgos) for (const k of m.keys()) df.set(k, (df.get(k) || 0) + 1);
+  const rgb = fotos.map((f) => [1, 3, 5].map((k) => parseInt(f.color.slice(k, k + 2), 16)));
+  const puntos = (i, j) => {
+    let p = 0; for (const [k, w] of rasgos[i]) { const v = rasgos[j].get(k); if (v) p += w * v * Math.log(fotos.length / df.get(k)); }
+    if (fotos[i].coleccion === fotos[j].coleccion) p += 1.2;
+    return p + 0.9 * (1 - Math.hypot(...rgb[i].map((v, k) => v - rgb[j][k])) / 441);
+  };
+  const orden = fotos.map((_, i) => fotos.map((__, j) => [j, i === j ? -1 : puntos(i, j)]).filter((x) => x[1] >= 0).sort((a, b) => b[1] - a[1]).map((x) => x[0]));
+  const out = orden.map((o) => o.slice(0, N_PARECIDAS)), entradas = fotos.map(() => 0);
+  out.forEach((o) => o.forEach((j) => { entradas[j]++; }));
+  // Que ninguna foto quede aislada: entra en los últimos puestos de sus vecinas más cercanas, en lugar de una muy repetida
+  fotos.forEach((_, i) => { for (const j of orden[i]) {
+    if (entradas[i] >= MIN_ENTRADAS) break;
+    if (out[j].includes(i)) continue;
+    const cola = out[j].map((x, k) => [k, entradas[x]]).slice(6).sort((a, b) => b[1] - a[1])[0];
+    if (cola[1] <= MIN_ENTRADAS + 1) continue;
+    entradas[out[j][cola[0]]]--; out[j][cola[0]] = i; entradas[i]++;
+  } });
+  return out.map((o) => o.map((j) => fotos[j]));
+})();
+
+// Tamaños listos para usar. El recorte se centra en la zona de interés de cada foto (_src/recortes.json, se completa solo).
+const TAMANOS = [['Celular e historias', 1080, 1920], ['Publicación vertical', 1080, 1350], ['Cuadrada', 1080, 1080], ['Pantalla y YouTube', 1920, 1080]];
+const RECORTES = path.join(ROOT, '_src/recortes.json');
+const recortes = fs.existsSync(RECORTES) ? JSON.parse(fs.readFileSync(RECORTES, 'utf8')) : {};
+async function calcularRecortes() {
+  const faltan = fotos.filter((f) => !recortes[f.slug]);
+  for (const f of faltan) {
+    // Energía = contraste local + diferencia con el color medio; se elige la ventana con más energía, con preferencia por el centro
+    const w0 = 96, { data, info } = await sharp(path.join(ROOT, 'img', `${f.slug}-480.webp`)).resize(w0).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    const h0 = info.height, px = (x, y, c) => data[(y * w0 + x) * 3 + c], med = [0, 1, 2].map((c) => { let t = 0; for (let i = c; i < data.length; i += 3) t += data[i]; return t / (w0 * h0); });
+    const col = new Float64Array(w0), fil = new Float64Array(h0);
+    for (let y = 0; y < h0 - 1; y++) for (let x = 0; x < w0 - 1; x++) {
+      let g = 0, d = 0; for (let c = 0; c < 3; c++) { g += Math.abs(px(x, y, c) - px(x + 1, y, c)) + Math.abs(px(x, y, c) - px(x, y + 1, c)); d += Math.abs(px(x, y, c) - med[c]); }
+      const e = g + 0.35 * d; col[x] += e; fil[y] += e;
+    }
+    const mejor = (v, frac) => {
+      const n = v.length, k = Math.min(n, Math.round(n * frac)); if (k >= n) return 0.5;
+      let max = -1, c = 0.5; for (let i = 0; i + k <= n; i++) { let t = 0; for (let j = i; j < i + k; j++) t += v[j]; const m = (i + k / 2) / n; t *= Math.exp(-(((m - 0.5) / 0.42) ** 2)); if (t > max) { max = t; c = m; } }
+      return +c.toFixed(3);
+    };
+    const v = TAMANOS.map(([, w, h]) => { const r = (w / h) / (f.w / f.h); return r < 1 ? [mejor(col, r), 0.5] : [0.5, mejor(fil, 1 / r)]; });
+    recortes[f.slug] = v;
+  }
+  if (faltan.length) write('_src/recortes.json', `{\n${Object.entries(recortes).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n')}\n}\n`);
+}
+
+// Paquete de pago que más se parece a una textura gratis
+const paqueteDe = (f) => {
+  const t = norm([f.titulo, ...f.tags].join(' ')), por = (s) => paquetes.find((p) => p.slug === s);
+  return (/papel|carton|acuarela/.test(t) && por('papel')) || (/plastic|vinilo|burbuja|holograf|cromo/.test(t) && por('plastico')) || (/pelicula|vintage|analog|fuga/.test(t) && por('pelicula-antigua')) || por('degradados-texturizados') || paquetes[0];
+};
+
 // ---------- ficha de foto ----------
 function ficha(f) {
-  const prev = fotos[(f.i - 1 + fotos.length) % fotos.length];
-  const next = fotos[(f.i + 1) % fotos.length];
-  const rel = f.col.fotos.filter((x) => x.slug !== f.slug).slice(0, 6);
-  const extra = rel.length < 3 ? fotos.filter((x) => x.coleccion !== f.coleccion).slice(0, 3 - rel.length) : [];
+  const grupo = f.col.fotos, pos = grupo.indexOf(f);   // anterior y siguiente, dentro de la misma colección
+  const prev = grupo[(pos - 1 + grupo.length) % grupo.length], next = grupo[(pos + 1) % grupo.length];
+  const rel = parecidas[f.i], tex = esTextura(f), cosa = tex ? 'textura' : 'foto', es4k = f.w >= 3840;
+  const red = encodeURIComponent(URL + f.url), txt = encodeURIComponent(`${f.titulo} (${cosa} gratis)`);
+  const paq = tex && paquetes.length ? paqueteDe(f) : null;
   const usos = (seoCol[f.coleccion] || {}).usos || 'proyectos web, redes sociales y presentaciones';
-  const contexto = `${f.titulo} es una foto gratis de la colección ${f.col.nombre.toLowerCase()}, en formato ${f.w >= f.h ? 'horizontal' : 'vertical'} de ${f.w}×${f.h} px. Sirve para ${usos}.${f.espacio ? ' Tiene espacio libre para añadir texto.' : ''} Se descarga sin registro.`;
+  const contexto = `${f.titulo} es una ${cosa} gratis de la colección ${f.col.nombre.toLowerCase()}, en formato ${f.w >= f.h ? 'horizontal' : 'vertical'} de ${f.w}×${f.h} px. Sirve para ${usos}.${f.espacio ? ' Tiene espacio libre para añadir texto.' : ''} Se descarga sin registro.`;
   const body = `<div class="wrap">
 <nav class="crumbs mono" aria-label="Ruta"><a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/coleccion/${f.coleccion}/">${esc(f.col.nombre)}</a><span aria-hidden="true">/</span><span aria-current="page">${f.code}</span></nav>
-<article class="photo">
-<div class="table"><figure class="print" style="--c:${f.color}">${picture(f, { widths: [960, 1600], sizes: '(max-width:960px) calc(100vw - 64px), min(58vw, 860px)', eager: true, high: true })}</figure></div>
+<article class="photo" id="ficha" data-slug="${f.slug}">
+<div class="table"><figure class="print" style="--c:${f.color}">${picture(f, { widths: [960, 1600], sizes: '(max-width:960px) calc(100vw - 64px), min(58vw, 860px)', eager: true, high: true, principal: 1600 })}</figure></div>
 <div class="sheet">
 <p class="label">${f.code} · ${esc(f.col.nombre)}</p>
 <h1>${esc(f.titulo)}</h1>
 <p class="desc">${esc(f.desc)}</p>
 <p class="ctx">${esc(contexto)}</p>
 <div class="actions">
-<a class="btn primary" href="${f.dl}" download>${ICON.dl}<span>Descargar gratis <small>· JPG ${mb(f.bytes)}</small></span></a>
-<div class="row"><button class="btn ghost" type="button" id="enlace">Copiar enlace</button></div>
+<a class="btn primary" id="descargar" href="${f.dl}" download>${ICON.dl}<span>Descargar gratis <small>· JPG ${mb(f.bytes)}</small></span></a>
+<div class="row"><button class="btn ghost" type="button" id="fav" data-slug="${f.slug}" aria-pressed="false">${ICON.fav}<span>Guardar</span></button><button class="btn ghost" type="button" id="enlace">Copiar enlace</button></div>
 </div>
-<p class="banner-cta"><a class="btn ghost" href="/banner/?foto=${f.slug}">Hacer un banner con esta foto →</a></p>
+<div class="listo" id="listo" role="status" hidden><p><b>Tu descarga empezó.</b> Mira también:</p><div class="listo-fotos"></div><p class="listo-mas"><a href="#parecidas">Ver más parecidas ↓</a></p></div>
+<p class="label">Descargar en otro tamaño</p>
+<ul class="tamanos">${TAMANOS.map(([n, w, h], k) => `<li><button type="button" data-w="${w}" data-h="${h}" data-p="${recortes[f.slug][k].join(',')}"><span>${n}</span><small>${w}×${h}</small></button></li>`).join('')}</ul>
+<p class="compartir"><span class="label">Compartir</span><a href="https://wa.me/?text=${txt}%20${red}" target="_blank" rel="noopener nofollow">WhatsApp</a><a href="https://www.pinterest.com/pin/create/button/?url=${red}&amp;media=${encodeURIComponent(`${URL}/pin/${f.slug}.jpg`)}&amp;description=${txt}" target="_blank" rel="noopener nofollow">Pinterest</a><a href="https://www.facebook.com/sharer/sharer.php?u=${red}" target="_blank" rel="noopener nofollow">Facebook</a></p>
+<p class="banner-cta"><a class="btn ghost" href="/banner/?foto=${f.slug}">Hacer un banner con esta ${cosa} →</a></p>
 <p class="note ia-note">Imagen generada con IA. Se ofrece sin garantías y su uso es tu responsabilidad. <a href="/aviso-ia/">Lee el aviso</a>.</p>
 <table class="specs"><tbody>
 <tr><th scope="row">Dimensiones</th><td>${f.w} × ${f.h} px${f.w >= 3840 ? ' · 4K' : ''}</td></tr>
@@ -381,14 +454,14 @@ function ficha(f) {
 <ul class="tags">${f.tags.map((t) => `<li><a href="${tagHref(t)}">${esc(t)}</a></li>`).join('')}</ul>
 </div>
 </article>
-<nav class="pager" aria-label="Otras fotos"><a href="${prev.url}" rel="prev"><span class="mono">← Anterior</span><strong>${esc(prev.titulo)}</strong></a><a href="${next.url}" rel="next"><span class="mono">Siguiente →</span><strong>${esc(next.titulo)}</strong></a></nav>
-<section aria-labelledby="h-rel"><div class="section-head"><h2 id="h-rel">Más de ${esc(f.col.nombre)}</h2><a class="mono" href="/coleccion/${f.coleccion}/">Ver colección →</a></div>
-<ul class="grid">${[...rel, ...extra].map((x) => card(x)).join('\n')}</ul></section>
+<section id="parecidas" aria-labelledby="h-rel"><div class="section-head"><h2 id="h-rel">${tex ? 'Texturas y fondos parecidos' : 'Fotos parecidas'}</h2><a class="mono" href="/coleccion/${f.coleccion}/">Ver ${esc(f.col.nombre)} →</a></div>
+<ul class="grid">${rel.map((x) => card(x)).join('\n')}</ul></section>
+${paq ? `<section class="paq-ficha" aria-labelledby="h-paqf"><div class="section-head"><h2 id="h-paqf">Paquetes exclusivos</h2><a class="mono" href="/paquetes/">Ver todos →</a></div><ul class="paq-lineup">${tarjetaPaquete(paq)}</ul></section>` : ''}
+<nav class="pager" aria-label="Otras fotos de ${esc(f.col.nombre)}"><a href="${prev.url}" rel="prev"><span class="mono">← Anterior</span><strong>${esc(prev.titulo)}</strong></a><a href="${next.url}" rel="next"><span class="mono">Siguiente →</span><strong>${esc(next.titulo)}</strong></a></nav>
 </div>`;
-  const script = `${SCRIPT_COMUN}document.getElementById('enlace').addEventListener('click',()=>copy(location.href.split('#')[0],'Enlace copiado'));document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>copy(b.dataset.v,'Color '+b.dataset.v+' copiado')));`;
   const jsonld = [
-    { '@context': 'https://schema.org', '@type': 'ImageObject', name: f.titulo, description: f.desc, contentUrl: URL + f.dl,
-      thumbnailUrl: `${URL}/img/${f.slug}-480.webp`, url: URL + f.url, width: f.w, height: f.h, encodingFormat: 'image/jpeg',
+    { '@context': 'https://schema.org', '@type': 'ImageObject', name: f.titulo, description: f.desc, contentUrl: `${URL}/img/${f.slug}-1600.webp`,
+      thumbnailUrl: `${URL}/img/${f.slug}-480.webp`, url: URL + f.url, width: 1600, height: Math.round(1600 * f.h / f.w), encodingFormat: 'image/webp',
       keywords: f.tags.join(', '), license: sitio.licencia.url, acquireLicensePage: `${URL}/licencia/`, creator: { '@type': 'Organization', name: 'Fondo Blanco', url: URL + '/' },
       isAccessibleForFree: true, digitalSourceType: 'http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia', inLanguage: 'es' },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -396,8 +469,8 @@ function ficha(f) {
       { '@type': 'ListItem', position: 2, name: f.col.nombre, item: `${URL}/coleccion/${f.coleccion}/` },
       { '@type': 'ListItem', position: 3, name: f.titulo, item: URL + f.url }] },
   ];
-  write(`foto/${f.slug}/index.html`, layout({ title: fit(`${f.titulo} — Foto gratis en alta resolución | Fondo Blanco`, fit(`${f.titulo} — Foto gratis | Fondo Blanco`, `${f.titulo} | Fondo Blanco`)), desc: cortar(`${f.desc} Descarga gratis en JPG ${f.w}×${f.h}.`, 165), canon: f.url,
-    og: `${URL}/img/og/${f.slug}.jpg`, ogAlt: f.desc, body, script, jsonld, type: 'article',
+  write(`foto/${f.slug}/index.html`, layout({ title: fit(`${f.titulo} — ${cap(cosa)} gratis en ${es4k ? '4K' : 'alta resolución'} | Fondo Blanco`, fit(`${f.titulo} — ${cap(cosa)} gratis${es4k ? ' 4K' : ''} | Fondo Blanco`, `${f.titulo} | Fondo Blanco`)), desc: cortar(`${f.desc} Descarga gratis en JPG ${f.w}×${f.h}.`, 165), canon: f.url,
+    og: `${URL}/img/og/${f.slug}.jpg`, ogAlt: f.desc, body, jsonld, type: 'article',
     // Botón «Ampliar a 4K»: usa el JPG original; si no existe, la versión de 1600 px.
     // Las fotos que ya son 4K no lo necesitan.
     ext: f.w >= 3840 ? '' : `<script src="/4k/fb4k.js" defer data-engine="/4k/" data-slug="${f.slug}" data-fallback="/img/${f.slug}-1600.webp"></script>` }));
@@ -512,6 +585,11 @@ f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector
     intro: '¿Necesitas ayuda, encontraste un error o tienes una duda sobre la licencia? Escríbenos y te respondemos.',
     html: `${form}<h2>Antes de escribir</h2><ul><li>Para dudas de uso, revisa primero la <a href="/licencia/">licencia</a>.</li><li>Si reportas una foto o pides retirarla, incluye su código (por ejemplo <code>FB-001</code>) y el motivo. Revisamos cada solicitud y, si corresponde, la retiramos lo antes posible.</li><li>Para consultar, corregir o borrar tus datos personales, elige el motivo «Mis datos personales».</li></ul>` });
 
+  // Favoritos: la lista vive en el navegador de cada persona, así que la página no se indexa
+  write('favoritos/index.html', layout({ title: 'Tus favoritos — Fondo Blanco', desc: 'Las fotos y texturas que guardaste en este navegador.', canon: '/favoritos/', noindex: true, nav: 'favoritos',
+    body: `<div class="wrap"><header class="page-head"><nav class="crumbs mono" aria-label="Ruta" style="margin:0"><a href="/">Inicio</a></nav><h1>Favoritos</h1><p>Las fotos que guardaste. Se quedan en este navegador, sin crear cuenta.</p></header>
+<p class="count mono" id="fav-n" hidden></p><p id="fav-vacio" class="fav-vacio" hidden>Todavía no tienes favoritos. Abre una foto y toca «Guardar». <a href="/">Ver las fotos</a></p>
+<ul class="grid" id="favoritos" data-cat="/catalogo.json?v=${CAT_V}"></ul></div>` }));
   write('404.html', layout({ title: 'Página no encontrada — Fondo Blanco', desc: 'Esta página no existe.', canon: '/404.html', noindex: true,
     body: `<div class="wrap"><header class="page-head"><p class="mono" style="color:var(--signal-ink);margin:0">Error 404</p><h1>Fuera de cuadro</h1><p>Esta página no existe o cambió de lugar. Las fotos del sitio anterior se reorganizaron en colecciones nuevas.</p></header>
 <div class="prose"><p><a class="btn ghost" href="/">Ver todas las fotos</a></p></div>
@@ -885,7 +963,7 @@ function seo() {
   ];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${urls.map((u) => `<url><loc>${URL}${u.loc}</loc><lastmod>${fechaDe(u.loc)}</lastmod><priority>${u.pr}</priority>${u.img ? `<image:image><image:loc>${URL}${u.img.dl}</image:loc></image:image>` : ''}</url>`).join('\n')}
+${urls.map((u) => `<url><loc>${URL}${u.loc}</loc><lastmod>${fechaDe(u.loc)}</lastmod><priority>${u.pr}</priority>${u.img ? `<image:image><image:loc>${URL}/img/${u.img.slug}-1600.webp</image:loc></image:image>` : ''}</url>`).join('\n')}
 </urlset>
 `);
   write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${URL}/sitemap.xml\n`);
@@ -922,6 +1000,8 @@ async function graficos() {
 }
 
 await graficos();
+await calcularRecortes();
+write('sitio.js', SITIO_JS);
 asistente();
 catalogo();
 portada();

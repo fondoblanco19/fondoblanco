@@ -59,6 +59,13 @@ Un botón «¿Dudas?» (abajo a la derecha, en todas las páginas) abre un chat 
 - **Metadatos de IA:** `_build/xmp.mjs` añade a cada JPG de `descargas/` el marcado IPTC «trainedAlgorithmicMedia», derechos y enlace a `/aviso-ia/`, sin recomprimir. `npm run imagenes` lo aplica a las fotos nuevas, y el botón 4K hace lo mismo con sus archivos.
 - Si algún día se añade analítica o publicidad, hay que actualizar `/privacidad/`, el aviso y subir `TERMS_VERSION`.
 
+## Ficha de foto
+
+- **Fotos parecidas:** se calculan solas en cada build (etiquetas, título, colección y color) y ninguna foto queda sin enlaces.
+- **Otros tamaños:** los recortes se hacen en el navegador. El centro de cada recorte está en `_src/recortes.json` y se completa solo para las fotos nuevas; se puede corregir a mano (valores de 0 a 1: horizontal, vertical).
+- **Favoritos:** se guardan en el navegador (`localStorage`, `fb_fav`) y se ven en `/favoritos/`.
+- **Código del navegador:** `_build/sitio-cliente.js` (se publica como `/sitio.js`).
+
 ## Paquetes de pago
 
 - **Datos:** `_src/paquetes.json`. Pega en `pago` el enlace del producto y ejecuta `npm run build`: la página cambia de «Muy pronto a la venta» al botón de compra. La sección `/paquetes/` y la portada muestran todos los paquetes del archivo.
