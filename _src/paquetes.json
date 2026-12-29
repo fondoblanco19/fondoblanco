@@ -820,5 +820,690 @@
     "color": "#b0d2e3"
    }
   ]
+ },
+ {
+  "slug": "vidrio-optico",
+  "titulo": "Vidrio óptico",
+  "subtitulo": "25 texturas en 4K",
+  "precio": 7,
+  "moneda": "USD",
+  "_pago": "Pega en «pago» el enlace del producto (por ejemplo https://payhip.com/b/XXXX). Mientras esté vacío, la página dice «Muy pronto a la venta».",
+  "pago": "",
+  "desc": "25 fondos exclusivos en 4K de luz de colores vista a través de vidrio: anillos, varillas, burbujas, espirales, abanicos, marcos y bloques.",
+  "items": [
+   {
+    "archivo": "01-anillos-prisma",
+    "titulo": "Anillos prisma",
+    "color": "#735373"
+   },
+   {
+    "archivo": "02-varillas-de-neon",
+    "titulo": "Varillas de neón",
+    "color": "#7a3a73"
+   },
+   {
+    "archivo": "03-burbujas-de-hielo",
+    "titulo": "Burbujas de hielo",
+    "color": "#466788"
+   },
+   {
+    "archivo": "04-ondas-de-fuego",
+    "titulo": "Ondas de fuego",
+    "color": "#76411f"
+   },
+   {
+    "archivo": "05-marcos-dorados",
+    "titulo": "Marcos dorados",
+    "color": "#80612e"
+   },
+   {
+    "archivo": "06-espiral-aurora",
+    "titulo": "Espiral aurora",
+    "color": "#517683"
+   },
+   {
+    "archivo": "07-abanico-de-atardecer",
+    "titulo": "Abanico de atardecer",
+    "color": "#753944"
+   },
+   {
+    "archivo": "08-bloques-acidos",
+    "titulo": "Bloques ácidos",
+    "color": "#638c4b"
+   },
+   {
+    "archivo": "09-flechas-prisma",
+    "titulo": "Flechas prisma",
+    "color": "#69517a"
+   },
+   {
+    "archivo": "10-doble-centro-rubi",
+    "titulo": "Doble centro rubí",
+    "color": "#802e3f"
+   },
+   {
+    "archivo": "11-petalos-de-coral",
+    "titulo": "Pétalos de coral",
+    "color": "#925c61"
+   },
+   {
+    "archivo": "12-arcos-del-mar",
+    "titulo": "Arcos del mar",
+    "color": "#428080"
+   },
+   {
+    "archivo": "13-cortina-de-plata",
+    "titulo": "Cortina de plata",
+    "color": "#53575e"
+   },
+   {
+    "archivo": "14-anillos-pastel",
+    "titulo": "Anillos pastel",
+    "color": "#dadcef"
+   },
+   {
+    "archivo": "15-rombos-de-hielo",
+    "titulo": "Rombos de hielo",
+    "color": "#486888"
+   },
+   {
+    "archivo": "16-varillas-diagonales-de-fuego",
+    "titulo": "Varillas diagonales de fuego",
+    "color": "#7f3b1e"
+   },
+   {
+    "archivo": "17-hexagonos-arcoiris",
+    "titulo": "Hexágonos arcoíris",
+    "color": "#8c8252"
+   },
+   {
+    "archivo": "18-burbujas-de-atardecer",
+    "titulo": "Burbujas de atardecer",
+    "color": "#a45249"
+   },
+   {
+    "archivo": "19-seda-de-neon",
+    "titulo": "Seda de neón",
+    "color": "#8b4282"
+   },
+   {
+    "archivo": "20-ovalos-dorados",
+    "titulo": "Óvalos dorados",
+    "color": "#553f1d"
+   },
+   {
+    "archivo": "21-molino-de-aurora",
+    "titulo": "Molino de aurora",
+    "color": "#3d5c66"
+   },
+   {
+    "archivo": "22-menta-ondulada",
+    "titulo": "Menta ondulada",
+    "color": "#79c0b7"
+   },
+   {
+    "archivo": "23-triangulos-de-rubi",
+    "titulo": "Triángulos de rubí",
+    "color": "#913547"
+   },
+   {
+    "archivo": "24-lluvia-prisma",
+    "titulo": "Lluvia prisma",
+    "color": "#684c67"
+   },
+   {
+    "archivo": "25-ojo-de-mar",
+    "titulo": "Ojo de mar",
+    "color": "#3a5f62"
+   }
+  ]
+ },
+ {
+  "slug": "acuarela",
+  "titulo": "Texturas de acuarela",
+  "subtitulo": "25 texturas en 4K",
+  "precio": 7,
+  "moneda": "USD",
+  "_pago": "Pega en «pago» el enlace del producto (por ejemplo https://payhip.com/b/XXXX). Mientras esté vacío, la página dice «Muy pronto a la venta».",
+  "pago": "",
+  "desc": "25 acuarelas exclusivas en 4K sobre papel de grano grueso: manchas, pinceladas, cielos, marcos, montañas, noche estrellada y salpicaduras.",
+  "items": [
+   {
+    "archivo": "01-salvia-y-crema",
+    "titulo": "Salvia y crema",
+    "color": "#e1e4d4"
+   },
+   {
+    "archivo": "02-atardecer-mojado",
+    "titulo": "Atardecer mojado",
+    "color": "#ca9298"
+   },
+   {
+    "archivo": "03-pinceladas-de-colores",
+    "titulo": "Pinceladas de colores",
+    "color": "#d4c6a9"
+   },
+   {
+    "archivo": "04-circulos-pastel",
+    "titulo": "Círculos pastel",
+    "color": "#ede5e2"
+   },
+   {
+    "archivo": "05-mar-en-capas",
+    "titulo": "Mar en capas",
+    "color": "#779bb0"
+   },
+   {
+    "archivo": "06-noche-estrellada",
+    "titulo": "Noche estrellada",
+    "color": "#110f2b"
+   },
+   {
+    "archivo": "07-cielo-con-nubes",
+    "titulo": "Cielo con nubes",
+    "color": "#b9d4e4"
+   },
+   {
+    "archivo": "08-marco-rosa",
+    "titulo": "Marco rosa",
+    "color": "#eab7bf"
+   },
+   {
+    "archivo": "09-azul-indigo",
+    "titulo": "Azul índigo",
+    "color": "#5d6e9c"
+   },
+   {
+    "archivo": "10-salpicaduras-alegres",
+    "titulo": "Salpicaduras alegres",
+    "color": "#f7f4f0"
+   },
+   {
+    "archivo": "11-verde-bosque",
+    "titulo": "Verde bosque",
+    "color": "#608c60"
+   },
+   {
+    "archivo": "12-esquinas-azules",
+    "titulo": "Esquinas azules",
+    "color": "#d0dae7"
+   },
+   {
+    "archivo": "13-durazno-y-oro",
+    "titulo": "Durazno y oro",
+    "color": "#f4d8bc"
+   },
+   {
+    "archivo": "14-montanas-de-niebla",
+    "titulo": "Montañas de niebla",
+    "color": "#a2aeb6"
+   },
+   {
+    "archivo": "15-lavado-violeta",
+    "titulo": "Lavado violeta",
+    "color": "#b891c7"
+   },
+   {
+    "archivo": "16-cuadro-con-cinta",
+    "titulo": "Cuadro con cinta",
+    "color": "#cbd6c8"
+   },
+   {
+    "archivo": "17-gris-de-lluvia",
+    "titulo": "Gris de lluvia",
+    "color": "#b6babe"
+   },
+   {
+    "archivo": "18-rojo-carmin",
+    "titulo": "Rojo carmín",
+    "color": "#cf8588"
+   },
+   {
+    "archivo": "19-menta-y-lila",
+    "titulo": "Menta y lila",
+    "color": "#d5dddf"
+   },
+   {
+    "archivo": "20-pinceladas-monocromas",
+    "titulo": "Pinceladas monocromas",
+    "color": "#979a9e"
+   },
+   {
+    "archivo": "21-lavanda-en-circulos",
+    "titulo": "Lavanda en círculos",
+    "color": "#e0dbea"
+   },
+   {
+    "archivo": "22-otono",
+    "titulo": "Otoño",
+    "color": "#c28e5d"
+   },
+   {
+    "archivo": "23-aguamarina-profunda",
+    "titulo": "Aguamarina profunda",
+    "color": "#4c8988"
+   },
+   {
+    "archivo": "24-flor-de-agua",
+    "titulo": "Flor de agua",
+    "color": "#f0b1b8"
+   },
+   {
+    "archivo": "25-tierra-y-arena",
+    "titulo": "Tierra y arena",
+    "color": "#cbac90"
+   }
+  ]
+ },
+ {
+  "slug": "luz-prismatica",
+  "titulo": "Luz prismática",
+  "subtitulo": "25 texturas en 4K",
+  "precio": 7,
+  "moneda": "USD",
+  "_pago": "Pega en «pago» el enlace del producto (por ejemplo https://payhip.com/b/XXXX). Mientras esté vacío, la página dice «Muy pronto a la venta».",
+  "pago": "",
+  "desc": "25 fondos exclusivos en 4K de luz separada en colores por el cristal: vasos, esferas, tubos, burbujas y ondas sobre negro.",
+  "items": [
+   {
+    "archivo": "01-vaso-de-luz",
+    "titulo": "Vaso de luz",
+    "color": "#4f4b46"
+   },
+   {
+    "archivo": "02-llama-de-cristal",
+    "titulo": "Llama de cristal",
+    "color": "#1f2022"
+   },
+   {
+    "archivo": "03-tubos-de-luz",
+    "titulo": "Tubos de luz",
+    "color": "#4a4847"
+   },
+   {
+    "archivo": "04-dos-esferas",
+    "titulo": "Dos esferas",
+    "color": "#37332d"
+   },
+   {
+    "archivo": "05-seda-electrica",
+    "titulo": "Seda eléctrica",
+    "color": "#302945"
+   },
+   {
+    "archivo": "06-arco-dorado",
+    "titulo": "Arco dorado",
+    "color": "#3d3229"
+   },
+   {
+    "archivo": "07-gotas-de-prisma",
+    "titulo": "Gotas de prisma",
+    "color": "#494438"
+   },
+   {
+    "archivo": "08-cinta-magenta",
+    "titulo": "Cinta magenta",
+    "color": "#26181d"
+   },
+   {
+    "archivo": "09-ventana-de-agua",
+    "titulo": "Ventana de agua",
+    "color": "#28373d"
+   },
+   {
+    "archivo": "10-persiana-prisma",
+    "titulo": "Persiana prisma",
+    "color": "#474242"
+   },
+   {
+    "archivo": "11-anillo-violeta",
+    "titulo": "Anillo violeta",
+    "color": "#271d34"
+   },
+   {
+    "archivo": "12-fogata-de-vidrio",
+    "titulo": "Fogata de vidrio",
+    "color": "#271e1b"
+   },
+   {
+    "archivo": "13-diagonal-boreal",
+    "titulo": "Diagonal boreal",
+    "color": "#212f2c"
+   },
+   {
+    "archivo": "14-lente-gigante",
+    "titulo": "Lente gigante",
+    "color": "#3a3933"
+   },
+   {
+    "archivo": "15-humo-iridiscente",
+    "titulo": "Humo iridiscente",
+    "color": "#594d4f"
+   },
+   {
+    "archivo": "16-reflejo-partido",
+    "titulo": "Reflejo partido",
+    "color": "#3a353b"
+   },
+   {
+    "archivo": "17-burbuja-rosa",
+    "titulo": "Burbuja rosa",
+    "color": "#2d2329"
+   },
+   {
+    "archivo": "18-rio-de-luz",
+    "titulo": "Río de luz",
+    "color": "#2c2d44"
+   },
+   {
+    "archivo": "19-vasos-cruzados",
+    "titulo": "Vasos cruzados",
+    "color": "#565552"
+   },
+   {
+    "archivo": "20-espectro-sobre-blanco",
+    "titulo": "Espectro sobre blanco",
+    "color": "#f3f2f1"
+   },
+   {
+    "archivo": "21-cristal-roto",
+    "titulo": "Cristal roto",
+    "color": "#585151"
+   },
+   {
+    "archivo": "22-cometa",
+    "titulo": "Cometa",
+    "color": "#35231d"
+   },
+   {
+    "archivo": "23-ola-turquesa",
+    "titulo": "Ola turquesa",
+    "color": "#3e5f5f"
+   },
+   {
+    "archivo": "24-perlas-de-luz",
+    "titulo": "Perlas de luz",
+    "color": "#5f5851"
+   },
+   {
+    "archivo": "25-eclipse-prisma",
+    "titulo": "Eclipse prisma",
+    "color": "#3c332f"
+   }
+  ]
+ },
+ {
+  "slug": "papel-pegado",
+  "titulo": "Papel pegado",
+  "subtitulo": "25 texturas en 4K",
+  "precio": 7,
+  "moneda": "USD",
+  "_pago": "Pega en «pago» el enlace del producto (por ejemplo https://payhip.com/b/XXXX). Mientras esté vacío, la página dice «Muy pronto a la venta».",
+  "pago": "",
+  "desc": "25 texturas exclusivas en 4K de papel pegado a la pared: arrugas, burbujas de aire, dobleces y afiches con franjas, puntos y círculos, en muchos colores.",
+  "items": [
+   {
+    "archivo": "01-blanco-clasico",
+    "titulo": "Blanco clásico",
+    "color": "#ebe9e6"
+   },
+   {
+    "archivo": "02-negro-mate",
+    "titulo": "Negro mate",
+    "color": "#242428"
+   },
+   {
+    "archivo": "03-rojo-afiche",
+    "titulo": "Rojo afiche",
+    "color": "#c92430"
+   },
+   {
+    "archivo": "04-kraft-pegado",
+    "titulo": "Kraft pegado",
+    "color": "#b88959"
+   },
+   {
+    "archivo": "05-azul-con-sol-rojo",
+    "titulo": "Azul con sol rojo",
+    "color": "#435070"
+   },
+   {
+    "archivo": "06-amarillo-con-ampollas",
+    "titulo": "Amarillo con ampollas",
+    "color": "#f0b71b"
+   },
+   {
+    "archivo": "07-franjas-retro",
+    "titulo": "Franjas retro",
+    "color": "#a97e68"
+   },
+   {
+    "archivo": "08-rosa-estallido",
+    "titulo": "Rosa estallido",
+    "color": "#eeadbb"
+   },
+   {
+    "archivo": "09-pliegues-verticales",
+    "titulo": "Pliegues verticales",
+    "color": "#dee5e3"
+   },
+   {
+    "archivo": "10-verde-doblado",
+    "titulo": "Verde doblado",
+    "color": "#307a57"
+   },
+   {
+    "archivo": "11-puntos-pop",
+    "titulo": "Puntos pop",
+    "color": "#f2c1b4"
+   },
+   {
+    "archivo": "12-gris-muy-arrugado",
+    "titulo": "Gris muy arrugado",
+    "color": "#a8acb1"
+   },
+   {
+    "archivo": "13-degradado-atardecer",
+    "titulo": "Degradado atardecer",
+    "color": "#cc816c"
+   },
+   {
+    "archivo": "14-turquesa-brillante",
+    "titulo": "Turquesa brillante",
+    "color": "#13b4af"
+   },
+   {
+    "archivo": "15-mitad-y-mitad",
+    "titulo": "Mitad y mitad",
+    "color": "#8b8885"
+   },
+   {
+    "archivo": "16-bordes-rasgados",
+    "titulo": "Bordes rasgados",
+    "color": "#e3daca"
+   },
+   {
+    "archivo": "17-violeta-diagonal",
+    "titulo": "Violeta diagonal",
+    "color": "#6949a7"
+   },
+   {
+    "archivo": "18-crema-antigua",
+    "titulo": "Crema antigua",
+    "color": "#e5d2a8"
+   },
+   {
+    "archivo": "19-naranja-con-circulos",
+    "titulo": "Naranja con círculos",
+    "color": "#de7c43"
+   },
+   {
+    "archivo": "20-azul-marino-suave",
+    "titulo": "Azul marino suave",
+    "color": "#1f3159"
+   },
+   {
+    "archivo": "21-lila-en-calma",
+    "titulo": "Lila en calma",
+    "color": "#ccbee5"
+   },
+   {
+    "archivo": "22-rayas-verdes",
+    "titulo": "Rayas verdes",
+    "color": "#98bb9d"
+   },
+   {
+    "archivo": "23-dos-centros",
+    "titulo": "Dos centros",
+    "color": "#d8d3cb"
+   },
+   {
+    "archivo": "24-vino-gastado",
+    "titulo": "Vino gastado",
+    "color": "#701933"
+   },
+   {
+    "archivo": "25-celeste-con-aire",
+    "titulo": "Celeste con aire",
+    "color": "#a8d2e9"
+   }
+  ]
+ },
+ {
+  "slug": "tinta-gastada",
+  "titulo": "Tinta gastada",
+  "subtitulo": "25 texturas en 4K",
+  "precio": 7,
+  "moneda": "USD",
+  "_pago": "Pega en «pago» el enlace del producto (por ejemplo https://payhip.com/b/XXXX). Mientras esté vacío, la página dice «Muy pronto a la venta».",
+  "pago": "",
+  "desc": "25 texturas exclusivas en 4K de color gastado sobre papel: tonos pastel, dobleces, barridos, grano y pedazos sin tinta.",
+  "items": [
+   {
+    "archivo": "01-coral-gastado",
+    "titulo": "Coral gastado",
+    "color": "#fdbda3"
+   },
+   {
+    "archivo": "02-menta-barrida",
+    "titulo": "Menta barrida",
+    "color": "#cfe9d6"
+   },
+   {
+    "archivo": "03-lavanda-doblada",
+    "titulo": "Lavanda doblada",
+    "color": "#e0c6e8"
+   },
+   {
+    "archivo": "04-cielo-raspado",
+    "titulo": "Cielo raspado",
+    "color": "#c7e3f2"
+   },
+   {
+    "archivo": "05-atardecer-de-tela",
+    "titulo": "Atardecer de tela",
+    "color": "#f7bb97"
+   },
+   {
+    "archivo": "06-verde-prensado",
+    "titulo": "Verde prensado",
+    "color": "#b3d6ae"
+   },
+   {
+    "archivo": "07-rosa-chicle",
+    "titulo": "Rosa chicle",
+    "color": "#fcc3c6"
+   },
+   {
+    "archivo": "08-azul-y-terracota",
+    "titulo": "Azul y terracota",
+    "color": "#bababa"
+   },
+   {
+    "archivo": "09-oro-viejo",
+    "titulo": "Oro viejo",
+    "color": "#f0dcb3"
+   },
+   {
+    "archivo": "10-uva-y-durazno",
+    "titulo": "Uva y durazno",
+    "color": "#d8b2bd"
+   },
+   {
+    "archivo": "11-humo-gris",
+    "titulo": "Humo gris",
+    "color": "#bbbfc4"
+   },
+   {
+    "archivo": "12-tropical",
+    "titulo": "Tropical",
+    "color": "#bcd0a1"
+   },
+   {
+    "archivo": "13-papel-de-carta",
+    "titulo": "Papel de carta",
+    "color": "#f0ddc6"
+   },
+   {
+    "archivo": "14-cereza",
+    "titulo": "Cereza",
+    "color": "#f0a5a6"
+   },
+   {
+    "archivo": "15-acuarela-gastada",
+    "titulo": "Acuarela gastada",
+    "color": "#d8c2d5"
+   },
+   {
+    "archivo": "16-bosque-de-niebla",
+    "titulo": "Bosque de niebla",
+    "color": "#b9ccbb"
+   },
+   {
+    "archivo": "17-neon-suave",
+    "titulo": "Neón suave",
+    "color": "#eec9a1"
+   },
+   {
+    "archivo": "18-mar-de-sal",
+    "titulo": "Mar de sal",
+    "color": "#9ccfd4"
+   },
+   {
+    "archivo": "19-ladrillo-lavado",
+    "titulo": "Ladrillo lavado",
+    "color": "#dcab96"
+   },
+   {
+    "archivo": "20-algodon-de-azucar",
+    "titulo": "Algodón de azúcar",
+    "color": "#e4d6f0"
+   },
+   {
+    "archivo": "21-limon-y-lima",
+    "titulo": "Limón y lima",
+    "color": "#ddea9f"
+   },
+   {
+    "archivo": "22-carbon-y-rosa",
+    "titulo": "Carbón y rosa",
+    "color": "#e8b4ba"
+   },
+   {
+    "archivo": "23-indigo-prensado",
+    "titulo": "Índigo prensado",
+    "color": "#9ca6d2"
+   },
+   {
+    "archivo": "24-arena-rosada",
+    "titulo": "Arena rosada",
+    "color": "#f3dcce"
+   },
+   {
+    "archivo": "25-arcoiris-desvanecido",
+    "titulo": "Arcoíris desvanecido",
+    "color": "#d8cbb7"
+   }
+  ]
  }
 ]
