@@ -14,14 +14,9 @@
   const ENGINE = new URL(S?.dataset.engine || '.', S?.src || location.href).href;
   const CONFIG = {
     targetWidth: 3840,        // 4K UHD
-    maxInputPixels: 1.3e6,    // la foto se reduce a este tamaño antes de la IA: más rápido, y la IA rehace el detalle
     sharpen: 12,              // 0-100
     quality: 0.92,
-    pad: 16,
   };
-  // Safari en iPhone/iPad no admite lienzos de más de 16,7 MP; la IA trabaja en un lienzo ×4, así que ahí la entrada va a ≤ 1 MP.
-  const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const maxIn = () => IOS ? Math.min(CONFIG.maxInputPixels, 1.0e6) : CONFIG.maxInputPixels;
   const FB4K = window.FB4K = {
     config: CONFIG,
     /* Gancho de pago. Hoy: todo gratis. Mañana: consultar al servidor créditos/compra de {slug}. */
@@ -72,7 +67,7 @@
       <p id="fb4k-err" class="fb4k-err" hidden></p>
       <div class="fb4k-row"><button class="sec" id="fb4k-cancel">Cancelar</button></div></div>`;
     document.body.appendChild(ui);
-    ui.querySelector('#fb4k-cancel').onclick = () => { cancelled = true; if (!busy) closeUI(); else set(null, 'Cancelando…'); };
+    ui.querySelector('#fb4k-cancel').onclick = () => { cancelled = true; ctl?.abort(); if (!busy) closeUI(); else set(null, 'Cancelando…'); };
   }
   const closeUI = () => { ui?.remove(); ui = null; };
   function set(p, txt, eta, title) {
@@ -115,91 +110,21 @@
     } finally { busy = false; }
   }
 
-  /* ---------- motor ---------- */
+  /* ---------- motor: el mismo de /ampliar/ (ia.js), en segundo plano ---------- */
   const loadScript = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('No se pudo cargar el motor de IA.')); document.head.appendChild(s); });
-  let enginePromise = null;
-  function engine() {
-    return enginePromise ||= (async () => {
-      let gpu = false;
-      try { gpu = !!(navigator.gpu && await navigator.gpu.requestAdapter()); } catch { /* sin WebGPU */ }
-      await loadScript(ENGINE + 'ort/' + (gpu ? 'ort.webgpu.min.js' : 'ort.wasm.min.js'));
-      const ort = window.ort;
-      ort.env.wasm.wasmPaths = ENGINE + 'ort/';
-      ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(navigator.hardwareConcurrency || 4, 8) : 1;
-      ort.env.wasm.proxy = false;
-      const mr = await fetch(ENGINE + 'model/realesr-general-x4v3.onnx');
-      if (!mr.ok) throw new Error('No se pudo descargar el modelo de IA. Revisa tu conexión e inténtalo de nuevo.');
-      const buf = await mr.arrayBuffer();
-      const make = eps => ort.InferenceSession.create(buf, { executionProviders: eps, graphOptimizationLevel: 'all' });
-      let session, backend;
-      try { session = await make(gpu ? ['webgpu'] : ['wasm']); backend = gpu ? 'webgpu' : 'wasm'; }
-      catch { session = await make(['wasm']); backend = 'wasm'; }
-      return { ort, session, backend };
-    })();
-  }
-  const fmtTime = s => s < 60 ? Math.round(s) + ' s' : Math.floor(s / 60) + ' min ' + Math.round(s % 60) + ' s';
-
+  const fmtTime = s => s < 60 ? Math.max(1, Math.round(s)) + ' s' : Math.floor(s / 60) + ' min ' + Math.round(s % 60) + ' s';
+  let ctl = null;
   async function upscaleTo4K(bitmap) {
-    set(6, 'Cargando la IA (la primera vez descarga ~5 MB y el motor)…');
-    const { ort, session, backend } = await engine();
+    set(6, 'Cargando la IA (la primera vez se descarga)…');
+    if (!window.FBIA) await loadScript(ENGINE + 'ia.js?v=' + (S?.dataset.v || ''));
     if (cancelled) throw new Error('cancelado');
-
-    // 1) tamaño de trabajo
-    let w = bitmap.width, h = bitmap.height;
-    if (w * h > maxIn()) { const k = Math.sqrt(maxIn() / (w * h)); w = Math.round(w * k); h = Math.round(h * k); }
-    const src = document.createElement('canvas'); src.width = w; src.height = h;
-    const sg = src.getContext('2d', { willReadFrequently: true }); sg.imageSmoothingQuality = 'high'; sg.drawImage(bitmap, 0, 0, w, h);
-    const sd = sg.getImageData(0, 0, w, h).data;
-
-    // 2) IA por bloques
-    const fast = backend === 'webgpu', core = fast ? 224 : 96, PAD = CONFIG.pad, T = core + PAD * 2, OT = T * 4;
-    const big = document.createElement('canvas'); big.width = w * 4; big.height = h * 4;
-    const bg = big.getContext('2d');
-    const input = new Float32Array(3 * T * T), plane = T * T, oplane = OT * OT;
-    const tx = Math.ceil(w / core), ty = Math.ceil(h / core), total = tx * ty, t0 = performance.now();
-    let done = 0;
-    for (let j0 = 0; j0 < ty; j0++) for (let i0 = 0; i0 < tx; i0++) {
-      if (cancelled) throw new Error('cancelado');
-      const x0 = i0 * core, y0 = j0 * core, cw = Math.min(core, w - x0), ch = Math.min(core, h - y0);
-      for (let j = 0; j < T; j++) {
-        let sy = y0 - PAD + j; sy = sy < 0 ? 0 : sy >= h ? h - 1 : sy;
-        for (let i = 0; i < T; i++) {
-          let sx = x0 - PAD + i; sx = sx < 0 ? 0 : sx >= w ? w - 1 : sx;
-          const p = (sy * w + sx) * 4, o = j * T + i;
-          input[o] = sd[p] / 255; input[plane + o] = sd[p + 1] / 255; input[2 * plane + o] = sd[p + 2] / 255;
-        }
-      }
-      const out = (await session.run({ input: new ort.Tensor('float32', input, [1, 3, T, T]) })).output.data;
-      const ow = cw * 4, oh = ch * 4, img = new ImageData(ow, oh), px = img.data, off = PAD * 4;
-      for (let j = 0; j < oh; j++) {
-        const row = (j + off) * OT + off;
-        for (let i = 0; i < ow; i++) {
-          const o = row + i, q = (j * ow + i) * 4;
-          const r = out[o] * 255 + .5, g = out[oplane + o] * 255 + .5, b = out[2 * oplane + o] * 255 + .5;
-          px[q] = r < 0 ? 0 : r > 255 ? 255 : r; px[q + 1] = g < 0 ? 0 : g > 255 ? 255 : g; px[q + 2] = b < 0 ? 0 : b > 255 ? 255 : b; px[q + 3] = 255;
-        }
-      }
-      bg.putImageData(img, x0 * 4, y0 * 4);
-      done++;
-      const el = (performance.now() - t0) / 1000;
-      set(8 + 82 * done / total, `Ampliando con IA · bloque ${done} de ${total}`, done >= 2 ? `Quedan ≈ ${fmtTime(el / (done / total) - el)} · ${fast ? 'tarjeta gráfica' : 'procesador'}` : 'Calculando tiempo…', 'Ampliando a 4K');
-      await new Promise(r => setTimeout(r, 0));
-    }
-
-    // 3) ajuste a 3840 px de ancho + nitidez + JPG
-    set(92, 'Ajustando a 4K…');
-    const tw = CONFIG.targetWidth, th = Math.round(bitmap.height * tw / bitmap.width);
-    let cur = big;
-    while (cur.width / 2 > tw) {            // reducción en pasos de ½ para conservar nitidez
-      const c = document.createElement('canvas'); c.width = Math.round(cur.width / 2); c.height = Math.round(cur.height / 2);
-      const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(cur, 0, 0, c.width, c.height); cur = c;
-    }
-    const fin = document.createElement('canvas'); fin.width = tw; fin.height = th;
-    const fg = fin.getContext('2d', { willReadFrequently: true }); fg.imageSmoothingQuality = 'high'; fg.drawImage(cur, 0, 0, tw, th);
-    set(95, 'Afinando nitidez…');
-    sharpen(fg, tw, th, CONFIG.sharpen);
-    set(98, 'Generando el archivo…');
-    const jpg = await new Promise((res, rej) => fin.toBlob(b => b ? res(b) : rej(new Error('No pude generar el archivo.')), 'image/jpeg', CONFIG.quality));
+    ctl = new AbortController();
+    const src = window.FBIA.pintar(bitmap, bitmap.width, bitmap.height);
+    // La IA añade detalle fino y el original completo manda en todo lo demás: no se pierde textura ni cambian los colores
+    const { canvas } = await window.FBIA.ampliar(src, { modo: 'foto', esc: CONFIG.targetWidth / bitmap.width, fid: 1, tope: (await window.FBIA.hayGpu) ? 2.25e6 : 1.3e6, nit: CONFIG.sharpen / 100, señal: ctl.signal,
+      avisa: (p, que, d) => set(6 + 90 * p, que === 'ia' ? `Ampliando con IA · parte ${d.hechos} de ${d.total}` : que === 'unir' ? 'Uniendo el detalle del original…' : null, d?.quedan ? `Quedan ≈ ${fmtTime(d.quedan)}` : '', 'Ampliando a 4K') });
+    set(98, 'Generando el archivo…', '');
+    const jpg = await new Promise((res, rej) => canvas.toBlob(b => b ? res(b) : rej(new Error('No pude generar el archivo.')), 'image/jpeg', CONFIG.quality));
     try { return await marcarIA(jpg); } catch { return jpg; }
   }
 
@@ -220,13 +145,4 @@
     return new Blob([b.slice(0, ins), seg, b.slice(ins)], { type: 'image/jpeg' });
   }
 
-  function sharpen(g, W, H, amount) {
-    if (amount <= 0) return;
-    const a = amount / 100 * 0.35, im = g.getImageData(0, 0, W, H), s = im.data, d = new Uint8ClampedArray(s);
-    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
-      const c = (y * W + x) * 4, u = c - W * 4, dn = c + W * 4;
-      for (let k = 0; k < 3; k++) d[c + k] = s[c + k] * (1 + 4 * a) - a * (s[u + k] + s[dn + k] + s[c - 4 + k] + s[c + 4 + k]);
-    }
-    im.data.set(d); g.putImageData(im, 0, 0);
-  }
 })();

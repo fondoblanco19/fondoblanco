@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 <url><loc>https://fondoblanco.co/</loc><lastmod>2026-12-29</lastmod><priority>1.0</priority></url>
-<url><loc>https://fondoblanco.co/banner/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
 <url><loc>https://fondoblanco.co/paquetes/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
 <url><loc>https://fondoblanco.co/paquetes/pelicula-antigua/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
 <url><loc>https://fondoblanco.co/paquetes/papel/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
@@ -597,8 +596,12 @@
 <url><loc>https://fondoblanco.co/foto/papel-marmoleado-con-tinta-azul-y-coral/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority><image:image><image:loc>https://fondoblanco.co/img/papel-marmoleado-con-tinta-azul-y-coral-1600.webp</image:loc></image:image></url>
 <url><loc>https://fondoblanco.co/foto/vitral-de-colores-en-mosaico/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority><image:image><image:loc>https://fondoblanco.co/img/vitral-de-colores-en-mosaico-1600.webp</image:loc></image:image></url>
 <url><loc>https://fondoblanco.co/foto/nebulosa-roja-y-azul-con-estrellas/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority><image:image><image:loc>https://fondoblanco.co/img/nebulosa-roja-y-azul-con-estrellas-1600.webp</image:loc></image:image></url>
-<url><loc>https://fondoblanco.co/ampliar/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
-<url><loc>https://fondoblanco.co/quitar-fondo/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
+<url><loc>https://fondoblanco.co/herramientas/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+<url><loc>https://fondoblanco.co/ampliar/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+<url><loc>https://fondoblanco.co/quitar-fondo/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+<url><loc>https://fondoblanco.co/comprimir-imagen/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+<url><loc>https://fondoblanco.co/foto-documento/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+<url><loc>https://fondoblanco.co/banner/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
 <url><loc>https://fondoblanco.co/licencia/</loc><lastmod>2026-12-29</lastmod><priority>0.4</priority></url>
 <url><loc>https://fondoblanco.co/contacto/</loc><lastmod>2026-12-29</lastmod><priority>0.3</priority></url>
 <url><loc>https://fondoblanco.co/terminos/</loc><lastmod>2026-12-29</lastmod><priority>0.2</priority></url>

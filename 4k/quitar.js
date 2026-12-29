@@ -1,207 +1,91 @@
-/* Quitar fondo — Fondo Blanco
- * U²-Netp (Apache-2.0) ejecutado en el navegador con ONNX Runtime Web (WASM, CPU).
- * La imagen nunca sale del equipo. El modelo pesa 4,4 MB y se descarga una sola vez. */
+/* Quitar fondo (/quitar-fondo/): recorte con IA, fondos, y pincel para corregir a mano. */
 (() => {
   'use strict';
-  const _s = document.currentScript;
-  const ENGINE = new URL(_s?.dataset.engine || './', _s?.src || location.href).href;
-  const MODEL_URL = ENGINE + 'model/u2netp.onnx';
-  const ORT_DIR = ENGINE + 'ort/';
-  const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const MAX_LADO = IOS ? 1400 : 2000;          // lado mayor de trabajo (px): más grande se reduce antes de procesar
-  const MAX_BYTES = 25 * 1024 * 1024;
-  const S = 320;                               // entrada del modelo
-  const MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225];
+  const { $, radio, alCambiar, peso, tiempo, nota, avance, lienzo, pintar, reducir, leer, entrada, aBlob, bajar, base } = FBUI;
+  const el = Object.fromEntries('drop view lienzo working cancel go dl again orig sens sensOut soft softOut refine bgcolor recortar pinceles tam tamOut deshacer cursor zoomMas zoomMenos zoomTxt trasRes meta stage'.split(' ').map((k) => [k, $(k)]));
+  const MAX = FBIA.MOVIL ? 2400 : 4000;
+  const st = { archivo: null, src: null, px: null, w: 0, h: 0, m: null, man: null, pes: null, borroso: null, ocupado: false, ctl: null, orig: false, zoom: 1, pasos: [], raf: 0, sucio: null };
+  const ctx = el.lienzo.getContext('2d');
 
-  const $ = id => document.getElementById(id);
-  const el = {
-    stage: $('stage'), drop: $('drop'), view: $('view'), canvas: $('lienzo'), working: $('working'), pct: $('pct'),
-    bar2: $('bar2'), stageTxt: $('stageTxt'), go: $('go'), dl: $('dl'), again: $('again'), orig: $('orig'),
-    sens: $('sens'), sensOut: $('sensOut'), soft: $('soft'), softOut: $('softOut'), refine: $('refine'),
-    bgColor: $('bgcolor'), note: $('note'), meta: $('meta'),
-  };
-  const state = { file: null, w: 0, h: 0, src: null, px: null, mask: null, alpha: null, session: null, ort: null, busy: false, raf: 0, showOrig: false };
-  const radio = n => document.querySelector(`input[name="${n}"]:checked`).value;
-  const showNote = m => { el.note.textContent = m || ''; el.note.hidden = !m; };
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const frame = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
-  const progress = (p, txt) => { el.pct.textContent = Math.round(p) + '%'; el.bar2.style.width = p + '%'; if (txt) el.stageTxt.textContent = txt; };
+  if (FBIA.MOVIL || navigator.connection?.saveData) $('mr').checked = true;
 
-  /* ---------- carga de imagen ---------- */
-  el.drop.addEventListener('click', pick);
-  el.drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
-  ['dragenter', 'dragover'].forEach(t => el.stage.addEventListener(t, e => { e.preventDefault(); el.drop.classList.add('over'); }));
-  ['dragleave', 'drop'].forEach(t => el.stage.addEventListener(t, e => { e.preventDefault(); el.drop.classList.remove('over'); }));
-  el.stage.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) setFile(f); });
-  window.addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])].find(f => f.type.startsWith('image/')); if (f) setFile(f); });
-  function pick() {
-    const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/jpeg,image/png,image/webp';
-    i.onchange = () => i.files[0] && setFile(i.files[0]); i.click();
-  }
-
-  async function setFile(file) {
-    if (state.busy) return;
-    showNote('');
-    if (!file.type.startsWith('image/')) return showNote('Ese archivo no es una imagen.');
-    if (file.size > MAX_BYTES) return showNote('La imagen pesa más de 25 MB.');
-    let bmp;
-    try { bmp = await createImageBitmap(file); } catch { return showNote('No pude leer esa imagen. Prueba con JPG, PNG o WebP.'); }
-    let w = bmp.width, h = bmp.height, reducida = false;
-    const k = Math.min(1, MAX_LADO / Math.max(w, h));
-    if (k < 1) { w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k)); reducida = true; }
-    const src = document.createElement('canvas'); src.width = w; src.height = h;
-    const g = src.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(bmp, 0, 0, w, h);
-    Object.assign(state, { file, w, h, src, px: g.getImageData(0, 0, w, h), mask: null, alpha: null });
-    el.canvas.width = w; el.canvas.height = h; el.canvas.getContext('2d').putImageData(state.px, 0, 0);
-    el.drop.hidden = true; el.view.hidden = false;
-    el.go.hidden = false; el.go.disabled = false; el.dl.hidden = true; el.again.hidden = false; el.orig.hidden = true; el.meta.hidden = true;
-    if (reducida) showNote(`Tu imagen era muy grande: la reduje a ${w}×${h} px para procesarla.`);
-  }
-
-  el.again.addEventListener('click', () => {
-    if (state.busy) return;
-    el.view.hidden = true; el.drop.hidden = false; el.go.hidden = false; el.go.disabled = true; el.dl.hidden = true; el.again.hidden = true; el.orig.hidden = true; el.meta.hidden = true;
-    Object.assign(state, { file: null, px: null, mask: null, alpha: null }); showNote('');
+  entrada(async (f) => {
+    if (st.ocupado) return; nota(''); let c; try { c = await leer(f); } catch (e) { return nota(e.message); }
+    const k = Math.min(1, MAX / Math.max(c.width, c.height)); if (k < 1) { c = reducir(c, Math.round(c.width * k), Math.round(c.height * k)); nota(`Tu imagen era enorme: trabajamos con una copia de ${c.width}×${c.height} px.`); }
+    const { width: w, height: h } = c; Object.assign(st, { archivo: f, src: c, w, h, px: c.getContext('2d').getImageData(0, 0, w, h).data, m: null, borroso: null, zoom: 1, pasos: [] });
+    el.lienzo.width = w; el.lienzo.height = h; ctx.drawImage(c, 0, 0); zoom(1); el.drop.hidden = true; el.view.hidden = false;
+    listo(false); el.go.hidden = el.again.hidden = false; el.go.disabled = false;
   });
+  const listo = (v) => { el.trasRes.hidden = el.dl.hidden = el.orig.hidden = el.meta.hidden = !v; if (!v) { $('pn').checked = true; cursor(); } };
+  el.again.addEventListener('click', () => { if (st.ocupado) return; el.view.hidden = true; el.drop.hidden = false; el.go.hidden = false; el.go.disabled = true; el.go.textContent = 'Quitar fondo'; el.again.hidden = true; listo(false); st.src = st.m = null; nota(''); });
+  alCambiar('modo', () => { if (st.src) { el.go.hidden = false; el.go.textContent = st.m ? 'Repetir con este modo' : 'Quitar fondo'; } });
 
-  /* ---------- motor ONNX ---------- */
-  const loadScript = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('No se pudo cargar ' + src)); document.head.appendChild(s); });
-  async function ensureSession() {
-    if (state.session) return;
-    progress(8, 'Descargando el modelo de IA (4 MB, solo la primera vez)…');
-    await loadScript(ORT_DIR + 'ort.wasm.min.js');
-    const ort = window.ort; state.ort = ort;
-    ort.env.wasm.wasmPaths = new URL(ORT_DIR, document.baseURI).href;
-    ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(navigator.hardwareConcurrency || 4, 4) : 1;
-    ort.env.wasm.proxy = false;
-    const r = await fetch(MODEL_URL);
-    if (!r.ok) throw new Error('no se pudo descargar el modelo de IA. Revisa tu conexión.');
-    const buf = await r.arrayBuffer();
-    progress(35, 'Preparando el motor…');
-    state.session = await ort.InferenceSession.create(buf, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
-  }
-
-  /* ---------- máscara ---------- */
-  async function segmentar() {
-    const c = document.createElement('canvas'); c.width = c.height = S;
-    const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(state.src, 0, 0, S, S);
-    const d = g.getImageData(0, 0, S, S).data, n = S * S, x = new Float32Array(3 * n);
-    for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) x[k * n + i] = (d[i * 4 + k] / 255 - MEAN[k]) / STD[k];
-    const ort = state.ort, ses = state.session;
-    const out = await ses.run({ [ses.inputNames[0]]: new ort.Tensor('float32', x, [1, 3, S, S]) });
-    const y = out[ses.outputNames[0]].data;
-    let mn = Infinity, mx = -Infinity;
-    for (let i = 0; i < n; i++) { if (y[i] < mn) mn = y[i]; if (y[i] > mx) mx = y[i]; }
-    const m8 = new Uint8ClampedArray(n * 4), dv = Math.max(mx - mn, 1e-6);
-    for (let i = 0; i < n; i++) { const v = ((y[i] - mn) / dv) * 255; m8[i * 4] = m8[i * 4 + 1] = m8[i * 4 + 2] = v; m8[i * 4 + 3] = 255; }
-    g.putImageData(new ImageData(m8, S, S), 0, 0);
-    // se escala a la imagen con suavizado de alta calidad y se lee el canal rojo
-    const big = document.createElement('canvas'); big.width = state.w; big.height = state.h;
-    const bg = big.getContext('2d', { willReadFrequently: true }); bg.imageSmoothingEnabled = true; bg.imageSmoothingQuality = 'high'; bg.drawImage(c, 0, 0, state.w, state.h);
-    const bd = bg.getImageData(0, 0, state.w, state.h).data, p = new Float32Array(state.w * state.h);
-    for (let i = 0; i < p.length; i++) p[i] = bd[i * 4] / 255;
-    return p;
-  }
-
-  /* ---------- filtro guiado (He et al.): ajusta el borde de la máscara a los bordes de la foto ---------- */
-  function box(src, w, h, r) {
-    const tmp = new Float32Array(w * h), out = new Float32Array(w * h);
-    for (let y = 0; y < h; y++) {
-      const row = y * w; let sum = 0;
-      for (let x = 0; x <= r && x < w; x++) sum += src[row + x];
-      for (let x = 0; x < w; x++) {
-        if (x > 0) { const hi = x + r, lo = x - r - 1; if (hi < w) sum += src[row + hi]; if (lo >= 0) sum -= src[row + lo]; }
-        tmp[row + x] = sum / (Math.min(w - 1, x + r) - Math.max(0, x - r) + 1);
-      }
-    }
-    for (let x = 0; x < w; x++) {
-      let sum = 0;
-      for (let y = 0; y <= r && y < h; y++) sum += tmp[y * w + x];
-      for (let y = 0; y < h; y++) {
-        if (y > 0) { const hi = y + r, lo = y - r - 1; if (hi < h) sum += tmp[hi * w + x]; if (lo >= 0) sum -= tmp[lo * w + x]; }
-        out[y * w + x] = sum / (Math.min(h - 1, y + r) - Math.max(0, y - r) + 1);
-      }
-    }
-    return out;
-  }
-  function guiado(p, w, h) {
-    const n = w * h, d = state.px.data, I = new Float32Array(n);
-    for (let i = 0; i < n; i++) I[i] = (0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2]) / 255;
-    const r = Math.max(4, Math.round(Math.max(w, h) * 0.005)), eps = 0.0008;
-    const Ip = new Float32Array(n), II = new Float32Array(n);
-    for (let i = 0; i < n; i++) { Ip[i] = I[i] * p[i]; II[i] = I[i] * I[i]; }
-    const mI = box(I, w, h, r), mp = box(p, w, h, r), mIp = box(Ip, w, h, r), mII = box(II, w, h, r);
-    const a = Ip, b = II;                         // se reutiliza memoria
-    for (let i = 0; i < n; i++) { const v = mII[i] - mI[i] * mI[i], c = mIp[i] - mI[i] * mp[i]; a[i] = c / (v + eps); b[i] = mp[i] - a[i] * mI[i]; }
-    const ma = box(a, w, h, r), mb = box(b, w, h, r), q = new Float32Array(n);
-    for (let i = 0; i < n; i++) q[i] = Math.min(1, Math.max(0, ma[i] * I[i] + mb[i]));
-    return q;
-  }
+  /* ---------- IA ---------- */
+  el.cancel.addEventListener('click', () => st.ctl?.abort());
+  el.go.addEventListener('click', async () => {
+    if (!st.src || st.ocupado) return; st.ocupado = true; nota(''); el.working.hidden = false; el.go.disabled = true; avance(0.02, 'Preparando…', ''); st.ctl = new AbortController();
+    const modo = radio('modo'), t0 = performance.now(); let reloj = 0;
+    try {
+      const m = await FBIA.recortar(st.src, { modo, señal: st.ctl.signal, avisa: (q, p) => {
+        if (q === 'bajar') avance(0.02 + p * 0.38, modo === 'preciso' ? 'Descargando la IA precisa (47 MB, solo la primera vez)…' : 'Descargando la IA (5 MB, solo la primera vez)…');
+        if (q === 'pensar') { const t = performance.now(); reloj = setInterval(() => avance(0.4 + 0.5 * (1 - Math.exp(-(performance.now() - t) / (modo === 'preciso' ? 9000 : 1500))), 'Separando el objeto del fondo…'), 200); }
+        if (q === 'afinar') { clearInterval(reloj); avance(0.93, 'Afinando los bordes…'); }
+      } });
+      st.m = m; st.man = new Uint8Array(st.w * st.h); st.pes = new Uint8Array(st.w * st.h); st.pasos = []; el.deshacer.disabled = true;
+      let s = 0; for (let i = 0; i < m.fina.length; i += 7) s += m.fina[i]; if (s * 7 / m.fina.length < 1.5) nota('Casi no encontré un objeto claro. Usa el pincel «Restaurar» o prueba con otra imagen.');
+      listo(true); el.go.hidden = true; todo(); el.meta.innerHTML = `<span><b>${st.w}×${st.h}</b> px</span><span><b>${tiempo((performance.now() - t0) / 1000)}</b></span>`;
+    } catch (e) { if (e.message !== 'cancelado') { console.error(e); nota('Algo falló: ' + e.message + (modo === 'preciso' ? '. Prueba con el modo Rápido.' : '.')); FBIA.cerrar(); } }
+    clearInterval(reloj); st.ocupado = false; el.working.hidden = true; el.go.disabled = false;
+  });
 
   /* ---------- composición ---------- */
-  const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / Math.max(b - a, 1e-6))); return t * t * (3 - 2 * t); };
-  function render() {
-    if (!state.px) return;
-    const ctx = el.canvas.getContext('2d');
-    if (!state.alpha || state.showOrig) { ctx.putImageData(state.px, 0, 0); return; }
-    const c = 0.8 - 0.6 * (el.sens.value / 100), s = 0.02 + 0.38 * (el.soft.value / 100);
-    const lut = new Uint8ClampedArray(256);
-    for (let i = 0; i < 256; i++) lut[i] = Math.round(smooth(c - s, c + s, i / 255) * 255);
-    const bg = radio('bg'), col = bg === 'white' ? [255, 255, 255] : bg === 'color' ? hex(el.bgColor.value) : null;
-    const o = new ImageData(new Uint8ClampedArray(state.px.data), state.w, state.h), d = o.data, a = state.alpha;
-    for (let i = 0, n = a.length; i < n; i++) {
-      const al = lut[a[i]];
-      if (!col) { d[i * 4 + 3] = al; }
-      else { const k = al / 255, j = i * 4; d[j] = d[j] * k + col[0] * (1 - k); d[j + 1] = d[j + 1] * k + col[1] * (1 - k); d[j + 2] = d[j + 2] * k + col[2] * (1 - k); d[j + 3] = 255; }
+  const curva = () => { const c = 0.8 - 0.6 * (el.sens.value / 100), s = 0.02 + 0.44 * (el.soft.value / 100), l = new Uint8Array(256); for (let i = 0; i < 256; i++) { const t = Math.min(1, Math.max(0, (i / 255 - c + s) / (2 * s))); l[i] = Math.round((t * t * (3 - 2 * t)) * 255); } return l; };
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  function borroso() { if (st.borroso) return st.borroso; const k = Math.max(st.w, st.h) / 42, a = reducir(st.src, Math.max(2, Math.round(st.w / k)), Math.max(2, Math.round(st.h / k))); const b = pintar(pintar(a, Math.round(st.w / 8) || 2, Math.round(st.h / 8) || 2), st.w, st.h); return (st.borroso = b.getContext('2d').getImageData(0, 0, st.w, st.h).data); }
+  function componer(x0, y0, w, h, transparente) {
+    const o = new ImageData(w, h), d = o.data, { px, m, man, pes, w: W } = st, a = el.refine.checked ? m.fina : m.cruda, l = st.lut, bg = transparente ? 'transparent' : radio('bg'), col = bg === 'white' ? [255, 255, 255] : bg === 'color' ? hex(el.bgcolor.value) : null, bl = bg === 'blur' ? borroso() : null;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = (y0 + y) * W + x0 + x, p = i * 4, q = (y * w + x) * 4; let al = l[a[i]]; const ps = pes[i], s = al < 255 && ps < 128 ? m.color : px; if (ps) al = al + (man[i] - al) * ps / 255;
+      if (!col && !bl) { d[q] = s[p]; d[q + 1] = s[p + 1]; d[q + 2] = s[p + 2]; d[q + 3] = al; } else { const k = al / 255, n = 1 - k; d[q] = s[p] * k + (col ? col[0] : bl[p]) * n; d[q + 1] = s[p + 1] * k + (col ? col[1] : bl[p + 1]) * n; d[q + 2] = s[p + 2] * k + (col ? col[2] : bl[p + 2]) * n; d[q + 3] = 255; }
     }
-    ctx.putImageData(o, 0, 0);
+    return o;
   }
-  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-  const pedir = () => { if (!state.raf) state.raf = requestAnimationFrame(() => { state.raf = 0; render(); }); };
-  const aplicarAlpha = () => {
-    const base = el.refine.checked ? state.refinada : state.cruda;
-    if (!base) return;
-    const a = new Uint8Array(base.length);
-    for (let i = 0; i < a.length; i++) a[i] = base[i] * 255 + 0.5;
-    state.alpha = a; pedir();
-  };
-  el.sens.addEventListener('input', () => { el.sensOut.textContent = el.sens.value; pedir(); });
-  el.soft.addEventListener('input', () => { el.softOut.textContent = el.soft.value; pedir(); });
-  el.refine.addEventListener('change', aplicarAlpha);
-  document.querySelectorAll('input[name="bg"]').forEach(r => r.addEventListener('change', () => { el.bgColor.disabled = radio('bg') !== 'color'; pedir(); }));
-  el.bgColor.addEventListener('input', () => { if (radio('bg') === 'color') pedir(); });
-  const ver = on => { state.showOrig = on; render(); };
-  el.orig.addEventListener('pointerdown', e => { e.preventDefault(); ver(true); });
-  ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => el.orig.addEventListener(t, () => ver(false)));
+  function pinta() { st.raf = 0; if (!st.src) return; if (!st.m || st.orig) return ctx.drawImage(st.src, 0, 0); st.lut = curva(); const s = st.sucio || [0, 0, st.w, st.h]; st.sucio = null; ctx.putImageData(componer(s[0], s[1], s[2] - s[0], s[3] - s[1]), s[0], s[1]); }
+  const pide = () => { if (!st.raf) st.raf = requestAnimationFrame(pinta); }, todo = () => { st.sucio = [0, 0, st.w, st.h]; pide(); };
+  const zona = (x0, y0, x1, y1) => { const s = st.sucio || [st.w, st.h, 0, 0]; st.sucio = [Math.min(s[0], Math.max(0, x0 | 0)), Math.min(s[1], Math.max(0, y0 | 0)), Math.max(s[2], Math.min(st.w, Math.ceil(x1))), Math.max(s[3], Math.min(st.h, Math.ceil(y1)))]; if (s && st.sucio[2] > st.sucio[0]) pide(); };
+  el.sens.addEventListener('input', () => { el.sensOut.textContent = el.sens.value; todo(); }); el.soft.addEventListener('input', () => { el.softOut.textContent = el.soft.value; todo(); }); el.refine.addEventListener('change', todo);
+  alCambiar('bg', () => { el.bgcolor.disabled = radio('bg') !== 'color'; todo(); }); el.bgcolor.addEventListener('input', todo);
+  const ver = (v) => { st.orig = v; todo(); }; el.orig.addEventListener('pointerdown', (e) => { e.preventDefault(); ver(true); }); ['pointerup', 'pointerleave', 'pointercancel'].forEach((t) => el.orig.addEventListener(t, () => st.orig && ver(false)));
 
-  /* ---------- proceso principal ---------- */
-  el.go.addEventListener('click', async () => {
-    if (state.busy || !state.px) return;
-    state.busy = true; showNote(''); el.working.hidden = false; el.go.disabled = true; progress(3, 'Preparando…');
+  /* ---------- zoom ---------- */
+  function zoom(z) { st.zoom = Math.min(8, Math.max(1, z)); const v = el.view, r = Math.min((el.stage.clientWidth - 2) / st.w || 1, innerHeight * 0.74 / st.h, 1), a = (v.scrollLeft + v.clientWidth / 2) / (v.scrollWidth || 1), b = (v.scrollTop + v.clientHeight / 2) / (v.scrollHeight || 1); el.lienzo.style.width = Math.round(st.w * r * st.zoom) + 'px'; v.scrollLeft = a * v.scrollWidth - v.clientWidth / 2; v.scrollTop = b * v.scrollHeight - v.clientHeight / 2; el.zoomTxt.textContent = Math.round(st.zoom * 100) + '%'; cursor(); }
+  el.zoomMas.addEventListener('click', () => zoom(st.zoom * 1.5)); el.zoomMenos.addEventListener('click', () => zoom(st.zoom / 1.5)); addEventListener('resize', () => st.src && zoom(st.zoom));
+
+  /* ---------- pincel ---------- */
+  const pincel = () => radio('pincel'), escala = () => st.w / (el.lienzo.clientWidth || 1), radioPx = () => el.tam.value / 2 * escala();
+  function cursor(e) { const v = st.m && pincel() !== 'no'; el.lienzo.style.touchAction = v ? 'none' : 'auto'; el.lienzo.style.cursor = v ? 'none' : 'default'; el.cursor.hidden = !v || !e; if (v && e) { const r = el.view.getBoundingClientRect(); el.cursor.style.cssText = `width:${el.tam.value}px;height:${el.tam.value}px;left:${e.clientX - r.left + el.view.scrollLeft}px;top:${e.clientY - r.top + el.view.scrollTop}px`; } }
+  el.tam.addEventListener('input', () => { el.tamOut.textContent = el.tam.value; }); alCambiar('pincel', () => cursor());
+  const punto = (e) => { const r = el.lienzo.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * st.w, (e.clientY - r.top) / r.height * st.h]; };
+  function toque(cx, cy) {
+    const R = Math.max(1, radioPx()), v = pincel() === 'restaurar' ? 255 : 0, x0 = Math.max(0, Math.floor(cx - R)), x1 = Math.min(st.w - 1, Math.ceil(cx + R)), y0 = Math.max(0, Math.floor(cy - R)), y1 = Math.min(st.h - 1, Math.ceil(cy + R));
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const d = Math.hypot(x - cx, y - cy) / R; if (d >= 1) continue; const f = d < 0.7 ? 255 : 255 * (1 - (d - 0.7) / 0.3), i = y * st.w + x; if (f > 0) { const p = st.pes[i]; if (st.man[i] === v || !p) { st.man[i] = v; if (f > p) st.pes[i] = f; } else { const n = (st.man[i] * p * (255 - f) / 255 + v * f) / 255; st.man[i] = Math.min(255, n * 255 / Math.max(p, f)); st.pes[i] = Math.max(p, f); } } }
+    zona(x0, y0, x1 + 1, y1 + 1);
+  }
+  let ult = null;
+  el.lienzo.addEventListener('pointerdown', (e) => { if (!st.m || pincel() === 'no' || e.button) return; e.preventDefault(); el.lienzo.setPointerCapture(e.pointerId); st.pasos.push([st.man.slice(), st.pes.slice()]); if (st.pasos.length > (FBIA.MOVIL ? 5 : 12)) st.pasos.shift(); el.deshacer.disabled = false; ult = punto(e); toque(...ult); cursor(e); });
+  el.lienzo.addEventListener('pointermove', (e) => { cursor(e); if (!ult) return; const p = punto(e), d = Math.hypot(p[0] - ult[0], p[1] - ult[1]), n = Math.max(1, Math.ceil(d / Math.max(1, radioPx() * 0.35))); for (let i = 1; i <= n; i++) toque(ult[0] + (p[0] - ult[0]) * i / n, ult[1] + (p[1] - ult[1]) * i / n); ult = p; });
+  ['pointerup', 'pointercancel'].forEach((t) => el.lienzo.addEventListener(t, () => { ult = null; })); el.lienzo.addEventListener('pointerleave', () => { if (!ult) el.cursor.hidden = true; });
+  const atras = () => { const p = st.pasos.pop(); if (!p) return; [st.man, st.pes] = p; el.deshacer.disabled = !st.pasos.length; todo(); };
+  el.deshacer.addEventListener('click', atras); addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 'z' && st.m && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); atras(); } });
+
+  /* ---------- descarga ---------- */
+  el.dl.addEventListener('click', async (e) => {
+    e.preventDefault(); if (!st.m) return; el.dl.disabled = true; await FBUI.esperar();
     try {
-      await frame(); await ensureSession();
-      progress(50, 'Quitando el fondo…'); await frame();
-      const t0 = performance.now();
-      state.cruda = await segmentar();
-      progress(75, 'Afinando los bordes…'); await frame();
-      state.refinada = guiado(state.cruda, state.w, state.h);
-      progress(100, 'Listo'); await sleep(120);
-      aplicarAlpha();
-      const seg = ((performance.now() - t0) / 1000).toFixed(1);
-      el.go.hidden = true; el.dl.hidden = false; el.orig.hidden = false;
-      el.meta.hidden = false; el.meta.textContent = `${state.w}×${state.h} px · listo en ${seg} s · se procesó en tu equipo`;
-    } catch (e) {
-      console.error(e); showNote('No pude quitar el fondo: ' + (e.message || e)); el.go.disabled = false;
-    } finally { state.busy = false; el.working.hidden = true; }
-  });
-
-  el.dl.addEventListener('click', e => {
-    e.preventDefault();
-    render();
-    el.canvas.toBlob(b => {
-      const a = document.createElement('a'), nombre = (state.file?.name || 'imagen').replace(/\.[^.]+$/, '');
-      a.href = URL.createObjectURL(b); a.download = nombre + '-sin-fondo.png'; a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-    }, 'image/png');
+      st.lut = curva(); let c = lienzo(st.w, st.h); c.getContext('2d').putImageData(componer(0, 0, st.w, st.h), 0, 0);
+      if (el.recortar.checked) { const a = componer(0, 0, st.w, st.h, true).data; let x0 = st.w, y0 = st.h, x1 = 0, y1 = 0; for (let y = 0; y < st.h; y++) for (let x = 0; x < st.w; x++) if (a[(y * st.w + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } if (x1 > x0) { const mg = Math.round(Math.max(x1 - x0, y1 - y0) * 0.03); x0 = Math.max(0, x0 - mg); y0 = Math.max(0, y0 - mg); x1 = Math.min(st.w - 1, x1 + mg); y1 = Math.min(st.h - 1, y1 + mg); const r = lienzo(x1 - x0 + 1, y1 - y0 + 1); r.getContext('2d').drawImage(c, -x0, -y0); c = r; } }
+      const opaco = radio('bg') !== 'transparent', f = radio('fmt') === 'jpg' && opaco ? 'jpg' : radio('fmt') === 'webp' ? 'webp' : 'png', b = await aBlob(c, { jpg: 'image/jpeg', webp: 'image/webp', png: 'image/png' }[f], 0.94);
+      bajar(b, `${base(st.archivo.name)}-sin-fondo.${f}`); el.meta.innerHTML = `<span><b>${c.width}×${c.height}</b> px</span><span><b>${f.toUpperCase()} · ${peso(b.size)}</b></span>`; if (radio('fmt') === 'jpg' && !opaco) nota('El JPG no admite transparencia: lo descargamos en PNG.');
+    } catch (x) { nota(x.message); } el.dl.disabled = false;
   });
 })();

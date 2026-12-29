@@ -1,11 +1,20 @@
-Herramientas de ampliación de Fondo Blanco (corren en el navegador del visitante).
+Herramientas de imagen de Fondo Blanco. Todo corre en el navegador del visitante; ninguna imagen se sube.
 
-  fb4k.js      Botón "Ampliar a 4K" de las fichas de foto.
-  quitar.js    Página /quitar-fondo/ (quitar el fondo de imágenes sencillas, con fondo liso).
-  ampliar.js   Página /ampliar/ (imágenes propias del visitante).
-  model/       Real-ESRGAN realesr-general-x4v3 en ONNX (Xintao Wang et al., BSD-3-Clause).
-               Exportación: huggingface.co/CoderViking/realesr-general-x4v3-onnx (BSD-3-Clause).
-               model/u2netp.onnx: U²-Net-p (Xuebin Qin et al., Apache-2.0), ONNX de huggingface.co/edgetools/u2netp (Apache-2.0).
-  ort/         ONNX Runtime Web 1.22.0 (Microsoft, MIT).
+  ia.js, ia-worker.js   Motor de IA compartido (varios hilos o WebGPU). window.FBIA: ampliar, recortar, cara, analizar.
+  comun.js              Elegir/soltar/pegar imágenes, avance y descarga. window.FBUI.
+  ampliar.js            /ampliar/            fb4k.js   Botón «Ampliar a 4K» de las fichas.
+  quitar.js             /quitar-fondo/       documento.js   /foto-documento/
+  comprimir.js          /comprimir-imagen/   banner.js      /banner/
 
-Las páginas se generan con "npm run build" (ver README.md); estos archivos se sirven tal cual.
+Modelos (model/):
+  realesr-general-x4v3.onnx   Imágenes con ruido o compresión.
+  realesr-foto-x4v3.onnx      Fotos limpias: mezcla 25 % general + 75 % general-wdn (la opción -dn 0.25 del proyecto original).
+  realesr-dibujo-x4v3.onnx    Dibujos y logos (realesr-animevideov3).
+                              Real-ESRGAN, Xintao Wang et al., BSD-3-Clause.
+  isnet-w8.onnx               Quitar fondo, modo preciso. IS-Net general-use (DIS), Xuebin Qin et al., Apache-2.0. Pesos en 8 bits.
+  u2netp.onnx                 Quitar fondo, modo rápido. U2-Net-p, Xuebin Qin et al., Apache-2.0.
+  cara-rfb320.onnx            Detector de caras. Ultra-Light-Fast-Generic-Face-Detector-1MB, linzai, MIT.
+ort/                          ONNX Runtime Web 1.22.0, Microsoft, MIT.
+
+Si cambias un modelo, sube el número de CACHE en ia-worker.js para que los navegadores no usen la copia guardada.
+Las páginas se generan con «npm run build» (_build/herramientas.mjs); estos archivos se sirven tal cual.

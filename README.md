@@ -66,6 +66,10 @@ Un botón «¿Dudas?» (abajo a la derecha, en todas las páginas) abre un chat 
 - **Favoritos:** se guardan en el navegador (`localStorage`, `fb_fav`) y se ven en `/favoritos/`.
 - **Código del navegador:** `_build/sitio-cliente.js` (se publica como `/sitio.js`).
 
+## Herramientas
+
+Páginas: `_build/herramientas.mjs`. Lógica y modelos de IA: `4k/` (ver `4k/LEEME.txt`, con las licencias).
+
 ## Fondos lisos
 
 `_src/colores.json` crea una página por color (`/fondo-blanco/`, `/fondo-gris/`…) y el índice `/fondos-lisos/`. El primer tono es el principal. Las fotos que acompañan se eligen solas por color.

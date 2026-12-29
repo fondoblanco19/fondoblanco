@@ -6,6 +6,7 @@ import crypto from 'node:crypto';
 import { execSync } from 'node:child_process';
 import sharp from 'sharp';
 import { paginasLegales, TERMS_VERSION } from './legal.mjs';
+import { crearHerramientas } from './herramientas.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
@@ -22,6 +23,7 @@ const paquetes = fs.existsSync(path.join(ROOT, '_src/paquetes.json')) ? read('_s
 const enVenta = paquetes.filter((p) => /^https:\/\//.test(p.pago));   // solo los que tienen enlace de pago
 const SITIO_JS = fs.readFileSync(path.join(ROOT, '_build/sitio-cliente.js'), 'utf8');
 const SITIO_V = crypto.createHash('sha1').update(SITIO_JS).digest('hex').slice(0, 8);
+const V4K = ['fb4k.js', 'ia.js', 'ia-worker.js'].reduce((h, f) => h.update(fs.readFileSync(path.join(ROOT, '4k', f))), crypto.createHash('sha1')).digest('hex').slice(0, 8);
 let ASIS_V = '';   // huella de /asistente.js (la fija asistente()); sirve para que el navegador no use una copia vieja
 
 // ---------- datos ----------
@@ -171,8 +173,7 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</sc
 <a class="brand" href="/" aria-label="Fondo Blanco, inicio"><span>Fondo Blanco</span></a>
 <nav class="nav" aria-label="Principal">
 <a href="/#colecciones" class="hide-s"${nav === 'colecciones' ? ' aria-current="page"' : ''}>Colecciones</a>
-${paquetes.length ? `<a href="/paquetes/"${nav === 'paquetes' ? ' aria-current="page"' : ''}>Paquetes</a>\n` : ''}<a href="/ampliar/"${nav === 'ampliar' ? ' aria-current="page"' : ''}>Ampliar<span class="hide-s"> imagen</span></a>
-<a href="/quitar-fondo/" class="hide-s"${nav === 'quitar' ? ' aria-current="page"' : ''}>Quitar<span class="hide-s"> fondo</span></a>
+${paquetes.length ? `<a href="/paquetes/"${nav === 'paquetes' ? ' aria-current="page"' : ''}>Paquetes</a>\n` : ''}<a href="/herramientas/"${nav === 'herramientas' ? ' aria-current="page"' : ''}>Herramientas</a>
 <a href="/licencia/" class="hide-s"${nav === 'licencia' ? ' aria-current="page"' : ''}>Licencia</a>
 <a href="/contacto/" class="hide-s"${nav === 'contacto' ? ' aria-current="page"' : ''}>Contacto</a>
 <a href="/favoritos/" id="nav-fav" class="nav-fav"${nav === 'favoritos' ? ' aria-current="page"' : ''} hidden>${ICON.fav}<b>0</b></a>
@@ -200,7 +201,7 @@ function footer() {
 <div><h2>Fondo Blanco</h2><p>Banco de imágenes gratis en alta resolución. Descarga y usa: así de simple.</p></div>
 <div><h2>Colecciones</h2><ul>${colecciones.slice(0, 4).map((c) => `<li><a href="/coleccion/${c.slug}/">${esc(c.nombre)}</a></li>`).join('')}</ul></div>
 <div><h2>Más</h2><ul>${colecciones.slice(4).map((c) => `<li><a href="/coleccion/${c.slug}/">${esc(c.nombre)}</a></li>`).join('')}</ul></div>
-<div><h2>Sitio</h2><ul><li><a href="/ampliar/">Ampliar imagen</a></li><li><a href="/quitar-fondo/">Quitar fondo</a></li><li><a href="/banner/">Hacer un banner</a></li><li><a href="/fondos-lisos/">Fondos lisos</a></li>${paquetes.length ? '<li><a href="/paquetes/">Paquetes</a></li>' : ''}<li><a href="/favoritos/">Favoritos</a></li><li><a href="/licencia/">Licencia y uso</a></li><li><a href="/terminos/">Términos de uso</a></li><li><a href="/aviso-ia/">Imágenes de IA</a></li><li><a href="/privacidad/">Privacidad</a></li><li><button class="linkbtn" type="button" data-cookies>Preferencias de cookies</button></li><li><a href="/contacto/">Contacto</a></li></ul></div>
+<div><h2>Sitio</h2><ul><li><a href="/herramientas/">Herramientas</a></li><li><a href="/ampliar/">Ampliar imagen</a></li><li><a href="/quitar-fondo/">Quitar fondo</a></li><li><a href="/comprimir-imagen/">Comprimir imagen</a></li><li><a href="/foto-documento/">Foto para documento</a></li><li><a href="/banner/">Hacer un banner</a></li><li><a href="/fondos-lisos/">Fondos lisos</a></li>${paquetes.length ? '<li><a href="/paquetes/">Paquetes</a></li>' : ''}<li><a href="/favoritos/">Favoritos</a></li><li><a href="/licencia/">Licencia y uso</a></li><li><a href="/terminos/">Términos de uso</a></li><li><a href="/aviso-ia/">Imágenes de IA</a></li><li><a href="/privacidad/">Privacidad</a></li><li><button class="linkbtn" type="button" data-cookies>Preferencias de cookies</button></li><li><a href="/contacto/">Contacto</a></li></ul></div>
 </div>
 <div class="foot-mark" aria-hidden="true">Fondo Blanco</div>
 <div class="foot-legal"><span>© ${new Date().getFullYear()} Fondo Blanco · Imágenes de uso libre</span><span>Tipografía: Archivo Black, Acumin Pro y Source Code Pro vía Adobe Fonts</span></div>
@@ -279,12 +280,9 @@ ${seccionPaquetes()}
 ${chipsEtiquetas(etiquetas.slice(0, 24))}
 </section>
 
-<section class="wrap" aria-labelledby="h-amp">
-<div class="section-head"><h2 id="h-amp">Ampliar imagen</h2><p class="mono">Herramienta gratis</p></div>
-<div class="amp-promo">
-<div><p class="amp-big">¿Tienes una imagen pequeña?</p><p>Súbela y la ampliamos hasta 4 veces con inteligencia artificial, con más nitidez y menos píxeles visibles. Se procesa en tu equipo: tu imagen no se sube a ningún servidor.</p><a class="btn primary" href="/ampliar/">Ampliar mi imagen →</a></div>
-<ol class="amp-steps"><li><b>01</b><span>Arrastra o pega tu imagen (JPG, PNG o WebP).</span></li><li><b>02</b><span>Elige 2×, 3× o 4× y compara el antes y el después.</span></li><li><b>03</b><span>Descárgala sin marcas de agua.</span></li></ol>
-</div>
+<section class="wrap" aria-labelledby="h-her">
+<div class="section-head"><h2 id="h-her">Herramientas gratis</h2><a class="mono" href="/herramientas/">Ver todas →</a></div>
+${herramientas.tarjetas()}
 </section>
 
 <section class="wrap" id="fotos" aria-labelledby="h-fotos">
@@ -554,7 +552,7 @@ ${paq ? `<section class="paq-ficha" aria-labelledby="h-paqf"><div class="section
     og: `${URL}/img/og/${f.slug}.jpg`, ogAlt: f.desc, body, jsonld, type: 'article',
     // Botón «Ampliar a 4K»: usa el JPG original; si no existe, la versión de 1600 px.
     // Las fotos que ya son 4K no lo necesitan.
-    ext: f.w >= 3840 ? '' : `<script src="/4k/fb4k.js" defer data-engine="/4k/" data-slug="${f.slug}" data-fallback="/img/${f.slug}-1600.webp"></script>` }));
+    ext: f.w >= 3840 ? '' : `<script src="/4k/fb4k.js?v=${V4K}" defer data-engine="/4k/" data-v="${V4K}" data-slug="${f.slug}" data-fallback="/img/${f.slug}-1600.webp"></script>` }));
 }
 
 // ---------- colección ----------
@@ -677,119 +675,6 @@ f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector
 <div class="section-head"><h2>Colecciones</h2></div><div class="strip">${colecciones.map((c) => `<a href="/coleccion/${c.slug}/"><figure class="print" style="--c:${c.fotos[0].color}">${picture(c.fotos[0], { widths: [480, 960], sizes: '240px' })}</figure><h3>${esc(c.nombre)}</h3></a>`).join('')}</div></div>` }));
 }
 
-// ---------- Ampliar imagen (herramienta para imágenes propias) ----------
-// El motor corre en el navegador (Real-ESRGAN con ONNX Runtime Web) desde /4k/. Ver 4k/ampliar.js.
-function ampliar() {
-  const radio = (name, id, val, label, on) => `<input type="radio" name="${name}" id="${id}" value="${val}"${on ? ' checked' : ''}><label for="${id}">${label}</label>`;
-  const body = `<div class="wrap">
-<header class="page-head"><p class="mono" style="color:var(--signal-ink);margin:0">Herramienta gratis</p><h1>Ampliar imagen</h1><p>¿Tienes una imagen pequeña o borrosa? Súbela y aumenta su resolución y su nitidez con inteligencia artificial, hasta 4 veces. Todo ocurre en tu equipo: tu imagen no se sube a ningún servidor.</p></header>
-<section class="amp" aria-label="Ampliador de imágenes">
-<div class="amp-stage" id="stage">
-<div class="amp-drop" id="drop" tabindex="0" role="button" aria-label="Elegir una imagen"><div>
-<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 34V12M14 21l10-10 10 10M8 38h32"/></svg>
-<p class="amp-big">Suelta tu imagen aquí</p><p>o toca para elegir un archivo. También puedes pegarla con Ctrl+V.</p><span class="mono">JPG · PNG · WebP · hasta 25 MB</span><p class="amp-legal">Usa solo imágenes que tengas derecho a modificar. El resultado lo genera una IA y se ofrece sin garantías. <a href="/terminos/">Términos</a></p></div></div>
-<div class="amp-view" id="view" hidden><div class="amp-cmp" id="cmp">
-<img id="imgBefore" alt="Imagen original"><div class="amp-after" id="afterWrap" hidden><img id="imgAfter" alt="Imagen ampliada"></div>
-<div class="amp-bar" id="bar" hidden></div><div class="amp-knob" id="knob" hidden>↔</div>
-<span class="amp-tag" id="tagL">Original</span><span class="amp-tag r" id="tagR" hidden>Ampliada</span>
-<input type="range" id="slider" min="0" max="100" value="50" aria-label="Comparar original y ampliada" hidden></div></div>
-<div class="amp-working" id="working" hidden role="status" aria-live="polite"><div class="amp-wbox">
-<div class="amp-pct" id="pct">0%</div><div class="amp-progress"><i id="bar2"></i></div><p id="stageTxt">Preparando…</p><p class="mono" id="eta"></p><button class="btn ghost" type="button" id="cancel">Cancelar</button></div></div>
-</div>
-<aside class="amp-panel" aria-label="Ajustes">
-<div class="amp-engine" id="engine"><i></i><span id="engineTxt">Detectando equipo…</span></div>
-<div class="amp-field"><p class="label">Tamaño final</p><div class="amp-seg" role="radiogroup" aria-label="Escala">${radio('scale', 's2', 2, '2×')}${radio('scale', 's3', 3, '3×')}${radio('scale', 's4', 4, '4×', true)}</div><p class="amp-hint" id="sizeHint">Elige una imagen para ver el tamaño resultante.</p></div>
-<div class="amp-field"><label class="label" for="sharp">Nitidez final <output id="sharpOut">20</output></label><input class="amp-range" type="range" id="sharp" min="0" max="100" value="20"><p class="amp-hint">Un toque suave de enfoque. Súbelo solo si la imagen sigue viéndose blanda.</p></div>
-<div class="amp-field"><p class="label">Formato</p><div class="amp-seg" role="radiogroup" aria-label="Formato">${radio('fmt', 'fj', 'jpg', 'JPG', true)}${radio('fmt', 'fw', 'webp', 'WebP')}${radio('fmt', 'fp', 'png', 'PNG')}</div></div>
-<div class="amp-field" id="qField"><label class="label" for="qual">Calidad <output id="qualOut">92</output></label><input class="amp-range" type="range" id="qual" min="60" max="100" value="92"></div>
-<p class="amp-note" id="note" hidden></p>
-<div class="amp-row"><button class="btn primary" id="go" type="button" disabled>Ampliar imagen</button><a class="btn primary" id="dl" hidden download>Descargar resultado</a><button class="btn ghost" id="again" type="button" hidden>Elegir otra imagen</button></div>
-<div class="amp-meta" id="meta" hidden></div>
-</aside>
-<noscript><p class="amp-note">Para ampliar imágenes necesitas activar JavaScript en tu navegador.</p></noscript>
-</section>
-<div class="steps">
-<div><div class="num">01</div><h3>Elige</h3><p>Arrastra o pega una imagen. Funciona mejor con imágenes pequeñas, borrosas o con compresión visible.</p></div>
-<div><div class="num">02</div><h3>Amplía</h3><p>Una red neuronal (Real-ESRGAN) reconstruye detalle y bordes. Se ejecuta en la tarjeta gráfica de tu equipo.</p></div>
-<div><div class="num">03</div><h3>Compara y descarga</h3><p>Desliza la barra para ver el antes y el después. Descarga en JPG, WebP o PNG, sin marcas de agua.</p></div>
-</div>
-<div class="prose seo-text"><h2>Preguntas frecuentes</h2>
-<h3>¿Se sube mi imagen a algún servidor?</h3><p>No. El modelo se descarga una sola vez a tu navegador y la imagen se procesa en tu propio equipo. Nada sale de tu dispositivo.</p>
-<h3>¿Por qué a veces tarda?</h3><p>Con una tarjeta gráfica compatible con WebGPU tarda segundos o pocos minutos. Si tu navegador no la tiene, usa el procesador y puede tardar bastante más. Verás el avance y el tiempo estimado, y puedes cancelar.</p>
-<h3>¿Qué tamaño máximo admite?</h3><p>Hasta unos 2,2 megapíxeles de entrada (por ejemplo 1500×1500 px). Si tu imagen es más grande se reduce antes de ampliar, porque ampliar algo ya grande no aporta detalle nuevo.</p>
-<h3>¿Inventa detalles?</h3><p>La IA reconstruye texturas plausibles, no recupera información perdida. Funciona muy bien en paisajes, objetos y fotos de stock; en rostros pequeños o texto muy borroso puede dar resultados irregulares.</p>
-<h3>¿Tiene costo?</h3><p>No, es gratis y no necesitas registrarte. Al usarla aceptas los <a href="/terminos/">Términos de uso</a>.</p></div>
-</div>`;
-  const jsonld = [
-    { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Ampliar imagen — Fondo Blanco', url: `${URL}/ampliar/`, applicationCategory: 'MultimediaApplication',
-      operatingSystem: 'Cualquiera con navegador moderno', inLanguage: 'es', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'COP' },
-      description: 'Amplía y mejora la resolución de tus imágenes con inteligencia artificial, gratis y sin subir nada: todo ocurre en tu navegador.' },
-    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: URL + '/' },
-      { '@type': 'ListItem', position: 2, name: 'Ampliar imagen', item: `${URL}/ampliar/` }] },
-  ];
-  write('ampliar/index.html', layout({ title: 'Ampliar imagen con IA gratis — Fondo Blanco', canon: '/ampliar/', nav: 'ampliar', body, jsonld,
-    desc: 'Amplía y mejora la calidad de tus imágenes hasta 4 veces con inteligencia artificial. Gratis, sin registro y sin subir nada: todo ocurre en tu navegador.',
-    ext: '<script src="/4k/ampliar.js" defer data-engine="/4k/"></script>' }));
-}
-
-// ---------- quitar fondo (/quitar-fondo/) ----------
-// U²-Netp (Apache-2.0) en el navegador con ONNX Runtime Web. La lógica está en 4k/quitar.js (se sirve tal cual).
-function quitarFondo() {
-  const radio = (name, id, val, label, on) => `<input type="radio" name="${name}" id="${id}" value="${val}"${on ? ' checked' : ''}><label for="${id}">${label}</label>`;
-  const faqs = [
-    ['¿Con qué imágenes funciona?', 'Solo está pensada para imágenes sencillas: un producto, objeto o plato fotografiado sobre un fondo de un solo color, como el blanco. Con fondos complejos, escenas cargadas, vidrio, pelo muy fino o personas el recorte puede salir incompleto. Si el objeto es del mismo color que el fondo (por ejemplo, blanco sobre blanco) pueden quedar restos claros; prueba los controles de sensibilidad y suavidad.'],
-    ['¿Se sube mi imagen a algún servidor?', 'No. El modelo (4 MB) se descarga una sola vez a tu navegador y la imagen se procesa en tu propio equipo. Nada sale de tu dispositivo.'],
-    ['¿Qué tamaño máximo admite?', 'Hasta 25 MB. Si el lado mayor pasa de 2000 px se reduce antes de procesar, para que funcione bien en cualquier equipo.'],
-    ['¿Qué formato descargo?', 'PNG con fondo transparente, o con el color de fondo que elijas. Sin marcas de agua.'],
-    ['¿Tiene costo?', 'No, es gratis y no necesitas registrarte. Al usarla aceptas los <a href="/terminos/">Términos de uso</a>.'],
-  ];
-  const body = `<div class="wrap">
-<header class="page-head"><p class="mono" style="color:var(--signal-ink);margin:0">Herramienta gratis</p><h1>Quitar fondo</h1><p>Sube una imagen y descarga el recorte con fondo transparente. <strong>Solo para imágenes sencillas: un objeto sobre un fondo de un solo color, como el blanco.</strong> Todo ocurre en tu equipo: tu imagen no se sube a ningún servidor.</p></header>
-<section class="amp" aria-label="Quitar fondo de imágenes">
-<div class="amp-stage" id="stage">
-<div class="amp-drop" id="drop" tabindex="0" role="button" aria-label="Elegir una imagen"><div>
-<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 34V12M14 21l10-10 10 10M8 38h32"/></svg>
-<p class="amp-big">Suelta tu imagen aquí</p><p>o toca para elegir un archivo. También puedes pegarla con Ctrl+V.</p><span class="mono">JPG · PNG · WebP · hasta 25 MB</span>
-<p class="amp-legal"><strong>Solo para imágenes sencillas, con fondo de un solo color como el blanco.</strong> Con fondos complejos, escenas cargadas o personas puede fallar.</p>
-<p class="amp-legal">Usa solo imágenes que tengas derecho a modificar. El resultado lo genera una IA y se ofrece sin garantías. <a href="/terminos/">Términos</a></p></div></div>
-<div class="amp-view" id="view" hidden><canvas id="lienzo" class="qf-canvas" role="img" aria-label="Imagen con el fondo quitado"></canvas></div>
-<div class="amp-working" id="working" hidden role="status" aria-live="polite"><div class="amp-wbox">
-<div class="amp-pct" id="pct">0%</div><div class="amp-progress"><i id="bar2"></i></div><p id="stageTxt">Preparando…</p></div></div>
-</div>
-<aside class="amp-panel" aria-label="Ajustes">
-<div class="amp-field"><p class="label">Fondo del resultado</p><div class="amp-seg" role="radiogroup" aria-label="Fondo">${radio('bg', 'bt', 'transparent', 'Transparente', true)}${radio('bg', 'bw', 'white', 'Blanco')}${radio('bg', 'bc', 'color', 'Color')}</div><p class="amp-hint"><input type="color" id="bgcolor" value="#ffffff" disabled aria-label="Color de fondo"> Elige «Color» para usar otro fondo.</p></div>
-<div class="amp-field"><label class="label" for="sens">Sensibilidad <output id="sensOut">50</output></label><input class="amp-range" type="range" id="sens" min="0" max="100" value="50"><p class="amp-hint">Súbela si el recorte se comió partes del objeto; bájala si quedan restos de fondo.</p></div>
-<div class="amp-field"><label class="label" for="soft">Suavidad del borde <output id="softOut">35</output></label><input class="amp-range" type="range" id="soft" min="0" max="100" value="35"></div>
-<div class="amp-field"><label class="qf-check"><input type="checkbox" id="refine" checked> Afinar los bordes con la foto</label></div>
-<p class="amp-note" id="note" hidden></p>
-<div class="amp-row"><button class="btn primary" id="go" type="button" disabled>Quitar fondo</button><a class="btn primary" id="dl" href="#" hidden>Descargar PNG</a><button class="btn ghost" id="orig" type="button" hidden>Mantén pulsado para ver el original</button><button class="btn ghost" id="again" type="button" hidden>Elegir otra imagen</button></div>
-<div class="amp-meta" id="meta" hidden></div>
-</aside>
-<noscript><p class="amp-note">Para quitar el fondo necesitas activar JavaScript en tu navegador.</p></noscript>
-</section>
-<div class="steps">
-<div><div class="num">01</div><h3>Elige</h3><p>Arrastra o pega una imagen sencilla, con un fondo liso: por ejemplo, un producto sobre blanco.</p></div>
-<div><div class="num">02</div><h3>Quita el fondo</h3><p>Una red neuronal (U²-Net) separa el objeto del fondo y afina el borde con la propia foto. Se ejecuta en tu navegador, en unos segundos.</p></div>
-<div><div class="num">03</div><h3>Ajusta y descarga</h3><p>Corrige con los controles, elige el fondo que quieras y descarga el PNG, sin marcas de agua.</p></div>
-</div>
-<div class="prose seo-text"><h2>Preguntas frecuentes</h2>
-${faqs.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('\n')}</div>
-</div>`;
-  const jsonld = [
-    { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Quitar fondo — Fondo Blanco', url: `${URL}/quitar-fondo/`, applicationCategory: 'MultimediaApplication',
-      operatingSystem: 'Cualquiera con navegador moderno', inLanguage: 'es', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'COP' },
-      description: 'Quita el fondo de imágenes sencillas, con un objeto sobre un fondo de un solo color, con inteligencia artificial, gratis y sin subir nada: todo ocurre en tu navegador.' },
-    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) },
-    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Inicio', item: URL + '/' },
-      { '@type': 'ListItem', position: 2, name: 'Quitar fondo', item: `${URL}/quitar-fondo/` }] },
-  ];
-  write('quitar-fondo/index.html', layout({ title: 'Quitar fondo de imágenes gratis — Fondo Blanco', canon: '/quitar-fondo/', nav: 'quitar', body, jsonld,
-    desc: 'Quita el fondo de imágenes sencillas, con un objeto sobre fondo liso como el blanco, y descarga un PNG transparente. Gratis, sin registro y sin subir nada.',
-    ext: '<script src="/4k/quitar.js" defer data-engine="/4k/"></script>' }));
-}
-
 // ---------- redirecciones del sitio anterior ----------
 // Fotos cuya dirección cambió (slug antiguo → nuevo). El enlace viejo sigue funcionando.
 const FOTOS_MOVIDAS = { 'mujer-esperando-el-metro-en-andén': 'mujer-esperando-el-metro-en-anden' };
@@ -807,82 +692,6 @@ function redirecciones() {
     const destino = destinoDe(s);
     write(`textura/${s}/index.html`, `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Fondo Blanco</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="${URL}${destino}"><meta http-equiv="refresh" content="0; url=${destino}"></head><body><p>Esta página se movió. <a href="${destino}">Ver la colección</a>.</p></body></html>`);
   }
-}
-
-// ---------- generador de banners (/banner/) ----------
-// Todo corre en el navegador: la imagen nunca sale del equipo. Sin dependencias.
-const BANNER_JS = String.raw`(()=>{
-const $=s=>document.querySelector(s);
-const cv=$('#lienzo'),ctx=cv.getContext('2d');
-const FORMATOS=[['Post cuadrado (Instagram, Facebook)',1080,1080],['Historia o Reel (vertical)',1080,1920],['Pin de Pinterest',1000,1500],['Miniatura de YouTube',1280,720],['Web o enlace compartido',1200,630],['Presentación (16:9)',1920,1080]];
-const sel=$('#formato');
-FORMATOS.forEach((f,i)=>{const o=document.createElement('option');o.value=i;o.textContent=f[0]+' · '+f[1]+'×'+f[2];sel.appendChild(o)});
-let img=null;
-const aviso=t=>{$('#aviso').textContent=t||''};
-function cargar(src){const i=new Image();i.onload=()=>{img=i;aviso('');dibujar()};i.onerror=()=>aviso('No pude abrir esa imagen. Prueba con JPG, PNG o WebP.');i.src=src}
-function lineas(txt,maxW){const out=[];String(txt).split('\n').forEach(p=>{let l='';p.split(' ').forEach(w=>{const t=l?l+' '+w:w;if(l&&ctx.measureText(t).width>maxW){out.push(l);l=w}else l=t});if(l)out.push(l)});return out}
-function dibujar(){
-  const [,W,H]=FORMATOS[sel.value];cv.width=W;cv.height=H;
-  ctx.fillStyle='#fafaf7';ctx.fillRect(0,0,W,H);
-  if(!img){ctx.fillStyle='#55554f';ctx.font='400 '+Math.round(W*0.03)+'px Arial, sans-serif';ctx.textAlign='center';ctx.fillText('Carga una imagen para empezar',W/2,H/2);return}
-  const esc=Math.max(W/img.width,H/img.height),sw=W/esc,sh=H/esc;
-  const sx=(img.width-sw)*$('#fx').value/100,sy=(img.height-sh)*$('#fy').value/100;
-  ctx.drawImage(img,sx,sy,sw,sh,0,0,W,H);
-  const claro=$('#color').value==='claro';
-  if($('#velo').checked){const g=ctx.createLinearGradient(0,0,0,H);const c=claro?'0,0,0':'255,255,255';g.addColorStop(0,'rgba('+c+',0)');g.addColorStop(0.45,'rgba('+c+',0.18)');g.addColorStop(1,'rgba('+c+',0.5)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
-  const ink=claro?'#fafaf7':'#151513';
-  const t=$('#titulo').value.trim(),s=$('#sub').value.trim(),m=Math.min(W,H);
-  ctx.textAlign='left';ctx.textBaseline='top';
-  if(t||s){
-    const x=W*0.08,maxW=W*0.84;
-    const fT=Math.round(m*0.085),fS=Math.round(m*0.042),gap=Math.round(fT*0.3);
-    ctx.font='900 '+fT+'px "Archivo Black", "Arial Black", Arial, sans-serif';
-    const lt=t?lineas(t,maxW):[];
-    ctx.font='400 '+fS+'px Arial, sans-serif';
-    const ls=s?lineas(s,maxW):[];
-    const alto=lt.length*fT*1.05+(ls.length?gap+ls.length*fS*1.3:0);
-    let y=$('#pos').value==='arriba'?H*0.1:$('#pos').value==='centro'?(H-alto)/2:H*0.9-alto;
-    ctx.fillStyle=ink;
-    ctx.font='900 '+fT+'px "Archivo Black", "Arial Black", Arial, sans-serif';
-    lt.forEach(l=>{ctx.fillText(l,x,y);y+=fT*1.05});
-    if(ls.length){y+=gap;ctx.font='400 '+fS+'px Arial, sans-serif';ls.forEach(l=>{ctx.fillText(l,x,y);y+=fS*1.3})}
-  }
-}
-sel.addEventListener('change',dibujar);
-document.querySelectorAll('input,select,textarea').forEach(e=>e.addEventListener('input',dibujar));
-$('#archivo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(f.size>25*1024*1024){aviso('La imagen pesa más de 25 MB.');return}cargar(URL.createObjectURL(f))});
-$('#bajar').addEventListener('click',()=>{if(!img){aviso('Primero carga una imagen.');return}const [n,W,H]=FORMATOS[sel.value];cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='fondo-blanco-banner-'+W+'x'+H+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},'image/png')});
-document.querySelectorAll('form[data-local]').forEach(f=>f.addEventListener('submit',e=>e.preventDefault()));
-const q=new URLSearchParams(location.search||location.hash.slice(1));
-if(q.get('foto')&&/^[a-z0-9-]+$/.test(q.get('foto')))cargar('/descargas/fondo-blanco-'+q.get('foto')+'.jpg');
-dibujar();
-if(document.fonts&&document.fonts.load)document.fonts.load('900 40px "Archivo Black"').then(dibujar,()=>{});
-})();`;
-function bannerPage() {
-  const body = `<div class="wrap">
-<header class="page-head"><nav class="crumbs mono" aria-label="Ruta" style="margin:0"><a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Hacer un banner</span></nav>
-<h1>Haz un banner con tus fotos</h1><p>Elige el formato, escribe el título y descarga el PNG listo para publicar. Todo se hace en tu navegador: tu imagen no se sube a ningún servidor.</p></header>
-<div class="banner-grid">
-<form class="banner-panel" data-local>
-<p class="label">1 · Imagen</p>
-<p class="banner-help">Usa una foto de Fondo Blanco (desde su ficha, con «Hacer un banner») o la tuya.</p>
-<label class="btn ghost banner-file"><span>Cargar mi imagen</span><input id="archivo" type="file" accept="image/jpeg,image/png,image/webp" hidden></label>
-<label>Formato<select id="formato"></select></label>
-<p class="label">2 · Texto</p>
-<label>Título<textarea id="titulo" rows="2" maxlength="90" placeholder="Escribe el título"></textarea></label>
-<label>Subtítulo<input id="sub" type="text" maxlength="120" placeholder="Opcional"></label>
-<label>Color del texto<select id="color"><option value="claro">Claro</option><option value="oscuro">Oscuro</option></select></label>
-<label>Posición del texto<select id="pos"><option value="abajo">Abajo</option><option value="centro">Centro</option><option value="arriba">Arriba</option></select></label>
-<label class="check"><input id="velo" type="checkbox" checked> Velo suave para leer mejor el texto</label>
-<label>Encuadre horizontal<input id="fx" type="range" min="0" max="100" value="50"></label>
-<label>Encuadre vertical<input id="fy" type="range" min="0" max="100" value="50"></label>
-<button class="btn primary" id="bajar" type="button">Descargar PNG</button>
-<p id="aviso" class="mono" role="status" aria-live="polite"></p>
-</form>
-<div class="banner-vista"><canvas id="lienzo" role="img" aria-label="Vista previa del banner"></canvas></div>
-</div>
-</div>`;
-  write('banner/index.html', layout({ title: 'Hacer un banner con tus fotos gratis — Fondo Blanco', desc: 'Crea banners para redes, Pinterest, YouTube y presentaciones con fotos de Fondo Blanco. Recorta, añade texto y descarga en PNG. Gratis y sin registro.', canon: '/banner/', body, script: BANNER_JS }));
 }
 
 // ---------- asistente de preguntas frecuentes (widget en todas las páginas) ----------
@@ -1037,7 +846,6 @@ const fechaDe = (loc) => FECHAS_GIT.get(loc === '/' ? 'index.html' : `${loc.repl
 function seo() {
   const urls = [
     { loc: '/', pr: '1.0' },
-    { loc: '/banner/', pr: '0.6' },
     ...(paquetes.length ? [{ loc: '/paquetes/', pr: '0.8' }] : []),
     ...paquetes.map((p) => ({ loc: `/paquetes/${p.slug}/`, pr: '0.8' })),
     ...colecciones.map((c) => ({ loc: `/coleccion/${c.slug}/`, pr: '0.8' })),
@@ -1045,7 +853,7 @@ function seo() {
     ...colores.map((c) => ({ loc: c.url, pr: '0.8', src: `/img/fondo/fondo-${c.slug}-1920x1080.png` })),
     ...etiquetas.map((e) => ({ loc: e.url, pr: '0.7' })),
     ...fotos.map((f) => ({ loc: f.url, pr: '0.7', img: f })),
-    { loc: '/ampliar/', pr: '0.6' }, { loc: '/quitar-fondo/', pr: '0.6' }, { loc: '/licencia/', pr: '0.4' }, { loc: '/contacto/', pr: '0.3' }, { loc: '/terminos/', pr: '0.2' }, { loc: '/aviso-ia/', pr: '0.2' }, { loc: '/privacidad/', pr: '0.2' },
+    { loc: '/herramientas/', pr: '0.8' }, ...herramientas.slugs.map((x) => ({ loc: `/${x}/`, pr: '0.8' })), { loc: '/licencia/', pr: '0.4' }, { loc: '/contacto/', pr: '0.3' }, { loc: '/terminos/', pr: '0.2' }, { loc: '/aviso-ia/', pr: '0.2' }, { loc: '/privacidad/', pr: '0.2' },
   ];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
@@ -1085,6 +893,7 @@ async function graficos() {
   }
 }
 
+const herramientas = crearHerramientas({ layout, write, esc, URL, ROOT });
 await graficos();
 await calcularRecortes();
 await imagenesLisas();
@@ -1099,12 +908,10 @@ etiquetas.forEach(etiqueta);
 indiceEtiquetas();
 colores.forEach(paginaColor);
 indiceColores();
-bannerPage();
 if (paquetes.length) indicePaquetes();
 paquetes.forEach(paquete);
 paginas();
-ampliar();
-quitarFondo();
+herramientas.generar();
 redirecciones();
 const pinesNuevos = await pines();
 feed();
