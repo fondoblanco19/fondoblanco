@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-32s+P5nrALnrSuAQRXvkBMhU8Fn4tQKC0psln/jCnbY=' 'sha256-Iz3vaLLYswUnarRNmSDU9wXRxZuaN0AfOBAgnh6QVRw='; style-src 'self' 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src 'self' data: https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://formsubmit.co https://raw.githubusercontent.com/fondoblanco19/fondoblanco/descargas/; worker-src 'self' blob:; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-32s+P5nrALnrSuAQRXvkBMhU8Fn4tQKC0psln/jCnbY=' 'sha256-Iz3vaLLYswUnarRNmSDU9wXRxZuaN0AfOBAgnh6QVRw=' 'sha256-FuHIpNHGMd7wDEQLgi30F8iePKXuSmDHEHNmX3R0wBk='; style-src 'self' 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src 'self' data: https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; connect-src 'self' https://formsubmit.co https://raw.githubusercontent.com/fondoblanco19/fondoblanco/descargas/; worker-src 'self' blob:; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sala de juntas con vista al atardecer | Fondo Blanco</title>
@@ -139,7 +139,7 @@
 <p id="cc-d">Todas las imágenes de Fondo Blanco están generadas con inteligencia artificial y se ofrecen sin garantías: el uso que hagas de ellas es tu responsabilidad. No usamos cookies de seguimiento ni publicidad; solo una cookie técnica, durante 12 meses, para recordar tu respuesta.</p>
 <p>Al seguir usando el sitio aceptas los&nbsp;<a href="/terminos/">Términos de uso</a>, el <a href="/aviso-ia/">Aviso sobre imágenes de IA</a> y la <a href="/privacidad/">Política de privacidad</a>.</p>
 <div class="cc-act"><button class="btn primary" type="button" id="cc-ok">Aceptar y continuar</button></div></div></div>
-
+<script>(()=>{const giro=n=>{const m=(a,b)=>b?m(b,a%b):a;let p=Math.max(1,Math.round(n*.382));while(m(p,n)>1)p++;return Math.floor(Date.now()/18e6)*p%n};const g=document.querySelector('.grid');if(!g)return;const c=[...g.children],n=c.length;if(n<2)return;const k=giro(n),arriba=g.querySelector('img').loading==='eager';if(!k)return;c.slice(k).concat(c.slice(0,k)).forEach(e=>g.appendChild(e));g.querySelectorAll('img').forEach((im,i)=>{im.loading=arriba&&i<3?'eager':'lazy'})})();</script>
 <script>(()=>{const h=document.documentElement,cc=document.getElementById('cc');if(!cc)return;const soft=true,parts=['.top','main','.foot'].map(s=>document.querySelector(s)).filter(Boolean);
 function open(){h.classList.add('cc-need');if(soft){h.classList.add('cc-soft');cc.setAttribute('aria-modal','false')}else{h.classList.add('cc-lock');parts.forEach(e=>{e.inert=true})}if(!soft)cc.querySelector('button').focus({preventScroll:true})}
 function close(){h.classList.remove('cc-need','cc-lock','cc-soft');parts.forEach(e=>{e.inert=false})}

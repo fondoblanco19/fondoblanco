@@ -133,7 +133,7 @@ const csp = (inline) => [
 
 function layout({ title, desc, canon, og, ogAlt, body, jsonld = [], script = '', nav = '', noindex = false, type = 'website', ext = '' }) {
   const ogImg = og || `${URL}/img/og/sitio.jpg`;
-  const inline = [CC_HEAD, CC_SCRIPT, ...(script ? [script] : [])];
+  const inline = [CC_HEAD, CC_SCRIPT, ...(script ? [script] : [])].concat(/<ul class="grid">/.test(body) ? [ROTAR] : [], body.includes(CARATULAS) ? [CARATULAS] : []);
   return `<!doctype html>
 <html lang="es">
 <head>
@@ -188,7 +188,7 @@ ${body}
 ${footer()}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 ${CC_HTML}
-${script ? `<script>${script}</script>` : ''}
+${/<ul class="grid">/.test(body) ? `<script>${ROTAR}</script>` : ''}${script ? `<script>${script}</script>` : ''}
 <script>${CC_SCRIPT}</script>
 <script src="/sitio.js?v=${SITIO_V}" defer></script>
 ${ASIS_V ? `<script src="/asistente.js?v=${ASIS_V}" defer></script>` : ''}
@@ -223,7 +223,7 @@ const SCRIPT_COMUN = `const toast=(m)=>{const t=document.getElementById('toast')
 // Rotación automática: cada 5 h toda la lista gira un tramo grande (≈38 %), así las primeras son otras y con los turnos
 // pasan todas por arriba. La calcula el navegador con la hora, sin tareas programadas ni volver a publicar el sitio.
 const GIRO = `const giro=n=>{const m=(a,b)=>b?m(b,a%b):a;let p=Math.max(1,Math.round(n*.382));while(m(p,n)>1)p++;return Math.floor(Date.now()/18e6)*p%n};`;
-const ROTAR = `(()=>{${GIRO}const g=document.querySelector('.grid');if(!g)return;const c=[...g.children],n=c.length;if(n<2)return;const k=giro(n);if(!k)return;c.slice(k).concat(c.slice(0,k)).forEach(e=>g.appendChild(e));g.querySelectorAll('img').forEach((im,i)=>{im.loading=i<3?'eager':'lazy'})})();`;
+const ROTAR = `(()=>{${GIRO}const g=document.querySelector('.grid');if(!g)return;const c=[...g.children],n=c.length;if(n<2)return;const k=giro(n),arriba=g.querySelector('img').loading==='eager';if(!k)return;c.slice(k).concat(c.slice(0,k)).forEach(e=>g.appendChild(e));g.querySelectorAll('img').forEach((im,i)=>{im.loading=arriba&&i<3?'eager':'lazy'})})();`;
 
 // ---------- orden surtido ----------
 // Parecido entre dos fotos: etiquetas y palabras del título (pesan más las poco comunes), colección y color.
@@ -262,6 +262,16 @@ function surtir(lista) {
 }
 for (const c of colecciones) c.surtidas = surtir(c.fotos);
 const surtidas = colecciones.flatMap((c, j) => c.surtidas.map((f, k) => [f, (k + ((j * 0.618034) % 1)) / c.surtidas.length])).sort((a, b) => a[1] - b[1]).map((x) => x[0]);
+
+// La foto de portada de cada categoría también cambia cada 5 h, entre 12 bien distintas de la colección.
+// Van en diferido (lazy) para que el navegador no baje la fija del HTML: este script la cambia antes de pintarla.
+const CARATULAS = `(()=>{${GIRO}const s=document.currentScript.previousElementSibling;[...s.children].forEach((a,i)=>{const o=a.dataset.p.split(' '),[g,c]=o[giro(o.length)].split('|'),im=a.querySelector('img');a.querySelectorAll('source,img').forEach(e=>['srcset','src'].forEach(k=>{const v=e.getAttribute(k);if(v)e.setAttribute(k,v.replace(/\\/img\\/[^ ,]+?-(\\d+)\\./g,'/img/'+g+'-$1.'))}));a.querySelector('figure').style.setProperty('--c',c);if(i<2)im.loading='eager'})})();`;
+function tiraColecciones(sizes, cuenta) {
+  return `<div class="strip">
+${colecciones.map((c, i) => { const op = c.surtidas.slice(0, 12), f = op[0];
+    return `<a href="/coleccion/${c.slug}/" data-p="${op.map((x) => `${x.slug}|${x.color}`).join(' ')}"><figure class="print" style="--c:${f.color}">${picture(f, { widths: [480, 960], sizes, high: cuenta && i === 0 }).replace(/ alt="[^"]*"/, ' alt=""')}</figure><h3>${esc(c.nombre)}</h3>${cuenta ? `<span class="mono">${c.fotos.length} fotos</span>` : ''}</a>`; }).join('\n')}
+</div><script>${CARATULAS}</script>`;
+}
 
 // ---------- portada ----------
 // La portada solo lleva INICIALES fotos en el HTML; el resto está en /catalogo.json y se pinta por tandas al bajar,
@@ -303,9 +313,7 @@ ${ICON.search}<label class="sr" for="q">Buscar fotos</label>
 
 <section class="wrap" id="colecciones" aria-labelledby="h-col">
 <div class="section-head"><h2 id="h-col">Colecciones</h2><p class="mono">${colecciones.length} temas</p></div>
-<div class="strip">
-${colecciones.map((c, i) => `<a href="/coleccion/${c.slug}/"><figure class="print" style="--c:${c.fotos[0].color}">${picture(c.fotos[0], { widths: [480, 960], sizes: '(max-width:600px) 60vw, 240px', eager: i < 2, high: i === 0 })}</figure><h3>${esc(c.nombre)}</h3><span class="mono">${c.fotos.length} fotos</span></a>`).join('\n')}
-</div>
+${tiraColecciones('(max-width:600px) 60vw, 240px', true)}
 </section>
 
 ${seccionPaquetes()}
@@ -610,7 +618,7 @@ ${textoHtml}
     mainEntity: { '@type': 'ItemList', numberOfItems: c.fotos.length, itemListElement: c.fotos.map((f, i) => ({ '@type': 'ListItem', position: i + 1, url: URL + f.url, name: f.titulo })) } }];
   const tCol = sc.h1 || 'Fotos gratis de ' + c.nombre.toLowerCase();
   write(`coleccion/${c.slug}/index.html`, layout({ title: fit(`${tCol} en alta resolución — Fondo Blanco`, `${tCol} — Fondo Blanco`), desc: cortar(`${c.desc} ${c.fotos.length} fotos en alta resolución para descargar gratis.`, 160),
-    canon: `/coleccion/${c.slug}/`, og: `${URL}/img/og/${c.fotos[0].slug}.jpg`, body, jsonld, nav: 'colecciones', script: ROTAR }));
+    canon: `/coleccion/${c.slug}/`, og: `${URL}/img/og/${c.fotos[0].slug}.jpg`, body, jsonld, nav: 'colecciones' }));
 }
 
 // ---------- paquetes de pago (/paquetes/<slug>/) ----------
@@ -701,7 +709,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector
   write('404.html', layout({ title: 'Página no encontrada — Fondo Blanco', desc: 'Esta página no existe.', canon: '/404.html', noindex: true,
     body: `<div class="wrap"><header class="page-head"><p class="mono" style="color:var(--signal-ink);margin:0">Error 404</p><h1>Fuera de cuadro</h1><p>Esta página no existe o cambió de lugar. Las fotos del sitio anterior se reorganizaron en colecciones nuevas.</p></header>
 <div class="prose"><p><a class="btn ghost" href="/">Ver todas las fotos</a></p></div>
-<div class="section-head"><h2>Colecciones</h2></div><div class="strip">${colecciones.map((c) => `<a href="/coleccion/${c.slug}/"><figure class="print" style="--c:${c.fotos[0].color}">${picture(c.fotos[0], { widths: [480, 960], sizes: '240px' })}</figure><h3>${esc(c.nombre)}</h3></a>`).join('')}</div></div>` }));
+<div class="section-head"><h2>Colecciones</h2></div>${tiraColecciones('240px', false)}</div>` }));
 }
 
 // ---------- redirecciones del sitio anterior ----------
@@ -758,7 +766,7 @@ function etiqueta(e) {
 <header class="page-head"><nav class="crumbs mono" aria-label="Ruta" style="margin:0"><a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/fotos/">Búsquedas</a></nav>
 <h1>${esc(cap(e.nombre))}: imágenes y fondos gratis</h1><p>${esc(intro)}</p></header>
 <p class="count mono">${n} fotos</p>
-<ul class="grid">${e.fotos.map((f, i) => card(f, { eager: i < 3 })).join('\n')}</ul>
+<ul class="grid">${surtir(e.fotos).map((f, i) => card(f, { eager: i < 3 })).join('\n')}</ul>
 ${rel.length ? `<section aria-labelledby="h-rel"><div class="section-head"><h2 id="h-rel">Búsquedas relacionadas</h2><a class="mono" href="/fotos/">Todas las búsquedas →</a></div>${chipsEtiquetas(rel)}</section>` : ''}
 <section class="prose seo-text" aria-labelledby="h-sobre"><h2 id="h-sobre">Sobre estas fotos de ${esc(e.nombre)}</h2><p>${enCols}${esp}</p><p>Todas están generadas con inteligencia artificial y revisadas una a una; <a href="/aviso-ia/">lee el aviso</a> antes de usarlas en piezas sensibles.</p></section>
 </div>`;
