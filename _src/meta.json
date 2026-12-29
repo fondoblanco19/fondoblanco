@@ -5865,7 +5865,7 @@
  "cromo-liquido-con-hilos-en-negro": {
   "w": 3840,
   "h": 2160,
-  "bytes": 1094064,
+  "bytes": 703343,
   "paleta": [
    "#020202",
    "#151515",
@@ -5878,7 +5878,7 @@
  "ondas-de-cromo-liquido-negro": {
   "w": 3840,
   "h": 2160,
-  "bytes": 828597,
+  "bytes": 457744,
   "paleta": [
    "#0a0a0a",
    "#1e1e1e",
@@ -5891,7 +5891,7 @@
  "red-de-cromo-liquido-sobre-negro": {
   "w": 3840,
   "h": 2160,
-  "bytes": 1144550,
+  "bytes": 749443,
   "paleta": [
    "#020202",
    "#303030",
@@ -5904,7 +5904,7 @@
  "pelicula-antigua-con-fugas-de-luz-ambar": {
   "w": 3840,
   "h": 2160,
-  "bytes": 2695454,
+  "bytes": 1700397,
   "paleta": [
    "#1f1b17",
    "#36271a",
@@ -5917,7 +5917,7 @@
  "pelicula-antigua-con-fugas-de-luz-roja": {
   "w": 3840,
   "h": 2160,
-  "bytes": 2767562,
+  "bytes": 1756880,
   "paleta": [
    "#1c161b",
    "#f45f45",
@@ -5930,7 +5930,7 @@
  "pelicula-antigua-con-destellos-turquesa": {
   "w": 3840,
   "h": 2160,
-  "bytes": 2835704,
+  "bytes": 1804419,
   "paleta": [
    "#184150",
    "#131e24",
@@ -5943,7 +5943,7 @@
  "pelicula-antigua-con-rayos-violeta": {
   "w": 3840,
   "h": 2160,
-  "bytes": 2788472,
+  "bytes": 1767880,
   "paleta": [
    "#19131f",
    "#321a43",
@@ -5956,7 +5956,7 @@
  "pelicula-antigua-con-franjas-de-luz-verde": {
   "w": 3840,
   "h": 2160,
-  "bytes": 2651548,
+  "bytes": 1669274,
   "paleta": [
    "#1f291d",
    "#171c16",
@@ -5969,7 +5969,7 @@
  "pelicula-quemada-con-bordes-de-fuego": {
   "w": 3840,
   "h": 2160,
-  "bytes": 2635848,
+  "bytes": 1651245,
   "paleta": [
    "#251916",
    "#fdf0a4",
@@ -5982,7 +5982,7 @@
  "velos-de-humo-rosa-y-azul": {
   "w": 3840,
   "h": 2160,
-  "bytes": 920144,
+  "bytes": 521993,
   "paleta": [
    "#11101a",
    "#c0a6d0",
@@ -5995,7 +5995,7 @@
  "saten-rojo-vino-con-pliegues": {
   "w": 3840,
   "h": 2160,
-  "bytes": 845573,
+  "bytes": 453504,
   "paleta": [
    "#661324",
    "#4e0f1d",
@@ -6008,7 +6008,7 @@
  "papel-holografico-arrugado": {
   "w": 3840,
   "h": 2160,
-  "bytes": 2063577,
+  "bytes": 1388943,
   "paleta": [
    "#bbbcbc",
    "#a9a9aa",
@@ -6021,7 +6021,7 @@
  "vidrio-acanalado-con-degradado-de-colores": {
   "w": 3840,
   "h": 2160,
-  "bytes": 1429508,
+  "bytes": 932088,
   "paleta": [
    "#ca593a",
    "#cd548b",
@@ -6034,7 +6034,7 @@
  "degradado-granulado-azul-y-naranja": {
   "w": 3840,
   "h": 2160,
-  "bytes": 3465565,
+  "bytes": 2397794,
   "paleta": [
    "#f27339",
    "#f0d2bc",
@@ -6047,7 +6047,7 @@
  "mapa-topografico-verde-con-lineas-doradas": {
   "w": 3840,
   "h": 2160,
-  "bytes": 2017677,
+  "bytes": 1288940,
   "paleta": [
    "#265b4e",
    "#407961",
@@ -6060,7 +6060,7 @@
  "semitono-retro-rojo-y-turquesa": {
   "w": 3840,
   "h": 2160,
-  "bytes": 3051684,
+  "bytes": 2083060,
   "paleta": [
    "#3a362d",
    "#dcd3c3",
@@ -6073,7 +6073,7 @@
  "agata-verde-con-vetas-doradas": {
   "w": 3840,
   "h": 2160,
-  "bytes": 1772065,
+  "bytes": 1194496,
   "paleta": [
    "#6d9591",
    "#9bb3a4",
@@ -6086,7 +6086,7 @@
  "pinceladas-fluidas-azul-y-naranja": {
   "w": 3840,
   "h": 2160,
-  "bytes": 1734553,
+  "bytes": 1174463,
   "paleta": [
    "#cecaaa",
    "#376a8c",
@@ -6099,7 +6099,7 @@
  "papel-marmoleado-con-tinta-azul-y-coral": {
   "w": 3840,
   "h": 2160,
-  "bytes": 2185622,
+  "bytes": 1485485,
   "paleta": [
    "#938da4",
    "#132d63",
@@ -6112,7 +6112,7 @@
  "vitral-de-colores-en-mosaico": {
   "w": 3840,
   "h": 2160,
-  "bytes": 1225385,
+  "bytes": 764693,
   "paleta": [
    "#a8633f",
    "#457e68",
@@ -6125,7 +6125,7 @@
  "nebulosa-roja-y-azul-con-estrellas": {
   "w": 3840,
   "h": 2160,
-  "bytes": 1225655,
+  "bytes": 725980,
   "paleta": [
    "#17111f",
    "#55242c",
@@ -6134,5 +6134,915 @@
    "#b57185"
   ],
   "color": "#4f2d3c"
+ },
+ "barrido-glitch-horizontal": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 2221021,
+  "paleta": [
+   "#131313",
+   "#2f2f2f",
+   "#535353",
+   "#868686",
+   "#d4d4d4"
+  ],
+  "color": "#4c4c4c"
+ },
+ "lluvia-digital-vertical": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 2576577,
+  "paleta": [
+   "#171717",
+   "#3d3d3d",
+   "#676767",
+   "#e0e0e0",
+   "#969696"
+  ],
+  "color": "#616161"
+ },
+ "onda-de-senal-rota": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 2791467,
+  "paleta": [
+   "#131313",
+   "#313131",
+   "#515151",
+   "#767676",
+   "#a6a6a6"
+  ],
+  "color": "#4a4a4a"
+ },
+ "vortice-de-puntos": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1795347,
+  "paleta": [
+   "#0f0f0f",
+   "#292929",
+   "#4e4e4e",
+   "#868686",
+   "#d5d5d5"
+  ],
+  "color": "#3a3a3a"
+ },
+ "velocidad-radial": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1341147,
+  "paleta": [
+   "#0f0f0f",
+   "#232323",
+   "#404040",
+   "#7b7b7b",
+   "#cacaca"
+  ],
+  "color": "#303030"
+ },
+ "lineas-de-escaner-con-relieve": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 969961,
+  "paleta": [
+   "#6f6f6f",
+   "#4b4b4b",
+   "#969696",
+   "#c6c6c6",
+   "#262626"
+  ],
+  "color": "#717171"
+ },
+ "semitono-roto": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1164918,
+  "paleta": [
+   "#b7b7b7",
+   "#4d4d4d",
+   "#e7e7e7",
+   "#1c1c1c",
+   "#7d7d7d"
+  ],
+  "color": "#838383"
+ },
+ "pixeles-ordenados": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 2185645,
+  "paleta": [
+   "#111111",
+   "#323232",
+   "#595959",
+   "#8f8f8f",
+   "#d8d8d8"
+  ],
+  "color": "#464646"
+ },
+ "pliegues-de-seda-digital": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 3630005,
+  "paleta": [
+   "#474747",
+   "#656565",
+   "#878787",
+   "#b2b2b2",
+   "#242424"
+  ],
+  "color": "#676767"
+ },
+ "ondas-de-sonar-con-glitch": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 2290060,
+  "paleta": [
+   "#111111",
+   "#2a2a2a",
+   "#4c4c4c",
+   "#787878",
+   "#b4b4b4"
+  ],
+  "color": "#404040"
+ },
+ "degradado-granulado-violeta-y-rosa": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1995481,
+  "paleta": [
+   "#f1a5e0",
+   "#cc7de4",
+   "#935be5",
+   "#593eb5",
+   "#262148"
+  ],
+  "color": "#a56cca"
+ },
+ "degradado-granulado-turquesa-y-menta": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1836885,
+  "paleta": [
+   "#0c313e",
+   "#106b79",
+   "#0a2029",
+   "#2fb1a5",
+   "#b9f2d7"
+  ],
+  "color": "#286367"
+ },
+ "degradado-granulado-brasa-naranja": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1786393,
+  "paleta": [
+   "#210c0b",
+   "#f8cc94",
+   "#681612",
+   "#f37d3c",
+   "#bf3219"
+  ],
+  "color": "#8a4930"
+ },
+ "degradado-granulado-azul-electrico": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1911593,
+  "paleta": [
+   "#c1e0f8",
+   "#0b1236",
+   "#2861e8",
+   "#75b1f8",
+   "#132896"
+  ],
+  "color": "#5172b6"
+ },
+ "degradado-granulado-verde-esmeralda": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1823505,
+  "paleta": [
+   "#0b2016",
+   "#dbf4a9",
+   "#105738",
+   "#2fa65e",
+   "#7bd671"
+  ],
+  "color": "#4c8352"
+ },
+ "degradado-granulado-vino-y-coral": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1831596,
+  "paleta": [
+   "#240b18",
+   "#a81f4f",
+   "#671136",
+   "#e54e6b",
+   "#f8b19e"
+  ],
+  "color": "#862f47"
+ },
+ "degradado-granulado-cobre-y-arena": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1837943,
+  "paleta": [
+   "#1d1512",
+   "#f5debb",
+   "#995933",
+   "#563222",
+   "#dc9e66"
+  ],
+  "color": "#7a5d46"
+ },
+ "degradado-granulado-atardecer-fucsia": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1887951,
+  "paleta": [
+   "#160f35",
+   "#f8ae57",
+   "#ed5278",
+   "#401970",
+   "#982797"
+  ],
+  "color": "#8c495e"
+ },
+ "degradado-granulado-gris-perla": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1944170,
+  "paleta": [
+   "#e6e8ec",
+   "#bcc2cb",
+   "#5a606a",
+   "#25282d",
+   "#9399a4"
+  ],
+  "color": "#969ba2"
+ },
+ "degradado-granulado-azul-y-durazno": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1962434,
+  "paleta": [
+   "#f2bbac",
+   "#171d40",
+   "#5f68cb",
+   "#ac90d2",
+   "#2f408f"
+  ],
+  "color": "#82729a"
+ },
+ "cinta-de-luz-roja-y-azul": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1615685,
+  "paleta": [
+   "#110e12",
+   "#4366ed",
+   "#bf8fcb",
+   "#d44d47",
+   "#1a20a4"
+  ],
+  "color": "#423155"
+ },
+ "aro-de-luz-violeta-y-naranja": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1570511,
+  "paleta": [
+   "#100d10",
+   "#ef7ca6",
+   "#8a3ae7",
+   "#904b32",
+   "#371884"
+  ],
+  "color": "#462642"
+ },
+ "ondas-de-luz-cruzadas-turquesa-y-lila": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1640888,
+  "paleta": [
+   "#100f14",
+   "#3b2c5b",
+   "#bdc0e5",
+   "#ac4dbf",
+   "#2e98b7"
+  ],
+  "color": "#434160"
+ },
+ "espiral-de-luz-naranja-y-magenta": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1564122,
+  "paleta": [
+   "#0f0d10",
+   "#361423",
+   "#f6a16f",
+   "#792635",
+   "#cd454d"
+  ],
+  "color": "#4a2626"
+ },
+ "rayos-de-luz-azul-y-verde": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1628547,
+  "paleta": [
+   "#0d0f11",
+   "#6acad3",
+   "#133148",
+   "#2c6bd8",
+   "#237a75"
+  ],
+  "color": "#234656"
+ },
+ "curva-de-luz-roja-y-rosa": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1556628,
+  "paleta": [
+   "#0f0d10",
+   "#f192af",
+   "#e13c55",
+   "#53132f",
+   "#762b80"
+  ],
+  "color": "#522838"
+ },
+ "llama-de-luz-dorada-y-turquesa": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1541799,
+  "paleta": [
+   "#100f10",
+   "#dbdbad",
+   "#c37a2a",
+   "#1d4c5e",
+   "#5fa7af"
+  ],
+  "color": "#3a3c33"
+ },
+ "arco-de-luz-verde-y-azul": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1566607,
+  "paleta": [
+   "#0d0e10",
+   "#3dc09c",
+   "#aded98",
+   "#153f3f",
+   "#145d91"
+  ],
+  "color": "#25463e"
+ },
+ "contornos-de-luz-violeta-y-rosa": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1709822,
+  "paleta": [
+   "#110e17",
+   "#d791d0",
+   "#6b6bf1",
+   "#482154",
+   "#3935a8"
+  ],
+  "color": "#543e76"
+ },
+ "pliegues-de-luz-plateada": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1584560,
+  "paleta": [
+   "#0d0d10",
+   "#cdd7eb",
+   "#818fb8",
+   "#424e7c",
+   "#1e2441"
+  ],
+  "color": "#393e4d"
+ },
+ "muro-dorado-gastado": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1583043,
+  "paleta": [
+   "#694c10",
+   "#2d200c",
+   "#8a6513",
+   "#4b360e",
+   "#aa7e19"
+  ],
+  "color": "#664a11"
+ },
+ "metal-oxidado-naranja": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1470630,
+  "paleta": [
+   "#251614",
+   "#532816",
+   "#3a383c",
+   "#854622",
+   "#605f64"
+  ],
+  "color": "#482f26"
+ },
+ "muro-verde-petroleo-envejecido": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1196537,
+  "paleta": [
+   "#155455",
+   "#0a2b2c",
+   "#0f3e3f",
+   "#061a1c",
+   "#21706e"
+  ],
+  "color": "#0f3c3d"
+ },
+ "concreto-azul-noche-agrietado": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1102908,
+  "paleta": [
+   "#192e50",
+   "#11213b",
+   "#233d67",
+   "#0a1427",
+   "#32517e"
+  ],
+  "color": "#192d4e"
+ },
+ "muro-rojo-carmesi-desgastado": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1230719,
+  "paleta": [
+   "#3d0b10",
+   "#581014",
+   "#741618",
+   "#23080d",
+   "#9b2021"
+  ],
+  "color": "#551014"
+ },
+ "pizarra-negra-rayada-con-tiza": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 995769,
+  "paleta": [
+   "#1e2226",
+   "#15191d",
+   "#272c2f",
+   "#0e1115",
+   "#32383c"
+  ],
+  "color": "#1d2125"
+ },
+ "pintura-turquesa-descascarada-sobre-oxido": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1123047,
+  "paleta": [
+   "#133b3a",
+   "#236562",
+   "#291c16",
+   "#2d8d8b",
+   "#6a3d21"
+  ],
+  "color": "#2b4d48"
+ },
+ "muro-morado-con-manchas": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1263432,
+  "paleta": [
+   "#25113e",
+   "#150b27",
+   "#391a5b",
+   "#50277b",
+   "#6c3a9e"
+  ],
+  "color": "#341953"
+ },
+ "pared-sepia-antigua": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1371744,
+  "paleta": [
+   "#94774f",
+   "#5b4930",
+   "#796140",
+   "#3b2e1e",
+   "#ae9063"
+  ],
+  "color": "#765f40"
+ },
+ "cobre-con-patina-verde": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1142162,
+  "paleta": [
+   "#16332d",
+   "#6a3a20",
+   "#3d2215",
+   "#92512c",
+   "#3f7a69"
+  ],
+  "color": "#4b3e2c"
+ },
+ "cemento-gris-agrietado": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1375663,
+  "paleta": [
+   "#7f8287",
+   "#4e5054",
+   "#67696e",
+   "#333539",
+   "#9b9da2"
+  ],
+  "color": "#64676b"
+ },
+ "metal-verde-militar-rayado": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1323061,
+  "paleta": [
+   "#1f2715",
+   "#11170f",
+   "#2e391c",
+   "#404d26",
+   "#5a6935"
+  ],
+  "color": "#2b341b"
+ },
+ "metal-negro-cepillado-con-rayones": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1432313,
+  "paleta": [
+   "#15171b",
+   "#1e2124",
+   "#2a2d31",
+   "#0b0d12",
+   "#3c4045"
+  ],
+  "color": "#1d1f23"
+ },
+ "yeso-rosa-viejo": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1649236,
+  "paleta": [
+   "#523735",
+   "#8c5f5a",
+   "#6f4a47",
+   "#322020",
+   "#a87972"
+  ],
+  "color": "#6d4a47"
+ },
+ "acero-azulado-con-oxido": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1400670,
+  "paleta": [
+   "#415369",
+   "#201b1f",
+   "#283444",
+   "#693a24",
+   "#5f7b98"
+  ],
+  "color": "#3c3f4b"
+ },
+ "estuco-terracota": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1922729,
+  "paleta": [
+   "#512616",
+   "#6b331a",
+   "#86401f",
+   "#341910",
+   "#9e522c"
+  ],
+  "color": "#69331b"
+ },
+ "pared-blanca-con-humedad": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1417342,
+  "paleta": [
+   "#817f78",
+   "#99978e",
+   "#64635d",
+   "#bab7ad",
+   "#403f3c"
+  ],
+  "color": "#828079"
+ },
+ "cuero-marron-gastado": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1477290,
+  "paleta": [
+   "#462517",
+   "#1d100f",
+   "#311a12",
+   "#5d331d",
+   "#784426"
+  ],
+  "color": "#422417"
+ },
+ "muro-mostaza-con-goteo": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1421543,
+  "paleta": [
+   "#3d3211",
+   "#75601d",
+   "#5a4a17",
+   "#251e0d",
+   "#907825"
+  ],
+  "color": "#564717"
+ },
+ "pintura-burdeos-descascarada-sobre-yeso": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1026848,
+  "paleta": [
+   "#2a0e15",
+   "#5b1825",
+   "#433030",
+   "#6a514e",
+   "#95887b"
+  ],
+  "color": "#4c282d"
+ },
+ "papel-negro-doblado-con-pliegues-blancos": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1271859,
+  "paleta": [
+   "#1e1e1e",
+   "#101010",
+   "#333333",
+   "#5b5b5b",
+   "#a8a8a8"
+  ],
+  "color": "#282828"
+ },
+ "plastico-negro-arrugado-con-brillos": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1174283,
+  "paleta": [
+   "#191919",
+   "#0e0e0e",
+   "#2b2b2b",
+   "#4f4f4f",
+   "#989898"
+  ],
+  "color": "#212121"
+ },
+ "papel-negro-estrujado": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1168500,
+  "paleta": [
+   "#1c1c1c",
+   "#0a0a0a",
+   "#2f2f2f",
+   "#555555",
+   "#aaaaaa"
+  ],
+  "color": "#262626"
+ },
+ "afiche-negro-con-bordes-gastados": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1215339,
+  "paleta": [
+   "#1b1b1b",
+   "#0f0f0f",
+   "#313131",
+   "#606060",
+   "#b5b5b5"
+  ],
+  "color": "#242424"
+ },
+ "papel-negro-con-arrugas-diagonales": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1300804,
+  "paleta": [
+   "#131313",
+   "#202020",
+   "#3a3a3a",
+   "#707070",
+   "#d4d4d4"
+  ],
+  "color": "#282828"
+ },
+ "superficie-negra-con-polvo-y-rayones": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1128071,
+  "paleta": [
+   "#161616",
+   "#1e1e1e",
+   "#101010",
+   "#2e2e2e",
+   "#565656"
+  ],
+  "color": "#1a1a1a"
+ },
+ "papel-negro-doblado-en-cuadros": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1236319,
+  "paleta": [
+   "#0d0d0d",
+   "#181818",
+   "#272727",
+   "#484848",
+   "#7d7d7d"
+  ],
+  "color": "#212121"
+ },
+ "fotocopia-negra-con-manchas-de-toner": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1484480,
+  "paleta": [
+   "#131313",
+   "#1f1f1f",
+   "#606060",
+   "#383838",
+   "#999999"
+  ],
+  "color": "#2d2d2e"
+ },
+ "papel-negro-rasgado": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1275547,
+  "paleta": [
+   "#1c1c1c",
+   "#101010",
+   "#393939",
+   "#6b6b6b",
+   "#aeaeae"
+  ],
+  "color": "#2a2a2a"
+ },
+ "papel-blanco-arrugado-con-marcas-negras": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1181097,
+  "paleta": [
+   "#e7e7e7",
+   "#f1f1f1",
+   "#d7d7d7",
+   "#bababa",
+   "#878787"
+  ],
+  "color": "#dfdfdf"
+ },
+ "agua-de-piscina-azul-con-reflejos": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 925013,
+  "paleta": [
+   "#2a78c1",
+   "#418bd4",
+   "#6da1db",
+   "#1f61a2",
+   "#a3c3e5"
+  ],
+  "color": "#4788c9"
+ },
+ "agua-verde-salvia-con-ondas": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 887430,
+  "paleta": [
+   "#9abb96",
+   "#aacaa7",
+   "#87a684",
+   "#6d8a6c",
+   "#c1d8be"
+  ],
+  "color": "#9ab997"
+ },
+ "gota-de-agua-turquesa-con-circulos": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 893519,
+  "paleta": [
+   "#3db6ba",
+   "#31a7ab",
+   "#58bfc2",
+   "#7accce",
+   "#249197"
+  ],
+  "color": "#45b4b7"
+ },
+ "agua-de-mar-poco-profunda-sobre-arena": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 816075,
+  "paleta": [
+   "#d6c4a1",
+   "#e0d3b5",
+   "#c8b490",
+   "#b5a17e",
+   "#e8e2d1"
+  ],
+  "color": "#d2c3a3"
+ },
+ "agua-rosa-con-luz-de-sol": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 786298,
+  "paleta": [
+   "#e6b4c0",
+   "#dea2b0",
+   "#ce8e9e",
+   "#ba7a8b",
+   "#ecccd4"
+  ],
+  "color": "#daa3b0"
+ },
+ "agua-oscura-con-destellos-de-luz": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 881303,
+  "paleta": [
+   "#0f1216",
+   "#24272a",
+   "#414649",
+   "#8f989d",
+   "#656b70"
+  ],
+  "color": "#34393c"
+ },
+ "agua-lila-con-ondas-circulares": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 838293,
+  "paleta": [
+   "#baa6de",
+   "#af9bd5",
+   "#c5b1e6",
+   "#a18ec6",
+   "#8e7bb4"
+  ],
+  "color": "#b19dd5"
+ },
+ "agua-menta-en-calma": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 773205,
+  "paleta": [
+   "#b1e1d4",
+   "#98d2c0",
+   "#83beab",
+   "#d3eae4",
+   "#67a08f"
+  ],
+  "color": "#9ed0c1"
+ },
+ "agua-dorada-al-atardecer": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 906932,
+  "paleta": [
+   "#b77e1f",
+   "#cd9434",
+   "#d8ab5d",
+   "#9c6917",
+   "#e3c789"
+  ],
+  "color": "#c4933d"
+ },
+ "gotas-de-lluvia-sobre-agua-gris": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 856705,
+  "paleta": [
+   "#b5bcc0",
+   "#abb1b6",
+   "#9ea3a7",
+   "#bfc6ca",
+   "#8c9296"
+  ],
+  "color": "#acb3b7"
  }
 }

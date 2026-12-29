@@ -546,5 +546,279 @@
     "color": "#ae5c73"
    }
   ]
+ },
+ {
+  "slug": "papel-negro-doblado",
+  "titulo": "Papel negro doblado",
+  "subtitulo": "25 texturas en 4K",
+  "precio": 7,
+  "moneda": "USD",
+  "_pago": "Pega en «pago» el enlace del producto (por ejemplo https://payhip.com/b/XXXX). Mientras esté vacío, la página dice «Muy pronto a la venta».",
+  "pago": "",
+  "desc": "25 texturas exclusivas en 4K de papel y plástico negro: dobleces gastados, arrugas con brillo, bordes rotos, polvo, tóner y rasgaduras. Listas para superponer en afiches y portadas.",
+  "items": [
+   {
+    "archivo": "01-doblado-en-cuatro",
+    "titulo": "Doblado en cuatro",
+    "color": "#212121"
+   },
+   {
+    "archivo": "02-doblado-en-ocho",
+    "titulo": "Doblado en ocho",
+    "color": "#212121"
+   },
+   {
+    "archivo": "03-carta-en-tres",
+    "titulo": "Carta doblada en tres",
+    "color": "#252525"
+   },
+   {
+    "archivo": "04-muy-arrugado",
+    "titulo": "Muy arrugado",
+    "color": "#222222"
+   },
+   {
+    "archivo": "05-bordes-quemados",
+    "titulo": "Bordes gastados",
+    "color": "#252525"
+   },
+   {
+    "archivo": "06-pliegues-diagonales",
+    "titulo": "Pliegues diagonales",
+    "color": "#292929"
+   },
+   {
+    "archivo": "07-estallido-central",
+    "titulo": "Estallido central",
+    "color": "#262626"
+   },
+   {
+    "archivo": "08-esquina-rota",
+    "titulo": "Esquina rota",
+    "color": "#272727"
+   },
+   {
+    "archivo": "09-polvo-y-pelusas",
+    "titulo": "Polvo y pelusas",
+    "color": "#1f1f1f"
+   },
+   {
+    "archivo": "10-fotocopia-gastada",
+    "titulo": "Fotocopia gastada",
+    "color": "#2f2f2f"
+   },
+   {
+    "archivo": "11-bolsa-de-plastico",
+    "titulo": "Bolsa de plástico",
+    "color": "#252525"
+   },
+   {
+    "archivo": "12-afiche-con-cinta",
+    "titulo": "Afiche con cinta",
+    "color": "#1f1f1f"
+   },
+   {
+    "archivo": "13-rasgado-horizontal",
+    "titulo": "Rasgado horizontal",
+    "color": "#272727"
+   },
+   {
+    "archivo": "14-cuadricula-de-dobleces",
+    "titulo": "Cuadrícula de dobleces",
+    "color": "#2e2e2e"
+   },
+   {
+    "archivo": "15-arrugas-verticales",
+    "titulo": "Arrugas verticales",
+    "color": "#222222"
+   },
+   {
+    "archivo": "16-lona-tensada",
+    "titulo": "Lona tensada",
+    "color": "#212121"
+   },
+   {
+    "archivo": "17-brillo-intenso",
+    "titulo": "Brillo intenso",
+    "color": "#222222"
+   },
+   {
+    "archivo": "18-casi-limpio",
+    "titulo": "Casi limpio",
+    "color": "#252525"
+   },
+   {
+    "archivo": "19-esquinas-gastadas",
+    "titulo": "Esquinas gastadas",
+    "color": "#313131"
+   },
+   {
+    "archivo": "20-papel-estrujado",
+    "titulo": "Papel estrujado",
+    "color": "#252525"
+   },
+   {
+    "archivo": "21-doblez-torcido",
+    "titulo": "Doblez torcido",
+    "color": "#252525"
+   },
+   {
+    "archivo": "22-tinta-corrida",
+    "titulo": "Tinta corrida",
+    "color": "#2f2f2f"
+   },
+   {
+    "archivo": "23-negativo-blanco",
+    "titulo": "Negativo blanco",
+    "color": "#d4d4d4"
+   },
+   {
+    "archivo": "24-gris-humo",
+    "titulo": "Gris humo",
+    "color": "#444444"
+   },
+   {
+    "archivo": "25-negro-azulado",
+    "titulo": "Negro azulado",
+    "color": "#282e3a"
+   }
+  ]
+ },
+ {
+  "slug": "agua",
+  "titulo": "Texturas de agua",
+  "subtitulo": "25 texturas en 4K",
+  "precio": 7,
+  "moneda": "USD",
+  "_pago": "Pega en «pago» el enlace del producto (por ejemplo https://payhip.com/b/XXXX). Mientras esté vacío, la página dice «Muy pronto a la venta».",
+  "pago": "",
+  "desc": "25 texturas exclusivas de agua en 4K con reflejos de sol: piscina, mar, lluvia, gotas y ondas en turquesa, azul, salvia, rosa, lila, dorado y más.",
+  "items": [
+   {
+    "archivo": "01-piscina-turquesa",
+    "titulo": "Piscina turquesa",
+    "color": "#51b4b7"
+   },
+   {
+    "archivo": "02-salvia-en-calma",
+    "titulo": "Salvia en calma",
+    "color": "#9dbc9a"
+   },
+   {
+    "archivo": "03-gotas-azules",
+    "titulo": "Gotas azules",
+    "color": "#3a84cc"
+   },
+   {
+    "archivo": "04-mar-profundo",
+    "titulo": "Mar profundo",
+    "color": "#265180"
+   },
+   {
+    "archivo": "05-lila-suave",
+    "titulo": "Lila suave",
+    "color": "#b3a0d3"
+   },
+   {
+    "archivo": "06-rosa-con-ondas",
+    "titulo": "Rosa con ondas",
+    "color": "#dca6b3"
+   },
+   {
+    "archivo": "07-durazno-al-sol",
+    "titulo": "Durazno al sol",
+    "color": "#e0b28d"
+   },
+   {
+    "archivo": "08-orilla-de-arena",
+    "titulo": "Orilla de arena",
+    "color": "#d3c3a2"
+   },
+   {
+    "archivo": "09-menta-cristalina",
+    "titulo": "Menta cristalina",
+    "color": "#a3d4c5"
+   },
+   {
+    "archivo": "10-gris-de-lluvia",
+    "titulo": "Gris de lluvia",
+    "color": "#abb1b6"
+   },
+   {
+    "archivo": "11-negro-con-destellos",
+    "titulo": "Negro con destellos",
+    "color": "#35393d"
+   },
+   {
+    "archivo": "12-dorado-liquido",
+    "titulo": "Dorado líquido",
+    "color": "#c79339"
+   },
+   {
+    "archivo": "13-esmeralda-profunda",
+    "titulo": "Esmeralda profunda",
+    "color": "#338665"
+   },
+   {
+    "archivo": "14-vino-en-movimiento",
+    "titulo": "Vino en movimiento",
+    "color": "#8c384b"
+   },
+   {
+    "archivo": "15-cielo-claro",
+    "titulo": "Cielo claro",
+    "color": "#b9d7e6"
+   },
+   {
+    "archivo": "16-limon-fresco",
+    "titulo": "Limón fresco",
+    "color": "#d3d378"
+   },
+   {
+    "archivo": "17-coral-ondulado",
+    "titulo": "Coral ondulado",
+    "color": "#de8571"
+   },
+   {
+    "archivo": "18-violeta-electrico",
+    "titulo": "Violeta eléctrico",
+    "color": "#6f4fba"
+   },
+   {
+    "archivo": "19-blanco-puro",
+    "titulo": "Blanco puro",
+    "color": "#d9dede"
+   },
+   {
+    "archivo": "20-ambar-calido",
+    "titulo": "Ámbar cálido",
+    "color": "#b1692a"
+   },
+   {
+    "archivo": "21-corriente-turquesa",
+    "titulo": "Corriente turquesa",
+    "color": "#51b6b9"
+   },
+   {
+    "archivo": "22-olas-de-noche",
+    "titulo": "Olas de noche",
+    "color": "#2b5481"
+   },
+   {
+    "archivo": "23-reflejos-salvia",
+    "titulo": "Reflejos salvia",
+    "color": "#9ebc9a"
+   },
+   {
+    "archivo": "24-lluvia-en-la-piscina",
+    "titulo": "Lluvia en la piscina",
+    "color": "#3e85cc"
+   },
+   {
+    "archivo": "25-red-de-luz-azul",
+    "titulo": "Red de luz azul",
+    "color": "#b0d2e3"
+   }
+  ]
  }
 ]

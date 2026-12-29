@@ -5,6 +5,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execSync } from 'node:child_process';
 import sharp from 'sharp';
+import { marcarArchivoIA } from './xmp.mjs';
 import { paginasLegales, TERMS_VERSION } from './legal.mjs';
 import { crearHerramientas } from './herramientas.mjs';
 
@@ -795,7 +796,7 @@ async function pines() {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${PIN_W}" height="${alto}"><rect width="${PIN_W}" height="${alto}" fill="#fafaf7"/>
 <rect width="${PIN_W}" height="6" fill="#e5341d"/>
 <g transform="translate(64,40)" fill="none" stroke="#e5341d" stroke-width="3"><circle cx="16" cy="16" r="9"/><path d="M16 2v28M2 16h28"/></g><circle cx="80" cy="56" r="3.2" fill="#e5341d"/>
-<text x="112" y="66" font-family="Courier New, monospace" font-size="24" letter-spacing="3" fill="#55554f">FONDO BLANCO · FOTO GRATIS</text>
+<text x="112" y="66" font-family="Courier New, monospace" font-size="24" letter-spacing="3" fill="#55554f">FONDO BLANCO · ${esTextura(f) ? 'TEXTURA' : 'FOTO'} GRATIS</text>
 ${ls.map((l, i) => `<text x="64" y="${y0 + 40 + i * lh}" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="${size}" fill="#151513">${esc(l)}</text>`).join('\n')}
 <text x="64" y="${alto - 44}" font-family="Arial, sans-serif" font-size="27" fill="#55554f">Descarga gratis en alta resolución · fondoblanco.co</text></svg>`;
     // Se lee con fs (admite rutas largas en Windows) y se pasa el buffer a sharp
@@ -803,27 +804,33 @@ ${ls.map((l, i) => `<text x="64" y="${y0 + 40 + i * lh}" font-family="Arial Blac
     await sharp({ create: { width: PIN_W, height: PIN_H, channels: 3, background: '#fafaf7' } })
       .composite([{ input: foto, left: 0, top: 0 }, { input: Buffer.from(svg), left: 0, top: PIN_FOTO }])
       .jpeg({ quality: 82, mozjpeg: true }).toFile(out);
+    marcarArchivoIA(out, { titulo: f.titulo, url: `${URL}${f.url}` });   // Pinterest lee esta marca y etiqueta el pin como «hecho con IA»
     nuevos++;
   }
   return nuevos;
 }
+// /feed.xml lleva todas las fotos. /feed/<colección>.xml es para Pinterest: un archivo por tablero y solo con las fotos
+// que aún no están compartidas (_src/pinterest.json guarda las que ya se publicaron a mano).
 function feed() {
-  // Las fotos más nuevas primero (las últimas de fotos.json). Pinterest toma las entradas nuevas del feed.
-  const items = [...fotos].reverse().map((f) => {
+  const ya = new Set(read('_src/pinterest.json'));
+  const item = (f) => {
     const pin = path.join(ROOT, 'pin', `${f.slug}.jpg`);
     const len = fs.existsSync(pin) ? fs.statSync(pin).size : 0;
     const tags = f.tags.map((t) => `<category>${esc(t)}</category>`).join('');
-    return `<item><title>${esc(`${f.titulo} — foto gratis`)}</title><link>${URL}${f.url}</link><guid isPermaLink="true">${URL}${f.url}</guid>
-<description>${esc(`${f.desc} Descarga gratis en alta resolución, de uso libre.`)}</description>${tags}
+    return `<item><title>${esc(`${f.titulo} — ${esTextura(f) ? 'textura' : 'foto'} gratis`)}</title><link>${URL}${f.url}</link><guid isPermaLink="true">${URL}${f.url}</guid>
+<description>${esc(`${f.desc} Descarga gratis en alta resolución, de uso libre. Imagen hecha con IA.`)}</description>${tags}
 <enclosure url="${URL}/pin/${f.slug}.jpg" length="${len}" type="image/jpeg"/><media:content url="${URL}/pin/${f.slug}.jpg" medium="image" type="image/jpeg" width="${PIN_W}" height="${PIN_H}"/></item>`;
-  });
-  write('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
+  };
+  const canal = (ruta, titulo, desc, lista) => write(ruta, `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
-<channel><title>Fondo Blanco — Fotos de stock gratis</title><link>${URL}/</link><description>Fotos de stock gratis en alta resolución.</description><language>es</language>
-<atom:link href="${URL}/feed.xml" rel="self" type="application/rss+xml"/>
-${items.join('\n')}
+<channel><title>${esc(titulo)}</title><link>${URL}/</link><description>${esc(desc)}</description><language>es</language>
+<atom:link href="${URL}/${ruta}" rel="self" type="application/rss+xml"/>
+${lista.map(item).join('\n')}
 </channel></rss>
 `);
+  const nuevas = [...fotos].reverse();   // las más nuevas primero
+  canal('feed.xml', 'Fondo Blanco — Fotos de stock gratis', 'Fotos de stock gratis en alta resolución.', nuevas);
+  for (const c of colecciones) canal(`feed/${c.slug}.xml`, `Fondo Blanco — ${c.nombre}`, c.desc, nuevas.filter((f) => f.coleccion === c.slug && !ya.has(f.slug)));
 }
 
 // ---------- SEO: sitemap, robots, manifest ----------
