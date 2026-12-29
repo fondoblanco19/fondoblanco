@@ -1,0 +1,139 @@
+[
+ {
+  "slug": "pelicula-antigua",
+  "titulo": "Película antigua",
+  "subtitulo": "25 texturas en 4K",
+  "precio": 7,
+  "moneda": "USD",
+  "_pago": "Pega en «pago» el enlace del producto (por ejemplo https://payhip.com/b/XXXX). Mientras esté vacío, la página dice «Muy pronto a la venta» y no sale en la portada.",
+  "pago": "",
+  "desc": "25 texturas exclusivas de película analógica en 4K: fugas de luz, quemaduras, perforaciones, grano, polvo y rayones.",
+  "items": [
+   {
+    "archivo": "01-atardecer-diagonal",
+    "titulo": "Atardecer diagonal",
+    "color": "#5a3819"
+   },
+   {
+    "archivo": "02-brasa-lateral",
+    "titulo": "Brasa lateral",
+    "color": "#4e291b"
+   },
+   {
+    "archivo": "03-perforaciones-oro",
+    "titulo": "Perforaciones oro",
+    "color": "#362717"
+   },
+   {
+    "archivo": "04-ventana-ambar",
+    "titulo": "Ventana ámbar",
+    "color": "#633c1b"
+   },
+   {
+    "archivo": "05-rollo-velado-rojo",
+    "titulo": "Rollo velado rojo",
+    "color": "#5d282b"
+   },
+   {
+    "archivo": "06-abanico-solar",
+    "titulo": "Abanico solar",
+    "color": "#8b5020"
+   },
+   {
+    "archivo": "07-horizonte-en-llamas",
+    "titulo": "Horizonte en llamas",
+    "color": "#5b2c1b"
+   },
+   {
+    "archivo": "08-quemadura-central",
+    "titulo": "Quemadura central",
+    "color": "#9c6136"
+   },
+   {
+    "archivo": "09-arco-sepia",
+    "titulo": "Arco sepia",
+    "color": "#473627"
+   },
+   {
+    "archivo": "10-destello-coral",
+    "titulo": "Destello coral",
+    "color": "#532e2d"
+   },
+   {
+    "archivo": "11-rosa-electrico",
+    "titulo": "Rosa eléctrico",
+    "color": "#552840"
+   },
+   {
+    "archivo": "12-noche-violeta",
+    "titulo": "Noche violeta",
+    "color": "#48335c"
+   },
+   {
+    "archivo": "13-azul-profundo",
+    "titulo": "Azul profundo",
+    "color": "#172941"
+   },
+   {
+    "archivo": "14-orbes-calidos",
+    "titulo": "Orbes cálidos",
+    "color": "#8c4f21"
+   },
+   {
+    "archivo": "15-perforaciones-rojas",
+    "titulo": "Perforaciones rojas",
+    "color": "#461c21"
+   },
+   {
+    "archivo": "16-cinta-turquesa",
+    "titulo": "Cinta turquesa",
+    "color": "#2c5353"
+   },
+   {
+    "archivo": "17-final-del-rollo",
+    "titulo": "Final del rollo",
+    "color": "#644227"
+   },
+   {
+    "archivo": "18-luz-de-tarde",
+    "titulo": "Luz de tarde",
+    "color": "#5b401c"
+   },
+   {
+    "archivo": "19-marco-de-fuego",
+    "titulo": "Marco de fuego",
+    "color": "#5d2b1b"
+   },
+   {
+    "archivo": "20-verde-revelado",
+    "titulo": "Verde revelado",
+    "color": "#5b6d2f"
+   },
+   {
+    "archivo": "21-plata-velada",
+    "titulo": "Plata velada",
+    "color": "#4c4b48"
+   },
+   {
+    "archivo": "22-eclipse-ambar",
+    "titulo": "Eclipse ámbar",
+    "color": "#422d19"
+   },
+   {
+    "archivo": "23-neblina-coral-y-azul",
+    "titulo": "Neblina coral y azul",
+    "color": "#5b4c5b"
+   },
+   {
+    "archivo": "24-quemadura-doble",
+    "titulo": "Quemadura doble",
+    "color": "#48351d"
+   },
+   {
+    "archivo": "25-ultimo-fotograma",
+    "titulo": "Último fotograma",
+    "color": "#5c3e23"
+   }
+  ]
+ }
+]

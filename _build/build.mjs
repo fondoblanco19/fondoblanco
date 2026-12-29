@@ -18,6 +18,8 @@ const CSS = (fs.readFileSync(path.join(ROOT, '_build/estilos.css'), 'utf8') + '\
   .replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{}:;,>])\s*/g, '$1').replace(/;}/g, '}').trim();
 const HOY = new Date().toISOString().slice(0, 10);
 const URL = sitio.url;
+const paquetes = fs.existsSync(path.join(ROOT, '_src/paquetes.json')) ? read('_src/paquetes.json') : [];
+const enVenta = paquetes.filter((p) => /^https:\/\//.test(p.pago));   // solo los que tienen enlace de pago
 let ASIS_V = '';   // huella de /asistente.js (la fija asistente()); sirve para que el navegador no use una copia vieja
 
 // ---------- datos ----------
@@ -191,7 +193,7 @@ function footer() {
 <div><h2>Fondo Blanco</h2><p>Banco de imágenes gratis en alta resolución. Descarga y usa: así de simple.</p></div>
 <div><h2>Colecciones</h2><ul>${colecciones.slice(0, 4).map((c) => `<li><a href="/coleccion/${c.slug}/">${esc(c.nombre)}</a></li>`).join('')}</ul></div>
 <div><h2>Más</h2><ul>${colecciones.slice(4).map((c) => `<li><a href="/coleccion/${c.slug}/">${esc(c.nombre)}</a></li>`).join('')}</ul></div>
-<div><h2>Sitio</h2><ul><li><a href="/ampliar/">Ampliar imagen</a></li><li><a href="/quitar-fondo/">Quitar fondo</a></li><li><a href="/banner/">Hacer un banner</a></li><li><a href="/licencia/">Licencia y uso</a></li><li><a href="/terminos/">Términos de uso</a></li><li><a href="/aviso-ia/">Imágenes de IA</a></li><li><a href="/privacidad/">Privacidad</a></li><li><button class="linkbtn" type="button" data-cookies>Preferencias de cookies</button></li><li><a href="/contacto/">Contacto</a></li></ul></div>
+<div><h2>Sitio</h2><ul><li><a href="/ampliar/">Ampliar imagen</a></li><li><a href="/quitar-fondo/">Quitar fondo</a></li><li><a href="/banner/">Hacer un banner</a></li>${paquetes.map((p) => `<li><a href="/paquetes/${p.slug}/">Paquete ${esc(p.titulo)}</a></li>`).join('')}<li><a href="/licencia/">Licencia y uso</a></li><li><a href="/terminos/">Términos de uso</a></li><li><a href="/aviso-ia/">Imágenes de IA</a></li><li><a href="/privacidad/">Privacidad</a></li><li><button class="linkbtn" type="button" data-cookies>Preferencias de cookies</button></li><li><a href="/contacto/">Contacto</a></li></ul></div>
 </div>
 <div class="foot-mark" aria-hidden="true">Fondo Blanco</div>
 <div class="foot-legal"><span>© ${new Date().getFullYear()} Fondo Blanco · Imágenes de uso libre</span><span>Tipografía: Archivo Black, Acumin Pro y Source Code Pro vía Adobe Fonts</span></div>
@@ -263,6 +265,7 @@ ${colecciones.map((c, i) => `<a href="/coleccion/${c.slug}/"><figure class="prin
 </div>
 </section>
 
+${promoPaquete()}
 <section class="wrap" aria-labelledby="h-pop">
 <div class="section-head"><h2 id="h-pop">Búsquedas populares</h2><a class="mono" href="/fotos/">Ver las ${etiquetas.length} →</a></div>
 ${chipsEtiquetas(etiquetas.slice(0, 24))}
@@ -428,6 +431,37 @@ ${textoHtml}
   write(`coleccion/${c.slug}/index.html`, layout({ title: fit(`${tCol} en alta resolución — Fondo Blanco`, `${tCol} — Fondo Blanco`), desc: cortar(`${c.desc} ${c.fotos.length} fotos en alta resolución para descargar gratis.`, 160),
     canon: `/coleccion/${c.slug}/`, og: `${URL}/img/og/${c.fotos[0].slug}.jpg`, body, jsonld, nav: 'colecciones', script: ROTAR }));
 }
+
+// ---------- paquetes de pago (/paquetes/<slug>/) ----------
+// El sitio solo muestra vistas previas pequeñas con la marca de agua grabada en la imagen; los archivos en 4K NUNCA van
+// en este repositorio (es público): los entrega la plataforma de pago. Datos y enlace de compra: _src/paquetes.json.
+const precioTxt = (p) => `${p.precio} dólares`;
+function paquete(p) {
+  const base = `/img/paquetes/${p.slug}/`, vende = enVenta.includes(p), n = p.items.length;
+  const compra = vende
+    ? `<a class="btn primary" href="${esc(p.pago)}" rel="noopener">Comprar por ${precioTxt(p)}</a><p class="note">Pago seguro en una página externa. Recibes la descarga sin marca de agua al terminar el pago.</p>`
+    : `<p class="paq-pronto"><b>Muy pronto a la venta</b><span>Estamos terminando de activar los pagos.</span></p>`;
+  const body = `<div class="wrap">
+<header class="page-head paq-head"><nav class="crumbs mono" aria-label="Ruta" style="margin:0"><a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Paquetes</span></nav>
+<h1>${esc(p.titulo)}</h1><p>${esc(p.desc)} Solo se consiguen en este paquete.</p></header>
+<div class="paq-caja">
+<p class="paq-precio"><strong>${p.precio}</strong><span>dólares (${p.moneda})<br>pago único</span></p>
+<ul class="paq-lista"><li>${n} imágenes JPG de 3840×2160 px</li><li>Sin marca de agua</li><li>Uso personal y comercial, sin dar crédito</li></ul>
+<div class="paq-compra">${compra}</div>
+</div>
+<div class="section-head"><h2>Las ${n} texturas</h2><p class="mono">Vista previa · toca para ampliar</p></div>
+<ul class="paq-grid" id="paq">${p.items.map((x, i) => `<li><button type="button" data-i="${i}" aria-label="Ampliar ${esc(x.titulo)}"><span class="paq-img" style="--c:${x.color};--d:${-(i * 1.7).toFixed(1)}s"><img src="${base}${x.archivo}.webp" width="1080" height="608" alt="Textura ${esc(x.titulo)}, vista previa con marca de agua" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async" draggable="false"><i aria-hidden="true">Fondo Blanco</i></span><span class="paq-nom">${esc(x.titulo)}</span></button></li>`).join('')}</ul>
+<dialog class="paq-zoom" id="zoom" aria-label="Vista ampliada"><span class="paq-img"><img alt="" draggable="false"><i aria-hidden="true">Fondo Blanco</i></span><form method="dialog"><p id="zoom-t"></p><button class="btn ghost" type="submit">Cerrar</button></form></dialog>
+<section class="prose seo-text"><h2>Licencia del paquete</h2><p>Puedes usar estas texturas en todos los proyectos personales y comerciales que quieras: diseños, videos, redes, publicidad, impresos y trabajos para clientes. También puedes modificarlas.</p><p>No puedes revender, regalar ni compartir las texturas sueltas o el paquete, ni incluirlas en otros paquetes, plantillas o bancos de imágenes.</p>
+<h2>Preguntas frecuentes</h2><h3>¿Las que descargo tienen marca de agua?</h3><p>No. La marca «Fondo Blanco» solo está en las vistas previas de esta página.</p><h3>¿Están hechas con inteligencia artificial?</h3><p>Sí, se crearon con ayuda de IA. <a href="/aviso-ia/">Lee el aviso</a>.</p><h3>¿Hay texturas gratis?</h3><p>Sí. En <a href="/coleccion/fondos/">Fondos y texturas</a> hay más para descargar sin costo. Las de este paquete son distintas.</p><h3>¿Y si tengo un problema con la compra?</h3><p>Escríbenos desde <a href="/contacto/">Contacto</a> y te ayudamos.</p></section>
+</div>`;
+  const script = `(()=>{const z=document.getElementById('zoom'),im=z.querySelector('img');document.getElementById('paq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=b.querySelector('img');im.src=o.src;im.alt=o.alt;document.getElementById('zoom-t').textContent=b.querySelector('.paq-nom').textContent;z.showModal()});z.addEventListener('click',e=>{if(e.target===z)z.close()});document.addEventListener('contextmenu',e=>{if(e.target.closest('.paq-img'))e.preventDefault()})})();`;
+  const jsonld = vende ? [{ '@context': 'https://schema.org', '@type': 'Product', name: `${p.titulo}: ${p.subtitulo}`, description: p.desc, image: `${URL}${base}og.jpg`, brand: { '@type': 'Brand', name: 'Fondo Blanco' },
+    offers: { '@type': 'Offer', price: String(p.precio), priceCurrency: p.moneda, availability: 'https://schema.org/InStock', url: `${URL}/paquetes/${p.slug}/` } }] : [];
+  write(`paquetes/${p.slug}/index.html`, layout({ title: `${p.titulo}: ${p.subtitulo} — Fondo Blanco`, desc: cortar(p.desc, 160), canon: `/paquetes/${p.slug}/`, og: `${URL}${base}og.jpg`, ogAlt: `${p.titulo}, ${p.subtitulo}`, body, script, jsonld }));
+}
+const promoPaquete = () => enVenta.slice(0, 1).map((p) => `<section class="wrap" aria-labelledby="h-paq"><div class="section-head"><h2 id="h-paq">Paquete exclusivo</h2><a class="mono" href="/paquetes/${p.slug}/">Ver el paquete →</a></div>
+<a class="paq-promo" href="/paquetes/${p.slug}/"><span class="paq-tira">${p.items.filter((_, i) => i % 6 === 0).slice(0, 4).map((x) => `<img src="/img/paquetes/${p.slug}/${x.archivo}.webp" width="1080" height="608" alt="" loading="lazy" decoding="async">`).join('')}</span><span class="paq-txt"><b>${esc(p.titulo)}</b><span>${esc(p.subtitulo)} por ${precioTxt(p)}</span></span></a></section>`).join('');
 
 // ---------- páginas de texto ----------
 function pagina(slug, { title, h1, intro, html, desc, nav, script = '' }) {
@@ -822,6 +856,7 @@ function seo() {
   const urls = [
     { loc: '/', pr: '1.0' },
     { loc: '/banner/', pr: '0.6' },
+    ...paquetes.map((p) => ({ loc: `/paquetes/${p.slug}/`, pr: '0.8' })),
     ...colecciones.map((c) => ({ loc: `/coleccion/${c.slug}/`, pr: '0.8' })),
     { loc: '/fotos/', pr: '0.7' },
     ...etiquetas.map((e) => ({ loc: e.url, pr: '0.7' })),
@@ -875,6 +910,7 @@ colecciones.forEach(coleccion);
 etiquetas.forEach(etiqueta);
 indiceEtiquetas();
 bannerPage();
+paquetes.forEach(paquete);
 paginas();
 ampliar();
 quitarFondo();

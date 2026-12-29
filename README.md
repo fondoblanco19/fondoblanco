@@ -59,6 +59,12 @@ Un botón «¿Dudas?» (abajo a la derecha, en todas las páginas) abre un chat 
 - **Metadatos de IA:** `_build/xmp.mjs` añade a cada JPG de `descargas/` el marcado IPTC «trainedAlgorithmicMedia», derechos y enlace a `/aviso-ia/`, sin recomprimir. `npm run imagenes` lo aplica a las fotos nuevas, y el botón 4K hace lo mismo con sus archivos.
 - Si algún día se añade analítica o publicidad, hay que actualizar `/privacidad/`, el aviso y subir `TERMS_VERSION`.
 
+## Paquetes de pago
+
+- **Datos:** `_src/paquetes.json`. Pega en `pago` el enlace del producto y ejecuta `npm run build`: la página cambia de «Muy pronto a la venta» al botón de compra y el paquete sale en la portada.
+- **Vistas previas:** `img/paquetes/<slug>/`, de 1080 px y con la marca de agua grabada.
+- **Nunca subas los originales en 4K ni el ZIP a este repositorio:** es público y cualquiera podría descargarlos sin pagar.
+
 ## Tipografías
 
 Archivo Black, Acumin Pro y Source Code Pro vía Adobe Fonts (kit `nzg5tvo`, dominios: fondoblanco.co, www, fondoblanco19.github.io y localhost).
