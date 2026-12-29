@@ -31,7 +31,7 @@ Banco de fotos de stock gratis — [fondoblanco.co](https://fondoblanco.co). Sit
 | `catalogo.json` | Generado: lista de fotos que la portada carga por tandas |
 | `_build/` | Generador (`build.mjs`), optimizador de imágenes y estilos (`estilos.css` + `estilos-extra.css`) |
 | `4k/` | Herramientas de ampliación con IA (se sirven tal cual, no las genera `build.mjs`). Ver más abajo |
-| `img/`, `descargas/` | Imágenes generadas |
+| `img/`, `descargas/` | Imágenes generadas. Los JPG en 4K no van aquí: están en la rama `descargas` del repositorio (carpeta local `../fb-descargas`), para no pasar del límite de 1 GB del sitio |
 | `foto/`, `coleccion/`, `licencia/`, `terminos/`, `privacidad/`, `ampliar/`… | Páginas generadas (no editar a mano) |
 
 ## Ampliar imagen y «Ampliar a 4K»

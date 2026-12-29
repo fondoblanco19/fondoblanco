@@ -28,12 +28,14 @@ const V4K = ['fb4k.js', 'ia.js', 'ia-worker.js'].reduce((h, f) => h.update(fs.re
 let ASIS_V = '';   // huella de /asistente.js (la fija asistente()); sirve para que el navegador no use una copia vieja
 
 // ---------- datos ----------
+// Las descargas en 4K viven en la rama «descargas» del mismo repositorio: así el sitio publicado no pasa del límite de 1 GB de GitHub Pages.
+const DESCARGAS_4K = 'https://raw.githubusercontent.com/fondoblanco19/fondoblanco/descargas/';
 const colMap = Object.fromEntries(colecciones.map((c) => [c.slug, c]));
 const fotos = fotosRaw.map((f, i) => {
   const m = meta[f.slug];
   if (!m) throw new Error(`Falta meta de ${f.slug}: ejecuta npm run imagenes`);
   return { ...f, ...m, i, code: 'FB-' + String(i + 1).padStart(3, '0'), col: colMap[f.coleccion],
-    url: `/foto/${f.slug}/`, dl: `/descargas/fondo-blanco-${f.slug}.jpg` };
+    url: `/foto/${f.slug}/`, dl: m.w >= 3840 ? `${DESCARGAS_4K}fondo-blanco-${f.slug}.jpg` : `/descargas/fondo-blanco-${f.slug}.jpg` };
 });
 for (const c of colecciones) c.fotos = fotos.filter((f) => f.coleccion === c.slug);
 
@@ -122,7 +124,7 @@ const csp = (inline) => [
   "style-src 'self' 'unsafe-inline' https://use.typekit.net https://p.typekit.net",
   "font-src 'self' data: https://use.typekit.net",
   "img-src 'self' data: blob: https://p.typekit.net",
-  "connect-src 'self' https://formsubmit.co",
+  "connect-src 'self' https://formsubmit.co https://raw.githubusercontent.com/fondoblanco19/fondoblanco/descargas/",
   "worker-src 'self' blob:",
   "form-action 'self' https://formsubmit.co",
   "base-uri 'self'",
@@ -803,7 +805,7 @@ ${ls.map((l, i) => `<text x="64" y="${y0 + 40 + i * lh}" font-family="Arial Blac
     const foto = await sharp(fs.readFileSync(path.join(ROOT, 'img', `${f.slug}-1600.webp`))).resize(PIN_W, PIN_FOTO, { fit: 'cover', position: sharp.strategy.attention }).toBuffer();
     await sharp({ create: { width: PIN_W, height: PIN_H, channels: 3, background: '#fafaf7' } })
       .composite([{ input: foto, left: 0, top: 0 }, { input: Buffer.from(svg), left: 0, top: PIN_FOTO }])
-      .jpeg({ quality: 82, mozjpeg: true }).toFile(out);
+      .jpeg({ quality: 74, mozjpeg: true }).toFile(out);
     marcarArchivoIA(out, { titulo: f.titulo, url: `${URL}${f.url}` });   // Pinterest lee esta marca y etiqueta el pin como «hecho con IA»
     nuevos++;
   }

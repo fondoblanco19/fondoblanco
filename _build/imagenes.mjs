@@ -11,6 +11,8 @@ import { marcarArchivoIA } from './xmp.mjs';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const ORIGEN = process.env.FB_ORIGEN || 'D:/Personal/Imagenes/IMAGENES STOCK';
 const IMAGENES = process.env.FB_IMAGENES || 'D:/Personal/Imagenes';
+// Los JPG en 4K se guardan aparte: carpeta con la rama «descargas» del repositorio (cambia con FB_DESCARGAS). Hay que publicarla también.
+const DESCARGAS_4K = process.env.FB_DESCARGAS || path.resolve(ROOT, '..', 'fb-descargas');
 const { fotos } = JSON.parse(fs.readFileSync(path.join(ROOT, '_src/fotos.json'), 'utf8'));
 const metaPath = path.join(ROOT, '_src/meta.json');
 const meta = fs.existsSync(metaPath) ? JSON.parse(fs.readFileSync(metaPath, 'utf8')) : {};
@@ -38,7 +40,9 @@ async function paleta(buf) {
 
 for (const f of fotos) {
   const src = f.archivo ? path.join(IMAGENES, f.archivo) : path.join(ORIGEN, `${f.n}.png`);
-  const dl = path.join(ROOT, 'descargas', `fondo-blanco-${f.slug}.jpg`);
+  const src0 = f.archivo ? path.join(IMAGENES, f.archivo) : path.join(ORIGEN, `${f.n}.png`);
+  const es4k = (meta[f.slug]?.w || (fs.existsSync(src0) ? (await sharp(src0).metadata()).width : 0)) >= 3840;
+  const dl = path.join(es4k ? DESCARGAS_4K : path.join(ROOT, 'descargas'), `fondo-blanco-${f.slug}.jpg`);
   const listo = fs.existsSync(dl) && ANCHOS.every((w) => fs.existsSync(path.join(ROOT, 'img', `${f.slug}-${w}.avif`))) && meta[f.slug];
   if (listo) continue;
   const buf = fs.readFileSync(src);

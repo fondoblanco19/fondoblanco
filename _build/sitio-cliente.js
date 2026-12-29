@@ -73,7 +73,20 @@
     $$('#parecidas .card').slice(0, 3).forEach((c) => { const x = c.querySelector('a').cloneNode(true); x.querySelectorAll('source,img').forEach((e) => { if (e.hasAttribute('sizes')) e.sizes = '180px'; }); caja.append(x); });
     listo.hidden = false;
   };
-  dl.addEventListener('click', gracias);
+  // Las 4K están en otro servidor, y ahí el navegador ignora «download»: se bajan aquí y se guardan con su nombre.
+  dl.addEventListener('click', async (e) => {
+    if (dl.origin === location.origin || e.ctrlKey || e.metaKey || e.shiftKey) return gracias();
+    e.preventDefault(); if (dl.classList.contains('cargando')) return;
+    const t = $('span', dl), antes = t.innerHTML; dl.classList.add('cargando'); t.textContent = 'Descargando…';
+    try {
+      const r = await fetch(dl.href); if (!r.ok) throw 0;
+      const total = +r.headers.get('content-length'), partes = []; let n = 0;
+      for (const lector = r.body.getReader(); ;) { const { done, value } = await lector.read(); if (done) break; partes.push(value); n += value.length; if (total) t.textContent = `Descargando… ${Math.min(99, Math.round(n / total * 100))} %`; }
+      const url = window.URL.createObjectURL(new Blob(partes, { type: 'image/jpeg' })), a = document.createElement('a');
+      a.href = url; a.download = dl.pathname.split('/').pop(); document.body.append(a); a.click(); a.remove(); setTimeout(() => window.URL.revokeObjectURL(url), 60000); gracias();
+    } catch { location.href = dl.href; }
+    t.innerHTML = antes; dl.classList.remove('cargando');
+  });
 
   // Los recortes se hacen en el navegador. Se copia el bloque XMP del original para no perder el aviso de imagen hecha con IA.
   const xmpDe = (u) => { for (let i = 2; i + 4 < u.length && u[i] === 0xff && u[i + 1] !== 0xda;) { const n = (u[i + 2] << 8 | u[i + 3]) + 2; if (u[i + 1] === 0xe1 && String.fromCharCode(...u.subarray(i + 4, i + 32)) === 'http://ns.adobe.com/xap/1.0/') return u.slice(i, i + n); i += n; } return null; };
