@@ -138,7 +138,7 @@ function layout({ title, desc, canon, og, ogAlt, body, jsonld = [], script = '',
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${csp(inline)}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">${canon === '/' && sitio.pinterest ? `\n<meta name="p:domain_verify" content="${esc(sitio.pinterest)}">` : ''}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex,follow">' : `<meta name="robots" content="max-image-preview:large">
