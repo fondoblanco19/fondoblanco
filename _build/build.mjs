@@ -220,8 +220,10 @@ function card(f, { eager = false } = {}) {
 
 const SCRIPT_COMUN = `const toast=(m)=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)};const copy=async(v,m)=>{try{await navigator.clipboard.writeText(v);toast(m)}catch(e){toast(v)}};`;
 
-// Rotación temporal: cada 8 h el orden de la cuadrícula se desplaza, para que no salgan siempre las mismas primero.
-const ROTAR = `(()=>{const g=document.querySelector('#grid,.grid');if(!g)return;const c=[...g.children],n=c.length;if(n<2)return;const k=(Math.floor(Date.now()/28800000)*9)%n;if(!k)return;c.slice(k).concat(c.slice(0,k)).forEach(e=>g.appendChild(e));g.querySelectorAll('img').forEach((im,i)=>{im.loading=i<3?'eager':'lazy'})})();`;
+// Rotación automática: cada 5 h toda la lista gira un tramo grande (≈38 %), así las primeras son otras y con los turnos
+// pasan todas por arriba. La calcula el navegador con la hora, sin tareas programadas ni volver a publicar el sitio.
+const GIRO = `const giro=n=>{const m=(a,b)=>b?m(b,a%b):a;let p=Math.max(1,Math.round(n*.382));while(m(p,n)>1)p++;return Math.floor(Date.now()/18e6)*p%n};`;
+const ROTAR = `(()=>{${GIRO}const g=document.querySelector('.grid');if(!g)return;const c=[...g.children],n=c.length;if(n<2)return;const k=giro(n);if(!k)return;c.slice(k).concat(c.slice(0,k)).forEach(e=>g.appendChild(e));g.querySelectorAll('img').forEach((im,i)=>{im.loading=i<3?'eager':'lazy'})})();`;
 
 // ---------- orden surtido ----------
 // Parecido entre dos fotos: etiquetas y palabras del título (pesan más las poco comunes), colección y color.
@@ -328,7 +330,7 @@ ${colecciones.map((c) => `<button class="chip" data-filter="${c.slug}" aria-pres
 </div></div>
 <p class="count mono" id="count" aria-live="polite">${total} fotos</p>
 <ul class="grid" id="grid">
-${iniciales.map((f, i) => card(f, { eager: i < 3 })).join('\n')}
+${iniciales.map((f) => card(f)).join('\n')}
 </ul>
 <div class="mas" id="mas"><button class="chip" type="button" id="vermas">Ver más fotos</button></div>
 <noscript><p class="count">Activa JavaScript para ver todas las fotos aquí, o entra a cada <a href="#colecciones">colección</a>.</p></noscript>
@@ -349,14 +351,17 @@ ${iniciales.map((f, i) => card(f, { eager: i < 3 })).join('\n')}
 
   const script = `${SCRIPT_COMUN}(()=>{const $=i=>document.getElementById(i),q=$('q'),grid=$('grid'),chips=[...document.querySelectorAll('[data-filter]')],esp=$('esp'),count=$('count'),empty=$('empty'),mas=$('mas');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,''),TANDA=40;let col='todas',soloEsp=false,cat=null,pide=null,lista=null,puestas=0,turno=0;
+${GIRO}
 const h=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function carta(f){const [s,t,d,,,color,cod,,w,hh]=f,set=e=>[480,960,1600].map(n=>'/img/'+s+'-'+n+'.'+e+' '+n+'w').join(', '),z='(max-width:600px) 50vw, (max-width:1024px) 33vw, 25vw';
 return '<li class="card"><a href="/foto/'+s+'/" title="'+h(t)+'" aria-label="'+h(t)+' ('+cod+')"><figure class="print" style="--c:'+color+'"><picture><source type="image/avif" srcset="'+set('avif')+'" sizes="'+z+'"><source type="image/webp" srcset="'+set('webp')+'" sizes="'+z+'"><img src="/img/'+s+'-960.webp" width="'+w+'" height="'+hh+'" alt="'+h(d)+'" loading="lazy" decoding="async"></picture></figure></a></li>'}
-function datos(){return pide||(pide=fetch('/catalogo.json?v=${CAT_V}').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{cat=j.f;cat.forEach(f=>{f.q=norm([f[1],f[2],j.c[f[3]][1],f[7]].join(' '));f.c=j.c[f[3]][0]});return cat}).catch(e=>{pide=null;throw e}))}
+function datos(){return pide||(pide=fetch('/catalogo.json?v=${CAT_V}').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{cat=j.f;cat.forEach(f=>{f.q=norm([f[1],f[2],j.c[f[3]][1],f[7]].join(' '));f.c=j.c[f[3]][0]});const k=giro(cat.length);return cat=cat.slice(k).concat(cat.slice(0,k))}).catch(e=>{pide=null;throw e}))}
 function tanda(){if(!lista)return;const n=lista.slice(puestas,puestas+TANDA);if(n.length)grid.insertAdjacentHTML('beforeend',n.map(carta).join(''));puestas+=n.length;mas.hidden=puestas>=lista.length}
 const filtrado=()=>col!=='todas'||soloEsp||q.value.trim();
 const falla=()=>{toast('No se pudieron cargar las fotos. Revisa tu conexión.')};
-async function seguir(){const v=turno;try{await datos()}catch(e){falla();return}if(v!==turno)return;if(!lista){lista=cat;puestas=grid.children.length}tanda();ver()}
+async function seguir(){const v=turno;try{await datos()}catch(e){falla();return}if(v!==turno)return;if(!lista){lista=cat;grid.textContent='';puestas=0}tanda();ver()}
+/* al abrir, cambia las 40 fijas del HTML por las del turno de 5 h */
+async function inicio(){const v=turno;try{await datos()}catch(e){ver();return}if(v===turno&&!lista)seguir()}
 async function apply(){const v=++turno;chips.forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===col));esp.setAttribute('aria-pressed',soloEsp);const txt=q.value.trim();
 const p=new URLSearchParams();if(txt)p.set('q',txt);if(col!=='todas')p.set('c',col);if(soloEsp)p.set('espacio','1');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+(/[#&](q|c)=/.test(location.hash)?'':location.hash));
 try{await datos()}catch(e){falla();return}if(v!==turno)return;const t=norm(txt).split(/\\s+/).filter(Boolean);
@@ -367,7 +372,7 @@ const io='IntersectionObserver' in window?new IntersectionObserver(e=>{if(e.some
 function ver(){if(io&&!mas.hidden){io.unobserve(mas);io.observe(mas)}}
 $('vermas').addEventListener('click',seguir);
 const p=new URLSearchParams(location.search||location.hash.slice(1));q.value=p.get('q')||'';col=chips.some(b=>b.dataset.filter===p.get('c'))?p.get('c'):'todas';soloEsp=p.get('espacio')==='1';
-if(filtrado()){apply();$('fotos').scrollIntoView()}else ver();
+if(filtrado()){apply();$('fotos').scrollIntoView()}else inicio();
 let tm;q.addEventListener('focus',()=>datos().catch(()=>{}),{once:true});q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(apply,120)});
 $('buscar').addEventListener('submit',e=>{e.preventDefault();apply();$('fotos').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 chips.forEach(b=>b.addEventListener('click',()=>{col=b.dataset.filter;apply()}));esp.addEventListener('click',()=>{soloEsp=!soloEsp;apply()});
@@ -593,7 +598,7 @@ function coleccion(c) {
 ${colecciones.map((x) => `<a class="chip" href="/coleccion/${x.slug}/"${x.slug === c.slug ? ' aria-current="page"' : ''}>${esc(x.nombre)} <small>${x.fotos.length}</small></a>`).join('\n')}
 </div></div>
 <p class="count mono">${c.fotos.length} fotos</p>
-<ul class="grid">${c.fotos.map((f, i) => card(f, { eager: i < 3 })).join('\n')}</ul>
+<ul class="grid">${c.surtidas.map((f, i) => card(f, { eager: i < 3 })).join('\n')}</ul>
 ${(() => { const es = etiquetasDe(c.fotos); return es.length ? `<section aria-labelledby="h-busq"><div class="section-head"><h2 id="h-busq">Búsquedas relacionadas</h2><a class="mono" href="/fotos/">Todas las búsquedas →</a></div>${chipsEtiquetas(es)}</section>` : ''; })()}
 ${textoHtml}
 </div>`;
