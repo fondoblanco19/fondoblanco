@@ -61,7 +61,7 @@ Un botón «¿Dudas?» (abajo a la derecha, en todas las páginas) abre un chat 
 
 ## Paquetes de pago
 
-- **Datos:** `_src/paquetes.json`. Pega en `pago` el enlace del producto y ejecuta `npm run build`: la página cambia de «Muy pronto a la venta» al botón de compra y el paquete sale en la portada.
+- **Datos:** `_src/paquetes.json`. Pega en `pago` el enlace del producto y ejecuta `npm run build`: la página cambia de «Muy pronto a la venta» al botón de compra. La sección `/paquetes/` y la portada muestran todos los paquetes del archivo.
 - **Vistas previas:** `img/paquetes/<slug>/`, de 1080 px y con la marca de agua grabada.
 - **Nunca subas los originales en 4K ni el ZIP a este repositorio:** es público y cualquiera podría descargarlos sin pagar.
 
