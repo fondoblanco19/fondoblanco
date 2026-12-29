@@ -464,7 +464,7 @@ function paquete(p) {
 const tarjetaPaquete = (p, eager = false) => `<li><a class="paq-promo" href="/paquetes/${p.slug}/"><span class="paq-tira">${p.items.filter((_, i) => i % 6 === 0).slice(0, 4).map((x) => `<img src="/img/paquetes/${p.slug}/${x.archivo}.webp" width="1080" height="608" alt="" loading="${eager ? 'eager' : 'lazy'}" decoding="async" draggable="false">`).join('')}</span><span class="paq-txt"><b>${esc(p.titulo)}</b><span>${esc(p.subtitulo)}</span><span class="paq-tag">${enVenta.includes(p) ? precioTxt(p) : `${precioTxt(p)} · muy pronto`}</span></span></a></li>`;
 const seccionPaquetes = () => (paquetes.length ? `<section class="wrap" id="paquetes" aria-labelledby="h-paq"><div class="section-head"><h2 id="h-paq">Paquetes</h2><a class="mono" href="/paquetes/">Ver todos los paquetes →</a></div>
 <p class="paq-intro">Texturas exclusivas en 4K que no están en el banco gratis.</p>
-<ul class="paq-lineup">${[...paquetes].reverse().slice(0, 2).map((p) => tarjetaPaquete(p)).join('')}</ul></section>` : '');
+<ul class="paq-lineup">${[...paquetes].reverse().slice(0, 4).map((p) => tarjetaPaquete(p)).join('')}</ul></section>` : '');
 function indicePaquetes() {
   const lista_ = [...paquetes].reverse();   // el más nuevo primero
   const body = `<div class="wrap">

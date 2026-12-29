@@ -155,3 +155,5 @@ html.cc-lock{overflow:hidden}
 .paq-intro{margin:6px 0 0;color:var(--ink-2)}
 .paq-promo:focus-visible{outline-offset:4px}
 @media (max-width:860px){.paq-caja{grid-template-columns:minmax(0,1fr)}.paq-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 8px}.paq-tira{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.paq-txt b{flex-basis:100%}
+@media(max-width:480px){.paq-head h1{font-size:clamp(1.9rem,10.6vw,3rem)}}

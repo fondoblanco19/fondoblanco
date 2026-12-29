@@ -135,5 +135,416 @@
     "color": "#5c3e23"
    }
   ]
+ },
+ {
+  "slug": "papel",
+  "titulo": "Texturas de papel",
+  "subtitulo": "25 texturas en 4K",
+  "precio": 7,
+  "moneda": "USD",
+  "_pago": "Pega en «pago» el enlace del producto (por ejemplo https://payhip.com/b/XXXX). Mientras esté vacío, la página dice «Muy pronto a la venta».",
+  "pago": "",
+  "desc": "25 texturas exclusivas de papel en 4K: arrugado, rasgado, kraft, cartón, acuarela, pergamino, capas recortadas y washi, en muchos colores.",
+  "items": [
+   {
+    "archivo": "01-blanco-arrugado",
+    "titulo": "Blanco arrugado",
+    "color": "#d8d6d0"
+   },
+   {
+    "archivo": "02-negro-arrugado",
+    "titulo": "Negro arrugado",
+    "color": "#313236"
+   },
+   {
+    "archivo": "03-kraft-arrugado",
+    "titulo": "Kraft arrugado",
+    "color": "#b28451"
+   },
+   {
+    "archivo": "04-rojo-arrugado",
+    "titulo": "Rojo arrugado",
+    "color": "#b41d2b"
+   },
+   {
+    "archivo": "05-azul-cobalto-arrugado",
+    "titulo": "Azul cobalto arrugado",
+    "color": "#224db2"
+   },
+   {
+    "archivo": "06-kraft-con-fibras",
+    "titulo": "Kraft con fibras",
+    "color": "#b28656"
+   },
+   {
+    "archivo": "07-artesanal-con-petalos",
+    "titulo": "Artesanal con pétalos",
+    "color": "#dfd1b7"
+   },
+   {
+    "archivo": "08-acuarela-grano-grueso",
+    "titulo": "Acuarela grano grueso",
+    "color": "#e5e2d8"
+   },
+   {
+    "archivo": "09-pergamino-envejecido",
+    "titulo": "Pergamino envejecido",
+    "color": "#c6a772"
+   },
+   {
+    "archivo": "10-carta-doblada",
+    "titulo": "Carta doblada",
+    "color": "#e4dac4"
+   },
+   {
+    "archivo": "11-plano-azul-doblado",
+    "titulo": "Plano azul doblado",
+    "color": "#275492"
+   },
+   {
+    "archivo": "12-crepe-rosa",
+    "titulo": "Crepé rosa",
+    "color": "#e36189"
+   },
+   {
+    "archivo": "13-carton-corrugado",
+    "titulo": "Cartón corrugado",
+    "color": "#c19967"
+   },
+   {
+    "archivo": "14-carton-rasgado",
+    "titulo": "Cartón rasgado",
+    "color": "#b18a5c"
+   },
+   {
+    "archivo": "15-rasgado-blanco-sobre-rojo",
+    "titulo": "Rasgado blanco sobre rojo",
+    "color": "#d88888"
+   },
+   {
+    "archivo": "16-rasgado-en-capas-pastel",
+    "titulo": "Rasgado en capas pastel",
+    "color": "#d4c9c6"
+   },
+   {
+    "archivo": "17-rasgado-negro-con-abertura",
+    "titulo": "Rasgado negro con abertura",
+    "color": "#5b5a5a"
+   },
+   {
+    "archivo": "18-rasgado-kraft-sobre-verde",
+    "titulo": "Rasgado kraft sobre verde",
+    "color": "#8f7d53"
+   },
+   {
+    "archivo": "19-collage-de-tiras",
+    "titulo": "Collage de tiras",
+    "color": "#b8958d"
+   },
+   {
+    "archivo": "20-cuaderno-rasgado",
+    "titulo": "Cuaderno rasgado",
+    "color": "#9f9e9d"
+   },
+   {
+    "archivo": "21-capas-recortadas-oceano",
+    "titulo": "Capas recortadas océano",
+    "color": "#4a7e9f"
+   },
+   {
+    "archivo": "22-capas-recortadas-atardecer",
+    "titulo": "Capas recortadas atardecer",
+    "color": "#c97554"
+   },
+   {
+    "archivo": "23-acordeon-terracota",
+    "titulo": "Acordeón terracota",
+    "color": "#b55839"
+   },
+   {
+    "archivo": "24-cartel-pegado-y-roto",
+    "titulo": "Cartel pegado y roto",
+    "color": "#c7bfb0"
+   },
+   {
+    "archivo": "25-washi-azul-con-oro",
+    "titulo": "Washi azul con oro",
+    "color": "#2e384a"
+   }
+  ]
+ },
+ {
+  "slug": "plastico",
+  "titulo": "Texturas de plástico",
+  "subtitulo": "25 texturas en 4K",
+  "precio": 7,
+  "moneda": "USD",
+  "_pago": "Pega en «pago» el enlace del producto (por ejemplo https://payhip.com/b/XXXX). Mientras esté vacío, la página dice «Muy pronto a la venta».",
+  "pago": "",
+  "desc": "25 texturas exclusivas de plástico en 4K: film arrugado, bolsas, burbujas, vinilo, inflados, empaque al vacío, reciclado, gotas y celofán.",
+  "items": [
+   {
+    "archivo": "01-film-transparente-negro",
+    "titulo": "Film transparente negro",
+    "color": "#3c3e42"
+   },
+   {
+    "archivo": "02-film-tensado-diagonal",
+    "titulo": "Film tensado diagonal",
+    "color": "#444649"
+   },
+   {
+    "archivo": "03-film-sobre-naranja",
+    "titulo": "Film sobre naranja",
+    "color": "#dd8959"
+   },
+   {
+    "archivo": "04-bolsa-negra-brillante",
+    "titulo": "Bolsa negra brillante",
+    "color": "#404145"
+   },
+   {
+    "archivo": "05-bolsa-blanca-translucida",
+    "titulo": "Bolsa blanca translúcida",
+    "color": "#c0c3c5"
+   },
+   {
+    "archivo": "06-bolsa-amarilla",
+    "titulo": "Bolsa amarilla",
+    "color": "#dfba22"
+   },
+   {
+    "archivo": "07-burbujas-celeste",
+    "titulo": "Burbujas celeste",
+    "color": "#a5c4d1"
+   },
+   {
+    "archivo": "08-burbujas-rosa",
+    "titulo": "Burbujas rosa",
+    "color": "#d892ae"
+   },
+   {
+    "archivo": "09-vinilo-rojo",
+    "titulo": "Vinilo rojo",
+    "color": "#ca424b"
+   },
+   {
+    "archivo": "10-vinilo-negro",
+    "titulo": "Vinilo negro",
+    "color": "#2f2f32"
+   },
+   {
+    "archivo": "11-film-iridiscente",
+    "titulo": "Film iridiscente",
+    "color": "#6e6d72"
+   },
+   {
+    "archivo": "12-inflado-azul",
+    "titulo": "Inflado azul",
+    "color": "#4379da"
+   },
+   {
+    "archivo": "13-inflado-metalizado",
+    "titulo": "Inflado metalizado",
+    "color": "#9f9fa9"
+   },
+   {
+    "archivo": "14-empaque-al-vacio-lima",
+    "titulo": "Empaque al vacío lima",
+    "color": "#9abe4a"
+   },
+   {
+    "archivo": "15-resina-turquesa-con-burbujas",
+    "titulo": "Resina turquesa con burbujas",
+    "color": "#68bab6"
+   },
+   {
+    "archivo": "16-policarbonato-alveolar",
+    "titulo": "Policarbonato alveolar",
+    "color": "#96c2d2"
+   },
+   {
+    "archivo": "17-lona-tejida-azul",
+    "titulo": "Lona tejida azul",
+    "color": "#4282c7"
+   },
+   {
+    "archivo": "18-malla-verde",
+    "titulo": "Malla verde",
+    "color": "#7bb692"
+   },
+   {
+    "archivo": "19-reciclado-confeti",
+    "titulo": "Reciclado confeti",
+    "color": "#b9b4b0"
+   },
+   {
+    "archivo": "20-reciclado-marmoleado",
+    "titulo": "Reciclado marmoleado",
+    "color": "#a79ba4"
+   },
+   {
+    "archivo": "21-plastico-fundido",
+    "titulo": "Plástico fundido",
+    "color": "#aa6b85"
+   },
+   {
+    "archivo": "22-gotas-sobre-plastico-azul",
+    "titulo": "Gotas sobre plástico azul",
+    "color": "#235088"
+   },
+   {
+    "archivo": "23-antideslizante-naranja",
+    "titulo": "Antideslizante naranja",
+    "color": "#dd772f"
+   },
+   {
+    "archivo": "24-acrilico-rayado",
+    "titulo": "Acrílico rayado",
+    "color": "#404143"
+   },
+   {
+    "archivo": "25-celofan-de-colores",
+    "titulo": "Celofán de colores",
+    "color": "#c6afad"
+   }
+  ]
+ },
+ {
+  "slug": "degradados-texturizados",
+  "titulo": "Degradados texturizados",
+  "subtitulo": "25 degradados en 4K",
+  "precio": 7,
+  "moneda": "USD",
+  "_pago": "Pega en «pago» el enlace del producto (por ejemplo https://payhip.com/b/XXXX). Mientras esté vacío, la página dice «Muy pronto a la venta».",
+  "pago": "",
+  "desc": "25 degradados exclusivos en 4K con textura: grano, semitono, risografía, vidrio, lienzo, metal, concreto, terciopelo, cuero y purpurina.",
+  "items": [
+   {
+    "archivo": "01-grano-atardecer",
+    "titulo": "Grano atardecer",
+    "color": "#c95b65"
+   },
+   {
+    "archivo": "02-grano-grueso-azul-lima",
+    "titulo": "Grano grueso azul lima",
+    "color": "#6393cb"
+   },
+   {
+    "archivo": "03-semitono-coral",
+    "titulo": "Semitono coral",
+    "color": "#cf63b1"
+   },
+   {
+    "archivo": "04-lineas-en-relieve",
+    "titulo": "Líneas en relieve",
+    "color": "#7484cf"
+   },
+   {
+    "archivo": "05-vidrio-estriado-diagonal",
+    "titulo": "Vidrio estriado diagonal",
+    "color": "#a05970"
+   },
+   {
+    "archivo": "06-acuarela-sobre-papel",
+    "titulo": "Acuarela sobre papel",
+    "color": "#d5a1bb"
+   },
+   {
+    "archivo": "07-lienzo-tejido",
+    "titulo": "Lienzo tejido",
+    "color": "#c6954c"
+   },
+   {
+    "archivo": "08-risografia-roja-y-azul",
+    "titulo": "Risografía roja y azul",
+    "color": "#a98591"
+   },
+   {
+    "archivo": "09-tramado-de-pixeles",
+    "titulo": "Tramado de píxeles",
+    "color": "#ab3c9c"
+   },
+   {
+    "archivo": "10-mosaico-verde",
+    "titulo": "Mosaico verde",
+    "color": "#72b081"
+   },
+   {
+    "archivo": "11-concreto-crepusculo",
+    "titulo": "Concreto crepúsculo",
+    "color": "#9c828c"
+   },
+   {
+    "archivo": "12-metal-cepillado-arcoiris",
+    "titulo": "Metal cepillado arcoíris",
+    "color": "#aaa1a2"
+   },
+   {
+    "archivo": "13-terciopelo-de-colores",
+    "titulo": "Terciopelo de colores",
+    "color": "#47326b"
+   },
+   {
+    "archivo": "14-aurora-con-grano",
+    "titulo": "Aurora con grano",
+    "color": "#25495e"
+   },
+   {
+    "archivo": "15-capas-topograficas",
+    "titulo": "Capas topográficas",
+    "color": "#cb6e61"
+   },
+   {
+    "archivo": "16-escamas-doradas",
+    "titulo": "Escamas doradas",
+    "color": "#70aaa0"
+   },
+   {
+    "archivo": "17-ondas-en-relieve",
+    "titulo": "Ondas en relieve",
+    "color": "#af97c1"
+   },
+   {
+    "archivo": "18-triangulos-low-poly",
+    "titulo": "Triángulos low poly",
+    "color": "#707ec7"
+   },
+   {
+    "archivo": "19-azulejos-en-degradado",
+    "titulo": "Azulejos en degradado",
+    "color": "#e09281"
+   },
+   {
+    "archivo": "20-tiza-pastel",
+    "titulo": "Tiza pastel",
+    "color": "#d3c6be"
+   },
+   {
+    "archivo": "21-acrilico-con-pincel",
+    "titulo": "Acrílico con pincel",
+    "color": "#94847e"
+   },
+   {
+    "archivo": "22-polvo-de-luz",
+    "titulo": "Polvo de luz",
+    "color": "#955035"
+   },
+   {
+    "archivo": "23-cuero-otonal",
+    "titulo": "Cuero otoñal",
+    "color": "#976d3e"
+   },
+   {
+    "archivo": "24-anillos-de-vidrio",
+    "titulo": "Anillos de vidrio",
+    "color": "#239699"
+   },
+   {
+    "archivo": "25-purpurina-rosa-y-oro",
+    "titulo": "Purpurina rosa y oro",
+    "color": "#ae5c73"
+   }
+  ]
  }
 ]
