@@ -5861,5 +5861,278 @@
    "#b38558"
   ],
   "color": "#44371d"
+ },
+ "cromo-liquido-con-hilos-en-negro": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1094064,
+  "paleta": [
+   "#020202",
+   "#151515",
+   "#2d2d2d",
+   "#4c4c4c",
+   "#858585"
+  ],
+  "color": "#202020"
+ },
+ "ondas-de-cromo-liquido-negro": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 828597,
+  "paleta": [
+   "#0a0a0a",
+   "#1e1e1e",
+   "#3e3e3e",
+   "#747474",
+   "#bbbbbb"
+  ],
+  "color": "#292929"
+ },
+ "red-de-cromo-liquido-sobre-negro": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1144550,
+  "paleta": [
+   "#020202",
+   "#303030",
+   "#171717",
+   "#505050",
+   "#808080"
+  ],
+  "color": "#202020"
+ },
+ "pelicula-antigua-con-fugas-de-luz-ambar": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 2695454,
+  "paleta": [
+   "#1f1b17",
+   "#36271a",
+   "#f89a25",
+   "#663919",
+   "#ae581a"
+  ],
+  "color": "#58391a"
+ },
+ "pelicula-antigua-con-fugas-de-luz-roja": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 2767562,
+  "paleta": [
+   "#1c161b",
+   "#f45f45",
+   "#7f202f",
+   "#481a26",
+   "#b22a35"
+  ],
+  "color": "#742b2c"
+ },
+ "pelicula-antigua-con-destellos-turquesa": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 2835704,
+  "paleta": [
+   "#184150",
+   "#131e24",
+   "#196679",
+   "#2aa5b1",
+   "#8fd9c9"
+  ],
+  "color": "#215b66"
+ },
+ "pelicula-antigua-con-rayos-violeta": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 2788472,
+  "paleta": [
+   "#19131f",
+   "#321a43",
+   "#5d2276",
+   "#f160c7",
+   "#a032a9"
+  ],
+  "color": "#5c2761"
+ },
+ "pelicula-antigua-con-franjas-de-luz-verde": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 2651548,
+  "paleta": [
+   "#1f291d",
+   "#171c16",
+   "#2e3e24",
+   "#50662a",
+   "#7d9331"
+  ],
+  "color": "#2c381f"
+ },
+ "pelicula-quemada-con-bordes-de-fuego": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 2635848,
+  "paleta": [
+   "#251916",
+   "#fdf0a4",
+   "#fbb04a",
+   "#5a2418",
+   "#c74d1e"
+  ],
+  "color": "#775938"
+ },
+ "velos-de-humo-rosa-y-azul": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 920144,
+  "paleta": [
+   "#11101a",
+   "#c0a6d0",
+   "#96719b",
+   "#4f4765",
+   "#5191bb"
+  ],
+  "color": "#635c7a"
+ },
+ "saten-rojo-vino-con-pliegues": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 845573,
+  "paleta": [
+   "#661324",
+   "#4e0f1d",
+   "#871c2f",
+   "#ac3143",
+   "#e58689"
+  ],
+  "color": "#751c2c"
+ },
+ "papel-holografico-arrugado": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 2063577,
+  "paleta": [
+   "#bbbcbc",
+   "#a9a9aa",
+   "#cfcfcf",
+   "#e3e4e3",
+   "#949596"
+  ],
+  "color": "#bdbdbd"
+ },
+ "vidrio-acanalado-con-degradado-de-colores": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1429508,
+  "paleta": [
+   "#ca593a",
+   "#cd548b",
+   "#cf9650",
+   "#d4a6ad",
+   "#87346d"
+  ],
+  "color": "#c56c6a"
+ },
+ "degradado-granulado-azul-y-naranja": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 3465565,
+  "paleta": [
+   "#f27339",
+   "#f0d2bc",
+   "#1a3da8",
+   "#97b5f2",
+   "#5a7fe5"
+  ],
+  "color": "#a18ba5"
+ },
+ "mapa-topografico-verde-con-lineas-doradas": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 2017677,
+  "paleta": [
+   "#265b4e",
+   "#407961",
+   "#18413a",
+   "#629673",
+   "#87b184"
+  ],
+  "color": "#40725c"
+ },
+ "semitono-retro-rojo-y-turquesa": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 3051684,
+  "paleta": [
+   "#3a362d",
+   "#dcd3c3",
+   "#d13f29",
+   "#4e9092",
+   "#de8e7a"
+  ],
+  "color": "#97786b"
+ },
+ "agata-verde-con-vetas-doradas": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1772065,
+  "paleta": [
+   "#6d9591",
+   "#9bb3a4",
+   "#1b5257",
+   "#427576",
+   "#ccd8c9"
+  ],
+  "color": "#688f8a"
+ },
+ "pinceladas-fluidas-azul-y-naranja": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1734553,
+  "paleta": [
+   "#cecaaa",
+   "#376a8c",
+   "#80a9af",
+   "#e2a35d",
+   "#a94630"
+  ],
+  "color": "#9d9b8c"
+ },
+ "papel-marmoleado-con-tinta-azul-y-coral": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 2185622,
+  "paleta": [
+   "#938da4",
+   "#132d63",
+   "#d48b94",
+   "#5e6087",
+   "#c6d0d0"
+  ],
+  "color": "#827a95"
+ },
+ "vitral-de-colores-en-mosaico": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1225385,
+  "paleta": [
+   "#a8633f",
+   "#457e68",
+   "#4b4c81",
+   "#d4c076",
+   "#349fa8"
+  ],
+  "color": "#777d6e"
+ },
+ "nebulosa-roja-y-azul-con-estrellas": {
+  "w": 3840,
+  "h": 2160,
+  "bytes": 1225655,
+  "paleta": [
+   "#17111f",
+   "#55242c",
+   "#933e3e",
+   "#465082",
+   "#b57185"
+  ],
+  "color": "#4f2d3c"
  }
 }
