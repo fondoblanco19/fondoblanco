@@ -139,7 +139,7 @@ html.cc-lock{overflow:hidden}
 .paq-grid button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:zoom-in}
 .paq-img{display:block;position:relative;overflow:hidden;background:var(--c,#111);user-select:none;-webkit-user-select:none}
 .paq-img img{display:block;width:100%;height:auto;pointer-events:none;-webkit-touch-callout:none}
-.paq-img i{position:absolute;left:0;top:0;font:700 clamp(15px,1.7vw,24px)/1 var(--f-display);text-transform:uppercase;white-space:nowrap;color:#fff;opacity:.6;text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none;animation:flota 19s ease-in-out var(--d,0s) infinite alternate}
+.paq-img i{position:absolute;left:0;top:0;font:600 clamp(12px,1.1vw,16px)/1 var(--f-text);letter-spacing:.02em;white-space:nowrap;color:#fff;opacity:.38;text-shadow:0 1px 4px rgba(0,0,0,.5);pointer-events:none;animation:flota 19s ease-in-out var(--d,0s) infinite alternate}
 @keyframes flota{0%{transform:translate(8%,40%)}25%{transform:translate(70%,420%)}50%{transform:translate(20%,700%)}75%{transform:translate(85%,160%)}100%{transform:translate(35%,560%)}}
 .paq-nom{display:block;margin-top:8px;font-size:16px}
 .paq-zoom{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(1080px,calc(100vw - 32px));max-height:calc(100vh - 32px)}
