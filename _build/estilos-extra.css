@@ -119,3 +119,10 @@ html.cc-lock{overflow:hidden}
 .amp-hint input[type=color]{width:34px;height:26px;padding:0;border:1px solid var(--line-2);background:none;vertical-align:middle;margin-right:6px;cursor:pointer}
 .amp-hint input[type=color]:disabled{opacity:.4;cursor:not-allowed}
 .amp-drop .amp-legal strong{color:var(--ink)}
+
+/* Botón «Ver más fotos» de la portada (las tandas también se cargan solas al bajar) */
+.mas{display:flex;justify-content:center;padding:28px 0}
+.mas[hidden]{display:none}
+/* El botón de banner no debe montarse sobre el aviso de IA */
+.banner-cta .btn{display:inline-flex}
+.banner-cta{margin:12px 0}

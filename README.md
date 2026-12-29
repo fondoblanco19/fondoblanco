@@ -28,6 +28,7 @@ Banco de fotos de stock gratis — [fondoblanco.co](https://fondoblanco.co). Sit
 | `_src/fotos.json` | Catálogo: colecciones y fotos |
 | `_src/sitio.json` | Datos del sitio: URL, correo de contacto, kit de Adobe Fonts, licencia |
 | `_src/meta.json` | Generado: tamaño, peso y paleta de cada foto |
+| `catalogo.json` | Generado: lista de fotos que la portada carga por tandas |
 | `_build/` | Generador (`build.mjs`), optimizador de imágenes y estilos (`estilos.css` + `estilos-extra.css`) |
 | `4k/` | Herramientas de ampliación con IA (se sirven tal cual, no las genera `build.mjs`). Ver más abajo |
 | `img/`, `descargas/` | Imágenes generadas |

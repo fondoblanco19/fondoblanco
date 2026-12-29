@@ -211,6 +211,28 @@ const SCRIPT_COMUN = `const toast=(m)=>{const t=document.getElementById('toast')
 const ROTAR = `(()=>{const g=document.querySelector('#grid,.grid');if(!g)return;const c=[...g.children],n=c.length;if(n<2)return;const k=(Math.floor(Date.now()/28800000)*9)%n;if(!k)return;c.slice(k).concat(c.slice(0,k)).forEach(e=>g.appendChild(e));g.querySelectorAll('img').forEach((im,i)=>{im.loading=i<3?'eager':'lazy'})})();`;
 
 // ---------- portada ----------
+// La portada solo lleva INICIALES fotos en el HTML; el resto está en /catalogo.json y se pinta por tandas al bajar,
+// buscar o filtrar. Con todas las fotos en el HTML, la página pesaba más de 600 KB y tenía miles de elementos.
+const INICIALES = 40, NUEVAS = 16;
+const MAX_W = Math.max(...fotos.map((f) => f.w)), MAX_H = fotos.find((f) => f.w === MAX_W).h;
+const iniciales = (() => {
+  // Mezcla: las más nuevas intercaladas con fotos repartidas por todo el catálogo (así salen todas las colecciones)
+  const nuevas = fotos.slice(-NUEVAS).reverse(), resto = fotos.slice(0, -NUEVAS), n = INICIALES - nuevas.length;
+  const muestra = Array.from({ length: n }, (_, k) => resto[Math.floor((k + 0.5) * resto.length / n)]);
+  const out = [];
+  while (nuevas.length || muestra.length) { if (nuevas.length) out.push(nuevas.shift()); out.push(...muestra.splice(0, nuevas.length ? 1 : 2)); }
+  return out;
+})();
+let CAT_V = '';
+function catalogo() {
+  // [slug, título, descripción, colección, espacio, color, código, etiquetas, ancho, alto]
+  const ini = new Set(iniciales);
+  const datos = { c: colecciones.map((c) => [c.slug, c.nombre]),
+    f: [...iniciales, ...fotos.filter((f) => !ini.has(f)).reverse()].map((f) => [f.slug, f.titulo, f.desc, colecciones.indexOf(f.col), f.espacio ? 1 : 0, f.color, f.code, f.tags.join(' '), f.w, f.h]) };
+  const js = JSON.stringify(datos);
+  write('catalogo.json', js);
+  CAT_V = crypto.createHash('sha1').update(js).digest('hex').slice(0, 8);
+}
 function portada() {
   const total = fotos.length;
   const conEsp = fotos.filter((f) => f.espacio).length;
@@ -229,7 +251,7 @@ ${ICON.search}<label class="sr" for="q">Buscar fotos</label>
 <div class="stats">
 <div><strong>${total}</strong><span>fotos</span></div>
 <div><strong>${colecciones.length}</strong><span>colecciones</span></div>
-<div><strong>2688</strong><span>px de ancho</span></div>
+<div><strong>${MAX_W}</strong><span>px máximo</span></div>
 </div>
 </div>
 </div></section>
@@ -237,7 +259,7 @@ ${ICON.search}<label class="sr" for="q">Buscar fotos</label>
 <section class="wrap" id="colecciones" aria-labelledby="h-col">
 <div class="section-head"><h2 id="h-col">Colecciones</h2><p class="mono">${colecciones.length} temas</p></div>
 <div class="strip">
-${colecciones.map((c) => `<a href="/coleccion/${c.slug}/"><figure class="print" style="--c:${c.fotos[0].color}">${picture(c.fotos[0], { widths: [480, 960], sizes: '(max-width:600px) 60vw, 240px' })}</figure><h3>${esc(c.nombre)}</h3><span class="mono">${c.fotos.length} fotos</span></a>`).join('\n')}
+${colecciones.map((c, i) => `<a href="/coleccion/${c.slug}/"><figure class="print" style="--c:${c.fotos[0].color}">${picture(c.fotos[0], { widths: [480, 960], sizes: '(max-width:600px) 60vw, 240px', eager: i < 2, high: i === 0 })}</figure><h3>${esc(c.nombre)}</h3><span class="mono">${c.fotos.length} fotos</span></a>`).join('\n')}
 </div>
 </section>
 
@@ -264,8 +286,10 @@ ${colecciones.map((c) => `<button class="chip" data-filter="${c.slug}" aria-pres
 </div></div>
 <p class="count mono" id="count" aria-live="polite">${total} fotos</p>
 <ul class="grid" id="grid">
-${fotos.map((f, i) => card(f, { eager: i < 3 })).join('\n')}
+${iniciales.map((f, i) => card(f, { eager: i < 3 })).join('\n')}
 </ul>
+<div class="mas" id="mas"><button class="chip" type="button" id="vermas">Ver más fotos</button></div>
+<noscript><p class="count">Activa JavaScript para ver todas las fotos aquí, o entra a cada <a href="#colecciones">colección</a>.</p></noscript>
 <div class="empty" id="empty" hidden><p>No encontramos fotos con esa búsqueda.</p><button class="chip" id="reset">Ver todas las fotos</button></div>
 </section>
 
@@ -273,7 +297,7 @@ ${fotos.map((f, i) => card(f, { eager: i < 3 })).join('\n')}
 <h2 class="sr" id="h-como">Cómo funciona</h2>
 <div class="steps">
 <div><div class="num">01</div><h3>Busca</h3><p>Filtra por colección o busca por palabra. Usa «Con espacio para texto» si necesitas lugar para tu mensaje.</p></div>
-<div><div class="num">02</div><h3>Descarga</h3><p>Cada foto se descarga en JPG de ${fotos[0].w}×${fotos[0].h} px, sin registro y sin marcas de agua.</p></div>
+<div><div class="num">02</div><h3>Descarga</h3><p>Cada foto se descarga en JPG de alta resolución, hasta ${MAX_W}×${MAX_H} px, sin registro y sin marcas de agua.</p></div>
 <div><div class="num">03</div><h3>Úsala donde quieras</h3><p>Úsala en proyectos personales o comerciales, sin necesidad de dar crédito. <a href="/licencia/">Ver licencia</a>.</p></div>
 </div>
 </section>
@@ -281,17 +305,31 @@ ${fotos.map((f, i) => card(f, { eager: i < 3 })).join('\n')}
 <section class="wrap" aria-labelledby="h-sobre-fb"><div class="prose seo-text"><h2 id="h-sobre-fb">Fotos de stock gratis en alta resolución</h2>${seoCol._portada.texto.map((t) => `<p>${esc(t)}</p>`).join('')}
 <h2>Preguntas frecuentes</h2>${seoCol._portada.faqs.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}</div></section>`;
 
-  const script = `${SCRIPT_COMUN}${ROTAR}(()=>{const q=document.getElementById('q'),cards=[...document.querySelectorAll('#grid .card')],chips=[...document.querySelectorAll('[data-filter]')],esp=document.getElementById('esp'),count=document.getElementById('count'),empty=document.getElementById('empty');
-const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');let col='todas',soloEsp=false;
-function apply(){const t=norm(q.value.trim()).split(/\\s+/).filter(Boolean);let n=0;for(const c of cards){const ok=(col==='todas'||c.dataset.c===col)&&(!soloEsp||c.dataset.e==='1')&&t.every(w=>c.dataset.q.includes(w));c.hidden=!ok;if(ok)n++}
-count.textContent=n+(n===1?' foto':' fotos')+(q.value.trim()?' para «'+q.value.trim()+'»':'');empty.hidden=n>0;chips.forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===col));esp.setAttribute('aria-pressed',soloEsp);
-const p=new URLSearchParams();if(q.value.trim())p.set('q',q.value.trim());if(col!=='todas')p.set('c',col);if(soloEsp)p.set('espacio','1');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash)}
+  const script = `${SCRIPT_COMUN}(()=>{const $=i=>document.getElementById(i),q=$('q'),grid=$('grid'),chips=[...document.querySelectorAll('[data-filter]')],esp=$('esp'),count=$('count'),empty=$('empty'),mas=$('mas');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,''),TANDA=40;let col='todas',soloEsp=false,cat=null,pide=null,lista=null,puestas=0,turno=0;
+const h=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function carta(f){const [s,t,d,,,color,cod,,w,hh]=f,set=e=>[480,960,1600].map(n=>'/img/'+s+'-'+n+'.'+e+' '+n+'w').join(', '),z='(max-width:600px) 50vw, (max-width:1024px) 33vw, 25vw';
+return '<li class="card"><a href="/foto/'+s+'/" title="'+h(t)+'" aria-label="'+h(t)+' ('+cod+')"><figure class="print" style="--c:'+color+'"><picture><source type="image/avif" srcset="'+set('avif')+'" sizes="'+z+'"><source type="image/webp" srcset="'+set('webp')+'" sizes="'+z+'"><img src="/img/'+s+'-960.webp" width="'+w+'" height="'+hh+'" alt="'+h(d)+'" loading="lazy" decoding="async"></picture></figure></a></li>'}
+function datos(){return pide||(pide=fetch('/catalogo.json?v=${CAT_V}').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{cat=j.f;cat.forEach(f=>{f.q=norm([f[1],f[2],j.c[f[3]][1],f[7]].join(' '));f.c=j.c[f[3]][0]});return cat}).catch(e=>{pide=null;throw e}))}
+function tanda(){if(!lista)return;const n=lista.slice(puestas,puestas+TANDA);if(n.length)grid.insertAdjacentHTML('beforeend',n.map(carta).join(''));puestas+=n.length;mas.hidden=puestas>=lista.length}
+const filtrado=()=>col!=='todas'||soloEsp||q.value.trim();
+const falla=()=>{toast('No se pudieron cargar las fotos. Revisa tu conexión.')};
+async function seguir(){const v=turno;try{await datos()}catch(e){falla();return}if(v!==turno)return;if(!lista){lista=cat;puestas=grid.children.length}tanda();ver()}
+async function apply(){const v=++turno;chips.forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===col));esp.setAttribute('aria-pressed',soloEsp);const txt=q.value.trim();
+const p=new URLSearchParams();if(txt)p.set('q',txt);if(col!=='todas')p.set('c',col);if(soloEsp)p.set('espacio','1');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:'')+location.hash);
+try{await datos()}catch(e){falla();return}if(v!==turno)return;const t=norm(txt).split(/\\s+/).filter(Boolean);
+lista=filtrado()?cat.filter(f=>(col==='todas'||f.c===col)&&(!soloEsp||f[4])&&t.every(w=>f.q.includes(w))):cat;const n=lista.length;
+count.textContent=n+(n===1?' foto':' fotos')+(txt?' para «'+txt+'»':'');empty.hidden=n>0;grid.textContent='';puestas=0;tanda();ver()}
+/* carga la tanda siguiente poco antes de llegar al final */
+const io='IntersectionObserver' in window?new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.unobserve(mas);seguir()}},{rootMargin:'900px 0px'}):null;
+function ver(){if(io&&!mas.hidden){io.unobserve(mas);io.observe(mas)}}
+$('vermas').addEventListener('click',seguir);
 const p=new URLSearchParams(location.search);q.value=p.get('q')||'';col=chips.some(b=>b.dataset.filter===p.get('c'))?p.get('c'):'todas';soloEsp=p.get('espacio')==='1';
-if(p.toString()){apply();document.getElementById('fotos').scrollIntoView()}
-let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(apply,120)});
-document.getElementById('buscar').addEventListener('submit',e=>{e.preventDefault();apply();document.getElementById('fotos').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+if(filtrado()){apply();$('fotos').scrollIntoView()}else ver();
+let tm;q.addEventListener('focus',()=>datos().catch(()=>{}),{once:true});q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(apply,120)});
+$('buscar').addEventListener('submit',e=>{e.preventDefault();apply();$('fotos').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 chips.forEach(b=>b.addEventListener('click',()=>{col=b.dataset.filter;apply()}));esp.addEventListener('click',()=>{soloEsp=!soloEsp;apply()});
-document.getElementById('reset').addEventListener('click',()=>{q.value='';col='todas';soloEsp=false;apply()});
+$('reset').addEventListener('click',()=>{q.value='';col='todas';soloEsp=false;apply()});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus()}})})();`;
 
   const jsonld = [
@@ -327,7 +365,7 @@ function ficha(f) {
 <p class="banner-cta"><a class="btn ghost" href="/banner/?foto=${f.slug}">Hacer un banner con esta foto →</a></p>
 <p class="note ia-note">Imagen generada con IA. Se ofrece sin garantías y su uso es tu responsabilidad. <a href="/aviso-ia/">Lee el aviso</a>.</p>
 <table class="specs"><tbody>
-<tr><th scope="row">Dimensiones</th><td>${f.w} × ${f.h} px</td></tr>
+<tr><th scope="row">Dimensiones</th><td>${f.w} × ${f.h} px${f.w >= 3840 ? ' · 4K' : ''}</td></tr>
 <tr><th scope="row">Formato</th><td>JPG · ${mb(f.bytes)}</td></tr>
 <tr><th scope="row">Orientación</th><td>${f.w >= f.h ? 'Horizontal' : 'Vertical'}</td></tr>
 <tr><th scope="row">Espacio para texto</th><td>${f.espacio ? 'Sí' : 'No'}</td></tr>
@@ -358,7 +396,8 @@ function ficha(f) {
   write(`foto/${f.slug}/index.html`, layout({ title: fit(`${f.titulo} — Foto gratis en alta resolución | Fondo Blanco`, fit(`${f.titulo} — Foto gratis | Fondo Blanco`, `${f.titulo} | Fondo Blanco`)), desc: cortar(`${f.desc} Descarga gratis en JPG ${f.w}×${f.h}.`, 165), canon: f.url,
     og: `${URL}/img/og/${f.slug}.jpg`, ogAlt: f.desc, body, script, jsonld, type: 'article',
     // Botón «Ampliar a 4K»: usa el JPG original; si no existe, la versión de 1600 px.
-    ext: `<script src="/4k/fb4k.js" defer data-engine="/4k/" data-slug="${f.slug}" data-fallback="/img/${f.slug}-1600.webp"></script>` }));
+    // Las fotos que ya son 4K no lo necesitan.
+    ext: f.w >= 3840 ? '' : `<script src="/4k/fb4k.js" defer data-engine="/4k/" data-slug="${f.slug}" data-fallback="/img/${f.slug}-1600.webp"></script>` }));
 }
 
 // ---------- colección ----------
@@ -829,6 +868,7 @@ async function graficos() {
 
 await graficos();
 asistente();
+catalogo();
 portada();
 fotos.forEach(ficha);
 colecciones.forEach(coleccion);

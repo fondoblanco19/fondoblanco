@@ -28,7 +28,7 @@
     {
       "slug": "fondos",
       "nombre": "Fondos y texturas",
-      "desc": "Degradados, acuarelas, mármol, madera, metal, ladrillo y texturas naturales para fondos de pantalla, redes sociales y diseño gráfico."
+      "desc": "Texturas en 4K, cromo líquido, película antigua, degradados, acuarelas, mármol, madera, metal y telas para fondos de pantalla, redes sociales y diseño gráfico."
     },
     {
       "slug": "temporadas",
@@ -6606,6 +6606,384 @@
       "coleccion": "naturaleza",
       "espacio": false,
       "archivo": "IMAGENES STOCK 5/hf_20261125_122132_8c6269e2-475e-44f7-a27e-ef159652677e.png"
+    },
+    {
+      "n": 459,
+      "slug": "cromo-liquido-con-hilos-en-negro",
+      "titulo": "Cromo líquido con hilos en negro",
+      "desc": "Hilos de metal líquido cromado que se estiran y se unen sobre un fondo negro.",
+      "tags": [
+        "cromo líquido",
+        "metal",
+        "abstracto",
+        "3d",
+        "fondo oscuro",
+        "textura",
+        "4k"
+      ],
+      "coleccion": "fondos",
+      "espacio": false,
+      "archivo": "TEXTURAS 4K/cromo-liquido-con-hilos-en-negro.png"
+    },
+    {
+      "n": 460,
+      "slug": "ondas-de-cromo-liquido-negro",
+      "titulo": "Ondas de cromo líquido negro",
+      "desc": "Superficie de cromo líquido negro con ondas suaves, reflejos blancos y una zona oscura libre para texto.",
+      "tags": [
+        "cromo líquido",
+        "ondas",
+        "metal",
+        "abstracto",
+        "fondo oscuro",
+        "textura",
+        "4k"
+      ],
+      "coleccion": "fondos",
+      "espacio": true,
+      "archivo": "TEXTURAS 4K/ondas-de-cromo-liquido-negro.png"
+    },
+    {
+      "n": 461,
+      "slug": "red-de-cromo-liquido-sobre-negro",
+      "titulo": "Red de cromo líquido sobre negro",
+      "desc": "Red orgánica de metal cromado con huecos redondeados sobre fondo negro.",
+      "tags": [
+        "cromo líquido",
+        "metal",
+        "abstracto",
+        "3d",
+        "orgánico",
+        "textura",
+        "4k"
+      ],
+      "coleccion": "fondos",
+      "espacio": false,
+      "archivo": "TEXTURAS 4K/red-de-cromo-liquido-sobre-negro.png"
+    },
+    {
+      "n": 462,
+      "slug": "pelicula-antigua-con-fugas-de-luz-ambar",
+      "titulo": "Película antigua con fugas de luz ámbar",
+      "desc": "Luces naranjas en diagonal sobre negro, con grano, polvo y rayones de película analógica.",
+      "tags": [
+        "fuga de luz",
+        "película antigua",
+        "grano",
+        "vintage",
+        "naranja",
+        "textura",
+        "4k"
+      ],
+      "coleccion": "fondos",
+      "espacio": true,
+      "archivo": "TEXTURAS 4K/pelicula-antigua-con-fugas-de-luz-ambar.png"
+    },
+    {
+      "n": 463,
+      "slug": "pelicula-antigua-con-fugas-de-luz-roja",
+      "titulo": "Película antigua con fugas de luz roja",
+      "desc": "Bandas verticales de luz roja y coral con grano y rayones, y un centro oscuro libre para texto.",
+      "tags": [
+        "fuga de luz",
+        "película antigua",
+        "grano",
+        "vintage",
+        "rojo",
+        "textura",
+        "4k"
+      ],
+      "coleccion": "fondos",
+      "espacio": true,
+      "archivo": "TEXTURAS 4K/pelicula-antigua-con-fugas-de-luz-roja.png"
+    },
+    {
+      "n": 464,
+      "slug": "pelicula-antigua-con-destellos-turquesa",
+      "titulo": "Película antigua con destellos turquesa",
+      "desc": "Arcos de luz turquesa con toques naranjas en las esquinas, grano y polvo de película.",
+      "tags": [
+        "fuga de luz",
+        "película antigua",
+        "grano",
+        "vintage",
+        "turquesa",
+        "textura",
+        "4k"
+      ],
+      "coleccion": "fondos",
+      "espacio": false,
+      "archivo": "TEXTURAS 4K/pelicula-antigua-con-destellos-turquesa.png"
+    },
+    {
+      "n": 465,
+      "slug": "pelicula-antigua-con-rayos-violeta",
+      "titulo": "Película antigua con rayos violeta",
+      "desc": "Rayos de luz violeta y rosa que salen de una esquina, con grano, polvo y rayones sobre fondo oscuro.",
+      "tags": [
+        "fuga de luz",
+        "película antigua",
+        "grano",
+        "vintage",
+        "violeta",
+        "textura",
+        "4k"
+      ],
+      "coleccion": "fondos",
+      "espacio": true,
+      "archivo": "TEXTURAS 4K/pelicula-antigua-con-rayos-violeta.png"
+    },
+    {
+      "n": 466,
+      "slug": "pelicula-antigua-con-franjas-de-luz-verde",
+      "titulo": "Película antigua con franjas de luz verde",
+      "desc": "Franjas horizontales de luz verde y dorada sobre fondo oscuro con grano y rayones.",
+      "tags": [
+        "fuga de luz",
+        "película antigua",
+        "grano",
+        "vintage",
+        "verde",
+        "textura",
+        "4k"
+      ],
+      "coleccion": "fondos",
+      "espacio": true,
+      "archivo": "TEXTURAS 4K/pelicula-antigua-con-franjas-de-luz-verde.png"
+    },
+    {
+      "n": 467,
+      "slug": "pelicula-quemada-con-bordes-de-fuego",
+      "titulo": "Película quemada con bordes de fuego",
+      "desc": "Fotograma quemado con bordes naranjas brillantes alrededor de un centro oscuro con rayones.",
+      "tags": [
+        "película quemada",
+        "película antigua",
+        "grano",
+        "vintage",
+        "fuego",
+        "textura",
+        "4k"
+      ],
+      "coleccion": "fondos",
+      "espacio": true,
+      "archivo": "TEXTURAS 4K/pelicula-quemada-con-bordes-de-fuego.png"
+    },
+    {
+      "n": 468,
+      "slug": "velos-de-humo-rosa-y-azul",
+      "titulo": "Velos de humo rosa y azul",
+      "desc": "Velos translúcidos de humo en rosa, lila y azul que fluyen sobre un fondo casi negro.",
+      "tags": [
+        "humo",
+        "abstracto",
+        "rosa",
+        "azul",
+        "fondo oscuro",
+        "textura",
+        "4k"
+      ],
+      "coleccion": "fondos",
+      "espacio": true,
+      "archivo": "TEXTURAS 4K/velos-de-humo-rosa-y-azul.png"
+    },
+    {
+      "n": 469,
+      "slug": "saten-rojo-vino-con-pliegues",
+      "titulo": "Satén rojo vino con pliegues",
+      "desc": "Tela satinada rojo vino con pliegues suaves y brillos alargados.",
+      "tags": [
+        "satén",
+        "tela",
+        "rojo",
+        "lujo",
+        "pliegues",
+        "textura",
+        "4k"
+      ],
+      "coleccion": "fondos",
+      "espacio": false,
+      "archivo": "TEXTURAS 4K/saten-rojo-vino-con-pliegues.png"
+    },
+    {
+      "n": 470,
+      "slug": "papel-holografico-arrugado",
+      "titulo": "Papel holográfico arrugado",
+      "desc": "Lámina holográfica arrugada con reflejos iridiscentes en verde, rosa y lila.",
+      "tags": [
+        "holográfico",
+        "iridiscente",
+        "papel",
+        "arrugado",
+        "colores",
+        "textura",
+        "4k"
+      ],
+      "coleccion": "fondos",
+      "espacio": false,
+      "archivo": "TEXTURAS 4K/papel-holografico-arrugado.png"
+    },
+    {
+      "n": 471,
+      "slug": "vidrio-acanalado-con-degradado-de-colores",
+      "titulo": "Vidrio acanalado con degradado de colores",
+      "desc": "Vidrio con canales verticales delante de un degradado naranja, amarillo, rosa y violeta.",
+      "tags": [
+        "vidrio",
+        "acanalado",
+        "degradado",
+        "colores",
+        "abstracto",
+        "textura",
+        "4k"
+      ],
+      "coleccion": "fondos",
+      "espacio": true,
+      "archivo": "TEXTURAS 4K/vidrio-acanalado-con-degradado-de-colores.png"
+    },
+    {
+      "n": 472,
+      "slug": "degradado-granulado-azul-y-naranja",
+      "titulo": "Degradado granulado azul y naranja",
+      "desc": "Degradado difuso de azul intenso, crema y naranja con grano visible de estilo retro.",
+      "tags": [
+        "degradado",
+        "grano",
+        "azul",
+        "naranja",
+        "retro",
+        "textura",
+        "4k"
+      ],
+      "coleccion": "fondos",
+      "espacio": true,
+      "archivo": "TEXTURAS 4K/degradado-granulado-azul-y-naranja.png"
+    },
+    {
+      "n": 473,
+      "slug": "mapa-topografico-verde-con-lineas-doradas",
+      "titulo": "Mapa topográfico verde con líneas doradas",
+      "desc": "Curvas de nivel doradas sobre tonos verdes, como un mapa de relieve.",
+      "tags": [
+        "topográfico",
+        "líneas",
+        "mapa",
+        "verde",
+        "abstracto",
+        "textura",
+        "4k"
+      ],
+      "coleccion": "fondos",
+      "espacio": true,
+      "archivo": "TEXTURAS 4K/mapa-topografico-verde-con-lineas-doradas.png"
+    },
+    {
+      "n": 474,
+      "slug": "semitono-retro-rojo-y-turquesa",
+      "titulo": "Semitono retro rojo y turquesa",
+      "desc": "Trama de puntos de semitono en rojo y turquesa sobre papel crema, como una impresión antigua.",
+      "tags": [
+        "semitono",
+        "puntos",
+        "retro",
+        "rojo",
+        "turquesa",
+        "textura",
+        "4k"
+      ],
+      "coleccion": "fondos",
+      "espacio": false,
+      "archivo": "TEXTURAS 4K/semitono-retro-rojo-y-turquesa.png"
+    },
+    {
+      "n": 475,
+      "slug": "agata-verde-con-vetas-doradas",
+      "titulo": "Ágata verde con vetas doradas",
+      "desc": "Bandas de ágata en verde azulado, crema y dorado alrededor de un centro de cristal.",
+      "tags": [
+        "ágata",
+        "piedra",
+        "vetas doradas",
+        "verde",
+        "lujo",
+        "textura",
+        "4k"
+      ],
+      "coleccion": "fondos",
+      "espacio": false,
+      "archivo": "TEXTURAS 4K/agata-verde-con-vetas-doradas.png"
+    },
+    {
+      "n": 476,
+      "slug": "pinceladas-fluidas-azul-y-naranja",
+      "titulo": "Pinceladas fluidas azul y naranja",
+      "desc": "Trazos fluidos con relieve en azul, crema, naranja y rojo, con aspecto de pintura al óleo.",
+      "tags": [
+        "pinceladas",
+        "óleo",
+        "pintura",
+        "azul",
+        "naranja",
+        "textura",
+        "4k"
+      ],
+      "coleccion": "fondos",
+      "espacio": false,
+      "archivo": "TEXTURAS 4K/pinceladas-fluidas-azul-y-naranja.png"
+    },
+    {
+      "n": 477,
+      "slug": "papel-marmoleado-con-tinta-azul-y-coral",
+      "titulo": "Papel marmoleado con tinta azul y coral",
+      "desc": "Remolinos de tinta azul, coral, crema y celeste, al estilo del papel marmoleado tradicional.",
+      "tags": [
+        "marmoleado",
+        "tinta",
+        "papel",
+        "azul",
+        "coral",
+        "textura",
+        "4k"
+      ],
+      "coleccion": "fondos",
+      "espacio": false,
+      "archivo": "TEXTURAS 4K/papel-marmoleado-con-tinta-azul-y-coral.png"
+    },
+    {
+      "n": 478,
+      "slug": "vitral-de-colores-en-mosaico",
+      "titulo": "Vitral de colores en mosaico",
+      "desc": "Piezas de vidrio de colores vivos unidas con plomo gris, como un vitral.",
+      "tags": [
+        "vitral",
+        "vidrio",
+        "mosaico",
+        "colores",
+        "patrón",
+        "textura",
+        "4k"
+      ],
+      "coleccion": "fondos",
+      "espacio": false,
+      "archivo": "TEXTURAS 4K/vitral-de-colores-en-mosaico.png"
+    },
+    {
+      "n": 479,
+      "slug": "nebulosa-roja-y-azul-con-estrellas",
+      "titulo": "Nebulosa roja y azul con estrellas",
+      "desc": "Nubes de gas rojas y azules con estrellas sobre un cielo oscuro. Ilustración abstracta del espacio.",
+      "tags": [
+        "nebulosa",
+        "espacio",
+        "estrellas",
+        "galaxia",
+        "fondo oscuro",
+        "textura",
+        "4k"
+      ],
+      "coleccion": "fondos",
+      "espacio": false,
+      "archivo": "TEXTURAS 4K/nebulosa-roja-y-azul-con-estrellas.png"
     }
   ]
 }
