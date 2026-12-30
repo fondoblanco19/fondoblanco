@@ -140,7 +140,7 @@ function layout({ title, desc, canon, og, ogAlt, body, jsonld = [], script = '',
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="${csp(inline)}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">${canon === '/' && sitio.pinterest ? `\n<meta name="p:domain_verify" content="${esc(sitio.pinterest)}">` : ''}
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">${canon === '/' && sitio.pinterest ? `\n<meta name="p:domain_verify" content="${esc(sitio.pinterest)}">` : ''}${sitio.adsense ? `\n<meta name="google-adsense-account" content="ca-${esc(sitio.adsense)}">` : ''}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex,follow">' : `<meta name="robots" content="max-image-preview:large">
@@ -903,6 +903,8 @@ function seo() {
 ${urls.map((u) => `<url><loc>${URL}${u.loc}</loc><lastmod>${fechaDe(u.loc)}</lastmod><priority>${u.pr}</priority>${u.img || u.src ? `<image:image><image:loc>${URL}${u.src || `/img/${u.img.slug}-1600.webp`}</image:loc></image:image>` : ''}</url>`).join('\n')}
 </urlset>
 `);
+  // AdSense: solo prueba de propiedad (no carga anuncios ni cookies).
+  if (sitio.adsense) write('ads.txt', `google.com, ${sitio.adsense}, DIRECT, f08c47fec0942fa0\n`);
   write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${URL}/sitemap.xml\n`);
   write('manifest.webmanifest', JSON.stringify({ name: 'Fondo Blanco', short_name: 'Fondo Blanco', description: 'Fotos de stock gratis en alta resolución', lang: 'es', start_url: '/', display: 'standalone', background_color: '#fafaf7', theme_color: '#fafaf7',
     icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] }, null, 1));
